@@ -55,6 +55,7 @@ import { torrentMetrics } from './0055_torrent_metrics.js';
 import { libraryProtected } from './0056_library_protected.js';
 import { usenetLibraryRebuilds } from './0057_usenet_library_rebuilds.js';
 import { stremioTokens } from './0049_stremio_tokens.js';
+import { userInvites } from './0050_user_invites.js';
 import type { Migration } from './types.js';
 
 export const MIGRATIONS: readonly Migration[] = [
@@ -115,6 +116,7 @@ export const MIGRATIONS: readonly Migration[] = [
   libraryProtected,
   usenetLibraryRebuilds,
   stremioTokens,
+  userInvites,
 ];
 
 export type { Migration } from './types.js';
