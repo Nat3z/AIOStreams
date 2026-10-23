@@ -898,6 +898,10 @@ msgstr ""
 msgid "Bar"
 msgstr ""
 
+#: src/app/home/page.tsx
+msgid "Because you watched"
+msgstr ""
+
 #: src/app/settings/playback.tsx
 msgid "Before the end"
 msgstr ""
@@ -4215,6 +4219,10 @@ msgstr ""
 
 #: src/app/search/page.tsx
 msgid "Recent searches"
+msgstr ""
+
+#: src/app/home/page.tsx
+msgid "Recommended for you"
 msgstr ""
 
 #: src/features/party/party-layer.tsx
