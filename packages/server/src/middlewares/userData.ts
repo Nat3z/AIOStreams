@@ -13,6 +13,8 @@ import {
   resolveVariantSelector,
   VARIANT_QUERY_PARAM,
   VARIANT_PATH_PARAM,
+  StremioTokenRepository,
+  config as appConfig,
 } from '@aiostreams/core';
 import {
   loadConfig,
@@ -37,6 +39,8 @@ const RESOURCE_REGEX = new RegExp(`/(${VALID_RESOURCES.join('|')})`);
 interface UserDataParams {
   uuid?: string;
   encryptedPassword?: string;
+  /** A user's install link, which names its configuration and user itself. */
+  stremioToken?: string;
   // match Express.Request<ParamsDictionary> to keep middleware flexible
   [key: string]: string | string[] | undefined;
 }
@@ -46,7 +50,22 @@ export const userDataMiddleware = async (
   res: Response,
   next: NextFunction
 ) => {
-  const { uuid: uuidOrAlias, encryptedPassword } = req.params;
+  let { uuid: uuidOrAlias, encryptedPassword } = req.params;
+  // An install link serves the variants of the user it was minted for.
+  let tokenPersona: string | null | undefined;
+  let tokenVariants: string[] | undefined;
+  if (req.params.stremioToken) {
+    const target = await StremioTokenRepository.resolve(
+      req.params.stremioToken
+    );
+    if (!target) {
+      next(new APIError(constants.ErrorCode.USER_INVALID_DETAILS));
+      return;
+    }
+    uuidOrAlias = target.uuid;
+    encryptedPassword = target.encryptedPassword;
+    tokenPersona = target.persona;
+  }
 
   // Both uuid and encryptedPassword should be present since we mounted the router on this path
   if (!uuidOrAlias || !encryptedPassword) {
@@ -112,20 +131,43 @@ export const userDataMiddleware = async (
       throw error;
     }
 
-    const fields = { encryptedPassword, ip: req.userIp };
+    const fields = {
+      encryptedPassword,
+      ip: req.userIp,
+      installUrl: undefined as string | undefined,
+    };
+    if (tokenPersona !== undefined) {
+      const saved = loaded.saved;
+      const persona = tokenPersona
+        ? saved.jellyfin?.personas?.find((p) => p.id === tokenPersona)
+        : null;
+      if (tokenPersona && !persona) {
+        next(new APIError(constants.ErrorCode.USER_INVALID_DETAILS));
+        return;
+      }
+      tokenVariants = persona
+        ? (persona.variants ?? [])
+        : (saved.jellyfin?.primary?.variants ?? []);
+      fields.installUrl = `${appConfig.bootstrap.baseUrl}/s/${req.params.stremioToken}`;
+    }
+
     if (resource === 'configure') {
       req.userData = { ...loaded.saved, ...fields };
     } else {
       try {
-        const { ids: selected, location } = resolveVariantSelector(
-          req.params[VARIANT_PATH_PARAM],
-          req.query[VARIANT_QUERY_PARAM]
-        );
+        // An install link's variants are its user's, whatever the URL asks.
+        const { ids: selected, location } = tokenVariants
+          ? { ids: tokenVariants, location: 'query' as const }
+          : resolveVariantSelector(
+              req.params[VARIANT_PATH_PARAM],
+              req.query[VARIANT_QUERY_PARAM]
+            );
         const context = buildVariantRequestContext(req, resource);
         void recordClientAgent(uuid, context.userAgent, resource);
         const config = await loaded.forRequest(selected, context, {
           ...fields,
-          variantSelectorLocation: selected.length ? location : undefined,
+          variantSelectorLocation:
+            selected.length && !tokenVariants ? location : undefined,
         });
         logVariants(resource, config);
         req.userData = config.userData;
