@@ -32,6 +32,7 @@ import { useMediaQuery } from '@aiostreams/ui/hooks/media-query';
 import { useSession } from '@/lib/jellyfin/session';
 import { useLiveTvShown } from '@/features/live-tv/live-tv';
 import { useCanSwitch } from '@/lib/profiles';
+import { useFeature } from '@/lib/jellyfin/server-info';
 import { navigate, to } from '@/lib/paths';
 import { currentHost } from '@/lib/hosts';
 import { shellHost } from '@/lib/hosts/shell';
@@ -148,6 +149,7 @@ const go = (path: string) => () => {
 export function WebLayout() {
   const { switchUser, user } = useSession();
   const several = useCanSwitch();
+  const profile = useFeature('profile');
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // From the match the outlet shows, which can trail the location for a render.
   const playing = useChildMatches({
@@ -278,13 +280,20 @@ export function WebLayout() {
     iconType: BiTransferAlt,
     onClick: switchUser,
   };
-  const you: SidebarItem = several
-    ? switchItem
-    : {
-        id: 'account',
-        name: t`Account`,
-        onClick: go(to.settings('account')),
-      };
+  // Users with a profile of their own manage it there; switching stays in Account.
+  const you: SidebarItem = profile
+    ? {
+        id: 'profile',
+        name: t`Profile`,
+        onClick: go(to.settings('profile')),
+      }
+    : several
+      ? switchItem
+      : {
+          id: 'account',
+          name: t`Account`,
+          onClick: go(to.settings('account')),
+        };
 
   const page = cn(
     'relative pb-[calc(var(--nav-bar)+var(--mini-bar,0px))] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] pt-[var(--top-bar,0px)]',
