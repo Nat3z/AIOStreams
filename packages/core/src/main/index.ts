@@ -45,12 +45,14 @@ export class AIOStreams {
       ...emptySetup(),
       userData,
       options,
-      manifestUrl: withVariantSelector(
-        `${appConfig.bootstrap.baseUrl}/stremio/${userData.uuid}/${userData.encryptedPassword}`,
-        '/manifest.json',
-        userData.activeVariants,
-        userData.variantSelectorLocation
-      ),
+      manifestUrl: userData.installUrl
+        ? `${userData.installUrl}/manifest.json`
+        : withVariantSelector(
+            `${appConfig.bootstrap.baseUrl}/stremio/${userData.uuid}/${userData.encryptedPassword}`,
+            '/manifest.json',
+            userData.activeVariants,
+            userData.variantSelectorLocation
+          ),
       isInitialised: false,
       proxifier: new Proxifier(userData),
       limiter: new StreamLimiter(userData),
