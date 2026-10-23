@@ -58,6 +58,7 @@ import { dropCommunity } from './0058_drop_community.js';
 import { mediaInfoProbed } from './0059_media_info_probed.js';
 import { stremioTokens } from './0049_stremio_tokens.js';
 import { userInvites } from './0050_user_invites.js';
+import { avatars } from './0051_avatars.js';
 import type { Migration } from './types.js';
 
 export const MIGRATIONS: readonly Migration[] = [
@@ -121,6 +122,7 @@ export const MIGRATIONS: readonly Migration[] = [
   mediaInfoProbed,
   stremioTokens,
   userInvites,
+  avatars,
 ];
 
 export type { Migration } from './types.js';
