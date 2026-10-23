@@ -57,6 +57,7 @@ import { usenetLibraryRebuilds } from './0057_usenet_library_rebuilds.js';
 import { dropCommunity } from './0058_drop_community.js';
 import { stremioTokens } from './0049_stremio_tokens.js';
 import { userInvites } from './0050_user_invites.js';
+import { avatars } from './0051_avatars.js';
 import type { Migration } from './types.js';
 
 export const MIGRATIONS: readonly Migration[] = [
@@ -119,6 +120,7 @@ export const MIGRATIONS: readonly Migration[] = [
   dropCommunity,
   stremioTokens,
   userInvites,
+  avatars,
 ];
 
 export type { Migration } from './types.js';
