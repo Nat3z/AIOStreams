@@ -22,6 +22,7 @@ import {
   LuSearch,
   LuTv,
   LuUser,
+  LuUserPen,
   LuVolume2,
 } from 'react-icons/lu';
 import { useQuery } from '@tanstack/react-query';
@@ -36,6 +37,7 @@ import { DonationModal } from '@aiostreams/ui/shared/donation-modal';
 import { useDisclosure } from '@aiostreams/ui/hooks/disclosure';
 import { useMediaQuery } from '@aiostreams/ui/hooks/media-query';
 import { currentHost } from '@/lib/hosts';
+import { useFeature } from '@/lib/jellyfin/server-info';
 import { shellHost } from '@/lib/hosts/shell';
 import { pickOnFocus } from '@/lib/input';
 import { navigate, to } from '@/lib/paths';
@@ -66,6 +68,7 @@ import { ThemeSection } from './theme';
 import { CacheSection } from './cache';
 import { DownloadsSection } from './downloads';
 import { AccountSection } from './account';
+import { ProfileSection } from './profile';
 import { AppSection, DesktopSection, AndroidSection } from './apps';
 import { AboutSection } from './about';
 
@@ -85,10 +88,22 @@ interface Section {
 const groupLabel = (group: Group) =>
   ({ watching: t`Watching`, look: t`Look and feel`, app: t`App` })[group];
 
-function sections(): Section[] {
+function sections(profile: boolean): Section[] {
   const host = currentHost();
   const picture = !!shellHost() || (!host.player && canPlayWithWebGpu());
   return [
+    ...(profile
+      ? [
+          {
+            id: 'profile',
+            label: t`Profile`,
+            description: t`You, your streams and Stremio`,
+            icon: LuUserPen,
+            group: 'watching' as const,
+            Content: ProfileSection,
+          },
+        ]
+      : []),
     {
       id: 'playback',
       label: t`Playback`,
@@ -721,7 +736,8 @@ export function SettingsPage({ tab, who }: { tab: string; who: string }) {
   const { client } = useSession();
   const whose = useWhose(who);
   const layer = useLayer(client, whose.target);
-  const all = React.useMemo(sections, []);
+  const profile = useFeature('profile');
+  const all = React.useMemo(() => sections(profile), [profile]);
   const shown = React.useMemo(
     () =>
       whose.target
