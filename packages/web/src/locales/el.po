@@ -857,10 +857,6 @@ msgstr "Ετικέτες από την κοινότητα"
 msgid "Bar"
 msgstr "Γραμμή"
 
-#: src/app/home/page.tsx
-msgid "Because you watched"
-msgstr ""
-
 #: src/app/settings/playback.tsx
 msgid "Before the end"
 msgstr "Πριν από το τέλος"
