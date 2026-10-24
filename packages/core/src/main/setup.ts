@@ -23,6 +23,7 @@ import type {
   AIOStreamsContext,
   AIOStreamsOptions,
 } from './types.js';
+import { tmdbFor } from '../jellyfin/tmdb-titles.js';
 
 const logger = createLogger('core');
 
@@ -588,6 +589,21 @@ export function buildResources(ctx: SetupContext): void {
     }
   }
 
+  // First, then ordered, renamed or hidden like any other catalog.
+  if (tmdbFor(ctx.userData)) {
+    const types = [constants.MOVIE_TYPE, constants.SERIES_TYPE];
+    ctx.finalCatalogs.unshift(
+      ...types.map((type) => ({
+        id: constants.RECOMMENDED_CATALOG_ID,
+        name: 'Recommended for you',
+        type,
+      }))
+    );
+    const catalog = ctx.finalResources.find((r) => r.name === 'catalog');
+    if (catalog) catalog.types = [...new Set([...catalog.types, ...types])];
+    else ctx.finalResources.push({ name: 'catalog', types });
+  }
+
   // Add enabled merged catalogs to finalCatalogs BEFORE sorting
   // so they participate in the natural catalogModifications-based sort
   if (ctx.userData.mergedCatalogs?.length) {
@@ -624,7 +640,10 @@ export function buildResources(ctx: SetupContext): void {
       upstream.map((c) => {
         const last = lastPosition.get(addonOf(c.id));
         const unlisted = last === undefined ? modifications.length : last + 0.5;
-        return [c, modificationOf(c)?.index ?? unlisted];
+        // First until it's moved.
+        const fallback =
+          c.id === constants.RECOMMENDED_CATALOG_ID ? -1 : unlisted;
+        return [c, modificationOf(c)?.index ?? fallback];
       })
     );
     const sorted = upstream.sort(
@@ -642,7 +661,10 @@ export function buildResources(ctx: SetupContext): void {
       .map((c) => queues.get(addonOf(c.id))?.shift() ?? c)
       .filter((catalog) => {
         const modification = modificationOf(catalog)?.modification;
-        if (catalog.id.startsWith('aiostreams.merged.'))
+        if (
+          catalog.id.startsWith('aiostreams.merged.') ||
+          catalog.id === constants.RECOMMENDED_CATALOG_ID
+        )
           return modification?.enabled !== false;
 
         const key = `${catalog.id}-${catalog.type}`;
