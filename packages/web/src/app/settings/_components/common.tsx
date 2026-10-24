@@ -36,6 +36,7 @@ export function OrderedList<T>({
   nameOf,
   detail,
   controls,
+  muted,
   fixed,
   fallbackFocus,
   onChange,
@@ -48,6 +49,8 @@ export function OrderedList<T>({
   detail?: (item: T) => React.ReactNode;
   /** Before the move buttons. */
   controls?: (item: T, index: number) => React.ReactNode;
+  /** Rows shown dimmed, such as hidden ones. */
+  muted?: (item: T) => boolean;
   fixed?: boolean;
   /** Takes focus when the last row goes. */
   fallbackFocus?: React.RefObject<HTMLElement | null>;
@@ -151,7 +154,14 @@ export function OrderedList<T>({
               {i + 1}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm">{name}</span>
+              <span
+                className={cn(
+                  'block truncate text-sm',
+                  muted?.(item) && 'text-[--muted] line-through'
+                )}
+              >
+                {name}
+              </span>
               {detail && (
                 <span className="block truncate text-xs text-[--muted]">
                   {detail(item)}
@@ -190,6 +200,8 @@ export function LanguageList({
   value,
   max,
   fixed,
+  actions,
+  muted,
   onChange,
 }: {
   label: string;
@@ -200,16 +212,24 @@ export function LanguageList({
   max?: number;
   /** Every option always listed, only reordered. */
   fixed?: boolean;
+  /** More buttons for a row, before its arrows. */
+  actions?: (code: string, name: string) => React.ReactNode;
+  /** Rows shown dimmed, such as hidden ones. */
+  muted?: (code: string) => boolean;
   onChange: (next: string[]) => void;
 }) {
   const add = React.useRef<HTMLButtonElement>(null);
+  const nameOf = (code: string) =>
+    options.find((o) => o.value === code)?.label ?? code;
   return (
     <BasicField label={label} help={help}>
       <OrderedList
         ui="language-list"
         items={value}
         keyOf={(code) => code}
-        nameOf={(code) => options.find((o) => o.value === code)?.label ?? code}
+        nameOf={nameOf}
+        controls={actions && ((code) => actions(code, nameOf(code)))}
+        muted={muted}
         fixed={fixed}
         fallbackFocus={add}
         onChange={onChange}
