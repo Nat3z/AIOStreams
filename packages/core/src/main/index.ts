@@ -11,6 +11,8 @@ import {
   createLogger,
   ExtrasParser,
   IdParser,
+  BECAUSE_CATALOG_PREFIX,
+  isPersonalCatalog,
   profileById,
   RECOMMENDED_CATALOG_ID,
   userScopeKey,
@@ -38,7 +40,11 @@ import {
   type ResolvedPlaybackSink,
 } from '../watch-state/handoff/index.js';
 import { getCatalog as _getCatalog } from './catalog.js';
-import { recommendedCatalog } from '../jellyfin/feeds.js';
+import {
+  becauseCatalog,
+  becauseCatalogs,
+  recommendedCatalog,
+} from '../jellyfin/feeds.js';
 import { watchScopeOf } from '../watch-state/types.js';
 import {
   getStreams as _getStreams,
@@ -88,8 +94,32 @@ export class AIOStreams {
       ? await sharedSetup(options.setupKey, resolve)
       : await resolve();
     const addons = await withPublicIps(userData, setup.addons);
-    Object.assign(this.ctx, setup, { addons, isInitialised: true });
+    Object.assign(this.ctx, setup, { addons });
+    if (options?.path === 'jellyfin') await this.addBecauseCatalogs();
+    this.ctx.isInitialised = true;
     return this;
+  }
+
+  /** Whose history the personal catalogs read: the profile being served. */
+  private personalScope() {
+    const { uuid, watchPersona } = this.ctx.userData;
+    const profile = watchPersona
+      ? profileById(this.ctx.userData, watchPersona)
+      : null;
+    return watchScopeOf(uuid ?? '', profile);
+  }
+
+  /** Jellyfin's "Because you watched" libraries, after "Recommended for you". */
+  private async addBecauseCatalogs() {
+    const catalogs = await becauseCatalogs(this, this.personalScope()).catch(
+      () => []
+    );
+    if (!catalogs.length) return;
+    // A copy, since the setup's list is shared between engines.
+    const list = [...this.ctx.finalCatalogs];
+    const last = list.findLastIndex((c) => c.id === RECOMMENDED_CATALOG_ID);
+    list.splice(last + 1, 0, ...catalogs);
+    this.ctx.finalCatalogs = list;
   }
 
   private checkInitialised() {
@@ -113,19 +143,20 @@ export class AIOStreams {
     id: string,
     extras?: string
   ): Promise<AIOStreamsResponse<MetaPreview[]>> {
-    if (id === RECOMMENDED_CATALOG_ID) {
+    if (isPersonalCatalog(id)) {
       // One page: a client paging on gets nothing more.
       if (new ExtrasParser(extras).skip)
         return { success: true, data: [], errors: [] };
-      const { uuid, watchPersona } = this.ctx.userData;
-      const profile = watchPersona
-        ? profileById(this.ctx.userData, watchPersona)
-        : null;
-      const data = await recommendedCatalog(
-        this,
-        watchScopeOf(uuid ?? '', profile),
-        type
-      );
+      const scope = this.personalScope();
+      const data =
+        id === RECOMMENDED_CATALOG_ID
+          ? await recommendedCatalog(this, scope, type)
+          : await becauseCatalog(
+              this,
+              scope,
+              type,
+              id.slice(BECAUSE_CATALOG_PREFIX.length)
+            );
       return { success: true, data, errors: [] };
     }
     return _getCatalog(this.ctx, type, id, extras);
