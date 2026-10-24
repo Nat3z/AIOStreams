@@ -15,6 +15,7 @@ import {
   VARIANT_PATH_PARAM,
   StremioTokenRepository,
   config as appConfig,
+  type UserData,
 } from '@aiostreams/core';
 import {
   loadConfig,
@@ -131,11 +132,10 @@ export const userDataMiddleware = async (
       throw error;
     }
 
-    const fields = {
-      encryptedPassword,
-      ip: req.userIp,
-      installUrl: undefined as string | undefined,
-    };
+    const fields: Pick<
+      UserData,
+      'encryptedPassword' | 'ip' | 'installUrl' | 'watchPersona'
+    > = { encryptedPassword, ip: req.userIp };
     if (tokenPersona !== undefined) {
       const saved = loaded.saved;
       const persona = tokenPersona
@@ -149,6 +149,7 @@ export const userDataMiddleware = async (
         ? (persona.variants ?? [])
         : (saved.jellyfin?.primary?.variants ?? []);
       fields.installUrl = `${appConfig.bootstrap.baseUrl}/s/${req.params.stremioToken}`;
+      fields.watchPersona = persona?.id;
     }
 
     if (resource === 'configure') {

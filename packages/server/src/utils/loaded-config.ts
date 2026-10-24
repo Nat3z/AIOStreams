@@ -30,7 +30,11 @@ export interface RequestConfig extends ResolvedConfig {
 
 type RequestFields = Pick<
   UserData,
-  'ip' | 'encryptedPassword' | 'variantSelectorLocation' | 'installUrl'
+  | 'ip'
+  | 'encryptedPassword'
+  | 'variantSelectorLocation'
+  | 'installUrl'
+  | 'watchPersona'
 >;
 
 let loads = 0;
