@@ -2,6 +2,7 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import {
   AIOStreams,
   APIError,
+  watchScopeOf,
   config as appConfig,
   constants,
   createLogger,
@@ -203,12 +204,6 @@ export async function userForToken(token: string): Promise<TokenUser | null> {
     watch: watchScopeOf(uuid, profile),
     payload,
   };
-}
-
-export function watchScopeOf(uuid: string, profile: Profile): WatchScope {
-  return profile.history === 'shared'
-    ? ownerScope(uuid)
-    : { uuid, profile: profile.id };
 }
 
 /** What a client types or posts back for a profile other than the owner: its id or name. */
@@ -490,7 +485,10 @@ async function buildContext(
   let scope: string | null = null;
   let views: Promise<ViewEntry[]> | null = null;
   let leafEvidence: Promise<LeafEvidence> | null = null;
-  const finalUserData = config.userData;
+  const finalUserData: UserData = {
+    ...config.userData,
+    watchPersona: persona?.id,
+  };
   const engineOf = ({ userData, setupKey }: typeof config) =>
     new AIOStreams(userData, {
       skipFailedAddons: true,
