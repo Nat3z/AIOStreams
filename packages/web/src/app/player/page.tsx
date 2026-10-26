@@ -35,6 +35,8 @@ import { type Live, useLive } from '@/lib/live-value';
 import { chosenPlayer } from '@/lib/playback/player-choice';
 import {
   directUrl,
+  remuxedUrl,
+  remuxes,
   requiredHeaders,
   useYouTubeStream,
 } from '@/lib/playback/stream';
@@ -903,7 +905,8 @@ function Player({
     if (hostPlayer) return [hostPlayer];
     return [
       ...pageEngines(video),
-      ...(source.SupportsTranscoding
+      // This server's remux plays in the page's own engine already.
+      ...(source.SupportsTranscoding && !remuxes(source)
         ? [transcodingEngine(page(), server)]
         : []),
     ];
@@ -993,6 +996,7 @@ function Player({
       pictures: trickplayFeed(client, item, source),
     };
   }, [local, youTube, client, item, source]);
+  // The subtitle hash reads the original file, never the remux.
   const streamed = engine?.url ?? directUrl(client, item.Id!, source);
   const headers = local?.local ? undefined : requiredHeaders(source);
   const laterSubtitles = useLaterSubtitles(
@@ -1004,7 +1008,9 @@ function Player({
   const own = usePlayer(engines, {
     client,
     item,
-    url: local?.local ? local.local.video : (youTube ?? streamed),
+    url: local?.local
+      ? local.local.video
+      : (youTube ?? engine?.url ?? remuxedUrl(client, source) ?? streamed),
     headers,
     subtitleUrl: local ? localSubtitle : undefined,
     laterSubtitles,

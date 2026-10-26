@@ -28,8 +28,11 @@ import {
   sourceRecordFrom,
   generateBingeGroup,
   writeMoreSources,
+  mayRemux,
+  openVersion,
   writePlaybackMemo,
   type ContentDescriptor,
+  type RemuxSupport,
   type MediaSourceRecord,
   type ParsedMeta,
   type ParsedStream,
@@ -514,7 +517,7 @@ export async function applyProbedMediaInfo(
   memo: PlaybackMemo,
   msid?: string,
   /* A play, rather than a listing, may wait for its version's probe. */
-  opts: { playing?: boolean } = {}
+  opts: { playing?: boolean; remux?: RemuxSupport } = {}
 ): Promise<void> {
   const record = msid
     ? memo.sources.find((s) => s.msid === msid)
@@ -526,6 +529,11 @@ export async function applyProbedMediaInfo(
       : 0,
     clientIp: ctx.userData.ip,
     ids: idsFromVideoId(memo.videoId),
+    // A remux reads it here anyway, so a probe may too.
+    open:
+      opts.remux && mayRemux(record, opts.remux)
+        ? (signal) => openVersion(record, signal)
+        : undefined,
   }).catch(() => false);
   if (!applied) return;
   logger.debug(
