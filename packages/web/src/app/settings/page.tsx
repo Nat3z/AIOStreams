@@ -63,7 +63,7 @@ import { PlayerSection } from './player';
 import { AudioSection } from './audio';
 import { SubtitlesSection } from './subtitles';
 import { InterfaceSection } from './interface';
-import { BrowsingSection } from './browsing';
+import { BrowsingExample, BrowsingSection } from './browsing';
 import { ThemeSection } from './theme';
 import { CacheSection } from './cache';
 import { DownloadsSection } from './downloads';
@@ -71,6 +71,7 @@ import { AccountSection } from './account';
 import { ProfileSection } from './profile';
 import { AppSection, DesktopSection, AndroidSection } from './apps';
 import { AboutSection } from './about';
+import { PlayerExample } from './player-example';
 
 type Group = 'watching' | 'look' | 'app';
 
@@ -82,8 +83,17 @@ interface Section {
   group: Group;
   /** What its cards hold, which decides whether it shows for another profile or everyone. */
   holds?: Holds[];
+  /** Quick answers beside a mock of what they change, above the rest. */
+  Example?: React.ComponentType;
   Content: React.ComponentType;
 }
+
+/* Tracking is asked where it happens, at the end of an episode. */
+const PlaybackExample = () => (
+  <PlayerExample ids={['skips', 'next']} tracking />
+);
+const AudioExample = () => <PlayerExample ids={['audio']} />;
+const SubtitlesExample = () => <PlayerExample ids={['subtitles', 'size']} />;
 
 const groupLabel = (group: Group) =>
   ({ watching: t`Watching`, look: t`Look and feel`, app: t`App` })[group];
@@ -97,7 +107,7 @@ function sections(profile: boolean): Section[] {
           {
             id: 'profile',
             label: t`Profile`,
-            description: t`You, your streams and Stremio`,
+            description: t`You, tracking, your streams and Stremio`,
             icon: LuUserPen,
             group: 'watching' as const,
             Content: ProfileSection,
@@ -111,6 +121,7 @@ function sections(profile: boolean): Section[] {
       icon: LuCirclePlay,
       group: 'watching' as const,
       holds: ['profile'],
+      Example: PlaybackExample,
       Content: PlaybackSection,
     },
     {
@@ -131,6 +142,7 @@ function sections(profile: boolean): Section[] {
       icon: LuVolume2,
       group: 'watching' as const,
       holds: ['server', 'device'],
+      Example: AudioExample,
       Content: AudioSection,
     },
     {
@@ -140,6 +152,7 @@ function sections(profile: boolean): Section[] {
       icon: LuCaptions,
       group: 'watching' as const,
       holds: ['server', 'profile'],
+      Example: SubtitlesExample,
       Content: SubtitlesSection,
     },
     {
@@ -158,6 +171,7 @@ function sections(profile: boolean): Section[] {
       icon: LuLayoutGrid,
       group: 'look' as const,
       holds: ['profile', 'device'],
+      Example: BrowsingExample,
       Content: BrowsingSection,
     },
     {
@@ -293,15 +307,12 @@ const SectionPanels = React.memo(function SectionPanels({
       tabIndex={-1}
       data-ui="settings-panel"
       data-name={s.id}
-      className="space-y-6 duration-300 animate-in fade-in-0 slide-in-from-bottom-2"
+      className="space-y-8 duration-300 animate-in fade-in-0 slide-in-from-bottom-2"
     >
       {s.id === shown && (
         <>
-          <SettingsPageHeader
-            title={s.label}
-            description={s.description}
-            icon={s.icon}
-          />
+          <SettingsPageHeader title={s.label} description={s.description} />
+          {s.Example && <s.Example />}
           <s.Content />
         </>
       )}
@@ -343,7 +354,7 @@ const SettingsTab = React.memo(function SettingsTab({
         picking.onBlur(e);
       }}
     >
-      <s.icon className="me-3 text-xl transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+      <s.icon className="me-2 text-base transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
       {s.label}
     </TabsTrigger>
   );
@@ -417,11 +428,7 @@ function SearchResults({
             data-name={s.id}
             className="space-y-6"
           >
-            <SettingsPageHeader
-              title={s.label}
-              description={s.description}
-              icon={s.icon}
-            />
+            <SettingsPageHeader title={s.label} description={s.description} />
             <SettingsSearch.Provider
               value={hasWords(s.label, words) ? WHOLE : words}
             >
@@ -485,7 +492,7 @@ function NarrowSettings({
           data-ui="settings-panel"
           data-name={picked.id}
           className={cn(
-            'space-y-6',
+            'space-y-8',
             !slidIn &&
               'duration-300 animate-in fade-in-0 slide-in-from-bottom-2'
           )}
@@ -493,9 +500,9 @@ function NarrowSettings({
           <SettingsPageHeader
             title={picked.label}
             description={picked.description}
-            icon={picked.icon}
             leading={<BackButton fallback={to.settings(undefined, who)} />}
           />
+          {picked.Example && <picked.Example />}
           <SectionContent section={picked} />
         </div>
       </PageBody>
@@ -597,9 +604,6 @@ function WideSettings({
 
   return (
     <div className={WIDE_PAGE}>
-      <h1 data-ui="page-title" className="text-3xl font-bold">
-        <Trans>Settings</Trans>
-      </h1>
       <Tabs
         value={searching ? '' : shown}
         onValueChange={open}
@@ -609,18 +613,21 @@ function WideSettings({
           (picked.over === shown && !searching ? picked.id : undefined)
         }
         variant="pill"
-        className="grid min-h-0 w-full flex-1 grid-cols-[240px,1fr] grid-rows-[minmax(0,1fr)] gap-6"
+        className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-cols-[200px,minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-8"
         triggerClass={cn(
-          'h-9 w-full justify-start rounded-lg border-0 px-3 text-base',
+          'h-9 w-full justify-start rounded-lg border-0 px-3 text-sm',
           'data-[state=active]:bg-[--subtle] data-[state=active]:text-white dark:hover:text-white',
           'transition duration-200 hover:bg-white/[0.03] focus-visible:ring-0 focus-visible:ring-offset-0',
           'motion-reduce:[[data-tv]_&]:focus-visible:bg-white/20'
         )}
         // The sliding marker carries the focus mark, so the two move together.
         indicatorClass="group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[--ring] [[data-tv]_&]:group-focus-visible:bg-white/20 [[data-tv]_&]:group-focus-visible:outline-none [html[data-pointer-focus]_&]:!outline-none"
-        listClass="block h-fit w-full space-y-3"
+        listClass="block h-fit w-full space-y-4"
       >
-        <div className="flex min-h-0 flex-col gap-3">
+        <div className="flex min-h-0 flex-col gap-4">
+          <h1 data-ui="page-title" className="text-3xl font-bold">
+            <Trans>Settings</Trans>
+          </h1>
           {whoseField}
           <SearchField value={query} onChange={onQuery} />
           <TabsList
@@ -629,13 +636,13 @@ function WideSettings({
             className="min-h-0 overflow-y-auto"
           >
             {grouped(all).map(([group, items]) => (
-              <Card
+              <div
                 key={group}
                 data-ui="settings-tab-group"
                 data-name={group}
-                className="border border-white/10 bg-gray-950/70 p-2"
+                className="space-y-0.5"
               >
-                <p className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[--muted]">
+                <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[--muted]">
                   {groupLabel(group)}
                 </p>
                 {items.map((s) => (
@@ -649,7 +656,7 @@ function WideSettings({
                     onPickTab={onPickTab}
                   />
                 ))}
-              </Card>
+              </div>
             ))}
             <DonateButton onClick={onDonate} />
           </TabsList>
