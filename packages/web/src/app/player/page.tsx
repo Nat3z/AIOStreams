@@ -35,6 +35,8 @@ import { type Live, useLive } from '@/lib/live-value';
 import { chosenPlayer } from '@/lib/playback/player-choice';
 import {
   directUrl,
+  remuxedUrl,
+  remuxes,
   requiredHeaders,
   useYouTubeStream,
 } from '@/lib/playback/stream';
@@ -889,7 +891,8 @@ function Player({
     if (hostPlayer) return [hostPlayer];
     return [
       ...pageEngines(video),
-      ...(source.SupportsTranscoding
+      // This server's remux plays in the page's own engine already.
+      ...(source.SupportsTranscoding && !remuxes(source)
         ? [transcodingEngine(page(), server)]
         : []),
     ];
@@ -972,7 +975,10 @@ function Player({
     item,
     url: local?.local
       ? local.local.video
-      : (youTube ?? engine?.url ?? directUrl(client, item.Id!, source)),
+      : (youTube ??
+        engine?.url ??
+        remuxedUrl(client, source) ??
+        directUrl(client, item.Id!, source)),
     headers: local?.local ? undefined : requiredHeaders(source),
     subtitleUrl: local ? localSubtitle : undefined,
     laterSubtitles,
