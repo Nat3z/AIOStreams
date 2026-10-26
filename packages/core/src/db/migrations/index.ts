@@ -57,9 +57,10 @@ import { usenetLibraryRebuilds } from './0057_usenet_library_rebuilds.js';
 import { dropCommunity } from './0058_drop_community.js';
 import { mediaInfoProbed } from './0059_media_info_probed.js';
 import { usenetLibraryIndexer } from './0060_usenet_library_indexer.js';
-import { stremioTokens } from './0049_stremio_tokens.js';
-import { userInvites } from './0050_user_invites.js';
-import { avatars } from './0051_avatars.js';
+import { stremioTokens } from './1001_stremio_tokens.js';
+import { userInvites } from './1002_user_invites.js';
+import { avatars } from './1003_avatars.js';
+import { userInviteDevices } from './1004_user_invite_devices.js';
 import type { Migration } from './types.js';
 
 export const MIGRATIONS: readonly Migration[] = [
@@ -122,9 +123,11 @@ export const MIGRATIONS: readonly Migration[] = [
   dropCommunity,
   mediaInfoProbed,
   usenetLibraryIndexer,
+  // This fork's own, numbered from 1001 so upstream's never take their ids.
   stremioTokens,
   userInvites,
   avatars,
+  userInviteDevices,
 ];
 
 export type { Migration } from './types.js';
