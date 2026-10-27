@@ -112,6 +112,7 @@ export function PlayerControls({
   release,
   live = false,
   showAtOpen = false,
+  sleepTimer = false,
 }: {
   item: BaseItemDto;
   player: PlayerController;
@@ -135,6 +136,8 @@ export function PlayerControls({
   /** A channel: the programme in place of the seek bar, and zapping. */
   live?: boolean;
   showAtOpen?: boolean;
+  /** Offers a sleep timer, which a trailer or a watch party has none of. */
+  sleepTimer?: boolean;
 }) {
   const { state } = player;
   const latest = useLatest(player);
@@ -757,6 +760,7 @@ export function PlayerControls({
             onParty={onParty}
             quality={quality}
             release={release}
+            sleepTimer={sleepTimer}
             notice={showNotice}
           />
         </div>
