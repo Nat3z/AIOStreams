@@ -21,6 +21,7 @@ import {
   BiShareAlt,
   BiTask,
   BiTime,
+  BiTransfer,
 } from 'react-icons/bi';
 
 /** A page's sub-page, at `<page href>/<id>`. */
@@ -55,6 +56,7 @@ export const DASHBOARD_PAGES = {
     icon: BiPlayCircle,
     sections: [
       { id: 'active', label: 'Active', icon: BiPlayCircle },
+      { id: 'remux', label: 'Remux', icon: BiTransfer },
       { id: 'history', label: 'History', icon: BiHistory },
       { id: 'bandwidth', label: 'Bandwidth', icon: BiBarChartAlt2 },
       { id: 'bans', label: 'Blocks', icon: BiBlock },

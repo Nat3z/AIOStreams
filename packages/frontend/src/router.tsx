@@ -18,6 +18,7 @@ import {
   BlocklistPublishingPage,
   StreamsLayout,
   StreamsActivePage,
+  StreamsRemuxPage,
   StreamsHistoryPage,
   StreamsBandwidthPage,
   StreamsBansPage,
@@ -226,6 +227,12 @@ const dashboardStreamsActiveRoute = createRoute({
   getParentRoute: () => dashboardStreamsRoute,
   path: 'active',
   component: StreamsActivePage,
+});
+
+const dashboardStreamsRemuxRoute = createRoute({
+  getParentRoute: () => dashboardStreamsRoute,
+  path: 'remux',
+  component: StreamsRemuxPage,
 });
 
 const dashboardStreamsHistoryRoute = createRoute({
@@ -457,6 +464,7 @@ const routeTree = rootRoute.addChildren([
     dashboardStreamsRoute.addChildren([
       dashboardStreamsIndexRoute,
       dashboardStreamsActiveRoute,
+      dashboardStreamsRemuxRoute,
       dashboardStreamsHistoryRoute,
       dashboardStreamsBandwidthRoute,
       dashboardStreamsBansRoute,
