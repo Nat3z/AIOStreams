@@ -29,6 +29,7 @@ import { Collection } from './_components/collection';
 import { Details } from './_components/details';
 import { Similar } from './_components/similar';
 import { ItemTrailerContext, useItemTrailer } from './_components/trailer';
+import { useGuestPass } from '@/lib/guest';
 
 export function ItemPage({
   itemId,
@@ -48,6 +49,7 @@ export function ItemPage({
   const { client } = useSession();
   const item = useItem(itemId, { page: true });
   const data = item.data;
+  const guest = !!useGuestPass();
   useShowAhead(itemId, data?.Type === 'Series', seasonId);
   useArtBackground(data);
   const [season, setSeason] = React.useState<BaseItemDto>();
@@ -143,11 +145,13 @@ export function ItemPage({
                     onSeason={setSeason}
                   />
                 )}
-                <CastAndCrew people={data.People} />
+                {/* A guest's link opens this title alone, so nothing leads elsewhere. */}
+                {!guest && <CastAndCrew people={data.People} />}
                 <Details item={data} />
-                {(data.Type === 'Movie' || data.Type === 'Series') && (
-                  <Similar itemId={data.Id!} />
-                )}
+                {!guest &&
+                  (data.Type === 'Movie' || data.Type === 'Series') && (
+                    <Similar itemId={data.Id!} />
+                  )}
               </AfterHeader>
             </EpisodeChoiceProvider>
           </ItemTrailerContext.Provider>
