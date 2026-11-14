@@ -59,6 +59,7 @@ import { RandomPick } from '@/components/media/random-pick';
 import { ItemMenuHost } from '@/components/media/item-menu';
 import { PlayerPage } from '@/app/player/page';
 import { LinkPage } from '@/app/link/page';
+import { PreshowDialog } from '@/features/player/preshow-dialog';
 import { GlideLayers } from './glide-layers';
 import { NewAppNotice, packagedTv } from './new-app-notice';
 import { UpdatePrompt } from './update-prompt';
@@ -418,6 +419,7 @@ export function WebLayout() {
                   <RemoteTarget />
                   <ReminderHost />
                   <RandomPick />
+                  <PreshowDialog />
                   <PlaylistsHost />
                   {currentHost().watchNext && <WatchNextSync />}
                   <ItemMenuHost>
