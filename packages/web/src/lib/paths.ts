@@ -62,6 +62,14 @@ export const to = {
     }: { name?: string; startMs?: number; request?: string } = {}
   ) =>
     `/play/link?url=${encodeURIComponent(text)}${name ? `&name=${encodeURIComponent(name)}` : ''}${startMs ? `&start=${Math.round(startMs)}` : ''}${request ? `&request=${encodeURIComponent(request)}` : ''}`,
+  /** Bumpers and trailers before the movie, which then plays as `play` would. */
+  preshow: (
+    itemId: string,
+    sourceId: string,
+    showing: { kind: 'length' | 'showtime'; minutes: number },
+    playlist?: string
+  ) =>
+    `/play/preshow/${itemId}?source=${sourceId}&${showing.kind}=${showing.minutes}${playlist ? `&playlist=${playlist}` : ''}`,
 };
 
 /** An episode has no page of its own; it opens its show at its season. */
