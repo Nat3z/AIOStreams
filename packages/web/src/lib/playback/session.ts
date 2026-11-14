@@ -61,7 +61,8 @@ export const playbackKey = (playing: Playback | LinkPlayback): string =>
     ? `link|${playing.link}|${playing.request ?? ''}`
     : `${playing.itemId}|${playing.sourceId}|${playing.playlist ?? ''}`;
 
-const onPlayerPage = () => /^#\/play\/(?!trailer\/)/.test(window.location.hash);
+const onPlayerPage = () =>
+  /^#\/play\/(?!trailer\/|preshow\/)/.test(window.location.hash);
 
 /** Apps that can draw their video small over the page, and the page's own video. */
 function framed(): boolean {
