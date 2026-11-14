@@ -1394,6 +1394,10 @@ msgstr "Det gick inte att välja ett alternativ."
 msgid "Could not read that file"
 msgstr "Det gick inte att läsa filen"
 
+#: src/app/downloads/page.tsx
+msgid "Could not save it"
+msgstr ""
+
 #: src/lib/jellyfin/user-config.ts
 msgid "Could not save that setting"
 msgstr "Det gick inte att spara inställningen"
@@ -1743,6 +1747,10 @@ msgstr "Hämtningar"
 #: src/app/settings/downloads.tsx
 msgid "Downloads at once"
 msgstr "Samtidiga hämtningar"
+
+#: src/app/downloads/page.tsx
+msgid "Downloads run while the app is open, and carry on where they stopped when it opens again."
+msgstr ""
 
 #: src/app/settings/downloads.tsx
 msgid "Downloads wait for Wi-Fi or another unmetered network rather than use mobile data."
@@ -4316,6 +4324,10 @@ msgstr "Spara undertexter"
 #: src/app/settings/cache.tsx
 msgid "Save title pages"
 msgstr "Spara titelsidor"
+
+#: src/app/downloads/page.tsx
+msgid "Save to device"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Save what you browse"
