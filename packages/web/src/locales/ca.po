@@ -1431,6 +1431,10 @@ msgstr "No se n'ha pogut escollir un."
 msgid "Could not read that file"
 msgstr "No s'ha pogut llegir aquest fitxer"
 
+#: src/app/downloads/page.tsx
+msgid "Could not save it"
+msgstr ""
+
 #: src/lib/jellyfin/user-config.ts
 msgid "Could not save that setting"
 msgstr "No s'ha pogut desar aquest paràmetre"
@@ -1781,6 +1785,10 @@ msgstr "Descàrregues"
 #: src/app/settings/downloads.tsx
 msgid "Downloads at once"
 msgstr "Descàrregues simultànies"
+
+#: src/app/downloads/page.tsx
+msgid "Downloads run while the app is open, and carry on where they stopped when it opens again."
+msgstr ""
 
 #: src/app/settings/downloads.tsx
 msgid "Downloads wait for Wi-Fi or another unmetered network rather than use mobile data."
@@ -4435,6 +4443,10 @@ msgstr "Desa els subtítols"
 #: src/app/settings/cache.tsx
 msgid "Save title pages"
 msgstr "Desa les pàgines de títols"
+
+#: src/app/downloads/page.tsx
+msgid "Save to device"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Save what you browse"
