@@ -19,11 +19,7 @@ import {
   type TvLayout,
   type TvNavigation,
 } from '@/lib/settings';
-import {
-  Answer,
-  AnswerGroup,
-  Pills,
-} from './_components/common';
+import { Answer, AnswerGroup, Pills } from './_components/common';
 import { startPages } from '@/lib/start-page';
 
 /* What follows the user comes first, then what's kept on this device. */
@@ -157,30 +153,26 @@ function Navigation() {
   const shown = shownBackground(background);
 
   return (
-    <AnswerGroup
-      name="navigation"
-      title={t`Navigation`}
-      holds="device"
-    >
+    <AnswerGroup name="navigation" title={t`Navigation`} holds="device">
       {!phone() && (
-      <Answer
-        label={t`TV layout`}
-        help={t`Larger, for reading from across the room and moving around with a remote or controller. Automatic uses it on TVs and games consoles. The app reloads to change it.`}
-      >
-        <Pills
+        <Answer
           label={t`TV layout`}
-          options={[
-            { value: 'auto', label: t`Automatic` },
-            { value: 'on', label: t`On` },
-            { value: 'off', label: t`Off` },
-          ]}
-          isOn={(v) => v === layout}
-          onPick={(v) => {
-            setLayout(v as TvLayout);
-            location.reload();
-          }}
-        />
-      </Answer>
+          help={t`Larger, for reading from across the room and moving around with a remote or controller. Automatic uses it on TVs and games consoles. The app reloads to change it.`}
+        >
+          <Pills
+            label={t`TV layout`}
+            options={[
+              { value: 'auto', label: t`Automatic` },
+              { value: 'on', label: t`On` },
+              { value: 'off', label: t`Off` },
+            ]}
+            isOn={(v) => v === layout}
+            onPick={(v) => {
+              setLayout(v as TvLayout);
+              location.reload();
+            }}
+          />
+        </Answer>
       )}
       <Answer
         label={t`Start on`}
