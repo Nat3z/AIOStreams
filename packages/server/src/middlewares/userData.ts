@@ -14,6 +14,8 @@ import {
   VARIANT_QUERY_PARAM,
   VARIANT_PATH_PARAM,
   StremioTokenRepository,
+  isOwner,
+  profileById,
   config as appConfig,
   type UserData,
 } from '@aiostreams/core';
@@ -137,19 +139,14 @@ export const userDataMiddleware = async (
       'encryptedPassword' | 'ip' | 'installUrl' | 'watchPersona'
     > = { encryptedPassword, ip: req.userIp };
     if (tokenPersona !== undefined) {
-      const saved = loaded.saved;
-      const persona = tokenPersona
-        ? saved.jellyfin?.personas?.find((p) => p.id === tokenPersona)
-        : null;
-      if (tokenPersona && !persona) {
+      const profile = profileById(loaded.saved, tokenPersona ?? '');
+      if (!profile) {
         next(new APIError(constants.ErrorCode.USER_INVALID_DETAILS));
         return;
       }
-      tokenVariants = persona
-        ? (persona.variants ?? [])
-        : (saved.jellyfin?.primary?.variants ?? []);
+      tokenVariants = profile.variants ?? [];
       fields.installUrl = `${appConfig.bootstrap.baseUrl}/s/${req.params.stremioToken}`;
-      fields.watchPersona = persona?.id;
+      fields.watchPersona = isOwner(profile) ? undefined : profile.id;
     }
 
     if (resource === 'configure') {

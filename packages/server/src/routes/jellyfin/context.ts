@@ -490,7 +490,7 @@ async function buildContext(
   let leafEvidence: Promise<LeafEvidence> | null = null;
   const finalUserData: UserData = {
     ...config.userData,
-    watchPersona: persona?.id,
+    watchPersona: isOwner(profile) ? undefined : profile.id,
   };
   const engineOf = ({ userData, setupKey }: typeof config) =>
     new AIOStreams(userData, {
@@ -498,7 +498,8 @@ async function buildContext(
       path: 'jellyfin',
       setupKey,
     }).initialise();
-  const getEngine = () => (engine ??= engineOf(config));
+  const getEngine = () =>
+    (engine ??= engineOf({ ...config, userData: finalUserData }));
   const getViews = () =>
     (views ??= getEngine().then((e) => listViews(e, finalUserData)));
   const getLeafEvidence = () =>
