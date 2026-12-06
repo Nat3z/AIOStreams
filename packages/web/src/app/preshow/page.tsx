@@ -411,6 +411,8 @@ function PlayedClip({
     item: props.clip.item ?? props.movie,
     url,
     source,
+    // Bumpers and trailers pick no tracks by the user's preferences.
+    prefs: {},
     startMs: 0,
     startPaused: props.held,
     onEnded: props.onSkip,
@@ -537,6 +539,8 @@ function EmbeddedClip({ id, ...props }: ClipProps & { id: string }) {
     item: props.clip.item ?? props.movie,
     url,
     source,
+    // Bumpers and trailers pick no tracks by the user's preferences.
+    prefs: {},
     startMs: 0,
     startPaused: props.held,
     onEnded: props.onSkip,
