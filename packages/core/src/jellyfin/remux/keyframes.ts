@@ -3,7 +3,7 @@ import {
   readElementId,
   readElementSize,
   SEGMENT_ID,
-} from '../../usenet/ebml/varint.js';
+} from './ebml.js';
 import type { FileReader } from '../../media-info/loopback.js';
 
 const SEEK_HEAD_ID = 0x114d9b74;
