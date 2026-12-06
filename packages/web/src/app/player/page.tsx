@@ -237,10 +237,10 @@ export function PlayerPage({
       ? download
       : undefined;
   const { client } = useSession();
-  const opened = useOpenedDownload(saved);
+  const openedDownload = useOpenedDownload(saved);
   // One the browser can no longer open plays from the server.
-  const local = opened ?? undefined;
-  const opening = !!saved && opened === undefined;
+  const local = openedDownload ?? undefined;
+  const opening = !!saved && openedDownload === undefined;
   const fetched = useItem(itemId);
   const item = { ...fetched, data: fetched.data ?? local?.item };
   const listed = usePlaybackInfo(itemId, { enabled: !local && !sourceId });
