@@ -5,8 +5,13 @@ import {
   resolvePlaybackTarget,
 } from '../../main/failover.js';
 import { unwrapProxyUrl } from '../../proxy/token.js';
-import { decodeUsenetStreamUrl } from '../../usenet/integration/tokens.js';
-import { engineReader, httpReader } from '../../media-info/readers.js';
+import { decodeEngineStreamUrl } from '../../engine/urls.js';
+import {
+  httpReader,
+  qbittorrentReader,
+  torrentReader,
+  usenetReader,
+} from '../../media-info/readers.js';
 import type { OpenedFile } from '../../media-info/probe.js';
 import { fileStreamsOf } from '../media.js';
 import type { DeviceProfile, MediaSourceRecord } from '../types.js';
@@ -129,8 +134,16 @@ export async function openVersion(
       ? record.url
       : ((await resolveExternalTarget(record.url, {}, signal)) ?? record.url);
   if (!resolved) throw new Error('the file is still downloading');
-  const token = decodeUsenetStreamUrl(resolved);
-  if (token) return engineReader(token);
+  // The engine's own streams are read from it, not over HTTP.
+  const engine = decodeEngineStreamUrl(resolved);
+  switch (engine?.kind) {
+    case 'usenet':
+      return usenetReader(engine.token);
+    case 'torrent':
+      return torrentReader(engine.token);
+    case 'qbittorrent':
+      return qbittorrentReader(engine.token);
+  }
   return httpReader(resolved, signal, headers, REMUX_READ_CAP);
 }
 
