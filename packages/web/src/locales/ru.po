@@ -20,6 +20,15 @@ msgstr "(вы)"
 msgid "{0, plural, one {# badge of your own} other {# badges of your own}}"
 msgstr "{0, plural, one {# ваш значок} few {# ваших значка} many {# ваших значков} other {# ваших значков}}"
 
+#. placeholder {0}: hours / 24
+#: src/components/guest-share.tsx
+msgid "{0, plural, one {# day} other {# days}}"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "{across} posters fit across a row in a wide window."
+msgstr ""
+
 #: src/app/sign-in/page.tsx
 msgid "{address} did not answer. Check that it is running, then try again."
 msgstr "{address} не отвечает. Убедитесь, что он запущен, затем попробуйте ещё раз."
@@ -77,6 +86,10 @@ msgstr "{count, plural, one {Добавлена # загрузка} few {Доб�
 msgid "{count, plural, one {Trailer} other {Trailers}}"
 msgstr "{count, plural, one {Трейлер} few {Трейлера} many {Трейлеров} other {Трейлеры}}"
 
+#: src/app/guest/page.tsx
+msgid "{days} days left"
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "{down} ({downloaded} in all)"
 msgstr "{down} (всего {downloaded})"
@@ -93,7 +106,8 @@ msgstr "{downloaded} скачано"
 msgid "{episodeCount, plural, one {# episode watched} other {# episodes watched}}"
 msgstr "{episodeCount, plural, one {Просмотрена # серия} few {Просмотрено # серии} many {Просмотрено # серий} other {Просмотрено # серий}}"
 
-#: src/app/downloads/page.tsx src/app/history/page.tsx
+#: src/app/downloads/page.tsx
+#: src/app/history/page.tsx
 #: src/app/item/_components/seasons.tsx
 #: src/features/downloads/choose-episodes.tsx
 msgid "{episodeCount, plural, one {# episode} other {# episodes}}"
@@ -139,6 +153,10 @@ msgstr "{help} {bytes}."
 msgid "{host}'s party"
 msgstr "Совместный просмотр: {host}"
 
+#: src/components/guest-share.tsx
+msgid "{hours, plural, one {# hour} other {# hours}}"
+msgstr ""
+
 #. Hours, as in 2h
 #: src/lib/format.ts
 msgid "{hours}h"
@@ -165,11 +183,25 @@ msgstr "Клавиша {key} уже занята: {taken}"
 msgid "{label}: {shown}"
 msgstr "{label}: {shown}"
 
-#: src/app/downloads/page.tsx src/app/home/page.tsx
+#: src/components/guest-share.tsx
+msgid "{left, plural, one {# more link you can make this month} other {# more links you can make this month}}"
+msgstr ""
+
+#: src/app/downloads/page.tsx
+#: src/app/home/page.tsx
 #: src/app/live-tv/_components/channel-details.tsx
-#: src/components/media/card-preview.tsx src/components/media/episodes.tsx
+#: src/components/media/card-preview.tsx
+#: src/components/media/episodes.tsx
 msgid "{left} left"
 msgstr "Осталось {left}"
+
+#: src/features/player/preshow-dialog.tsx
+msgid "{m, plural, one {# min} other {# min}}"
+msgstr ""
+
+#: src/features/player/options.tsx
+msgid "{m, plural, one {# minute} other {# minutes}}"
+msgstr ""
 
 #: src/features/party/not-in-party.tsx
 msgid "{members, plural, one {# watching} other {# watching}}"
@@ -215,6 +247,10 @@ msgstr "{name} выходит {day} ({until}). Всё равно скачать?
 #: src/features/versions/unaired-question.tsx
 msgid "{name} airs {day} ({until}). Play it anyway?"
 msgstr "{name} выходит {day} ({until}). Всё равно воспроизвести?"
+
+#: src/app/preshow/page.tsx
+msgid "{name} in {left}"
+msgstr ""
 
 #: src/features/party/party-host.tsx
 msgid "{name} joined the party"
@@ -309,11 +345,13 @@ msgstr "{source} · файл изменился"
 msgid "{source} · version {next} is out"
 msgstr "{source} · вышла версия {next}"
 
-#: src/features/player/controls.tsx src/features/player/picture-in-picture.tsx
+#: src/features/player/controls.tsx
+#: src/features/player/picture-in-picture.tsx
 msgid "{stepSeconds, plural, one {Back # second} other {Back # seconds}}"
 msgstr "{stepSeconds, plural, one {Назад на # секунду} few {Назад на # секунды} many {Назад на # секунд} other {Назад на # секунд}}"
 
-#: src/features/player/controls.tsx src/features/player/picture-in-picture.tsx
+#: src/features/player/controls.tsx
+#: src/features/player/picture-in-picture.tsx
 msgid "{stepSeconds, plural, one {Forward # second} other {Forward # seconds}}"
 msgstr "{stepSeconds, plural, one {Вперёд на # секунду} few {Вперёд на # секунды} many {Вперёд на # секунд} other {Вперёд на # секунд}}"
 
@@ -358,6 +396,10 @@ msgstr "Использовано {used}. При превышении снача�
 msgid "{value}%"
 msgstr "{value}%"
 
+#: src/app/settings/account.tsx
+msgid "{watching, plural, one {# watching now} other {# watching now}}"
+msgstr ""
+
 #: src/features/party/party-layer.tsx
 msgid "{who} jumped to {to}"
 msgstr "{who} переходит к {to}"
@@ -373,6 +415,10 @@ msgstr "{who} продолжает просмотр"
 #: src/features/party/party-layer.tsx
 msgid "{who} started {title}"
 msgstr "{who} запускает «{title}»"
+
+#: src/app/guest/page.tsx
+msgid "{whole} h left"
+msgstr ""
 
 #: src/lib/playback/sound.ts
 msgid "+{amount} ms"
@@ -418,6 +464,10 @@ msgstr "12-часовой ({twelve})"
 msgid "24-hour ({twentyFour})"
 msgstr "24-часовой ({twentyFour})"
 
+#: src/app/settings/profile.tsx
+msgid "4 to 12 digits."
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "5.1 surround"
 msgstr "Объёмный звук 5.1"
@@ -426,9 +476,21 @@ msgstr "Объёмный звук 5.1"
 msgid "7.1 surround"
 msgstr "Объёмный звук 7.1"
 
+#: src/app/settings/player-example.tsx
+msgid "8s"
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "A badge shows on each version whose text matches its pattern: the name and description your formatter writes, the file name, and the tags read from it."
 msgstr "Значок отображается на каждой версии, текст которой соответствует шаблону: название и описание из вашего форматтера, имя файла и считанные из него теги."
+
+#: src/app/settings/player-example.tsx
+msgid "A button lets you skip the intro."
+msgstr ""
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "A cleaner Jellyfin app, with downloads."
+msgstr ""
 
 #: src/features/party/not-in-party.tsx
 msgid "A code is looked up on the relay picked above."
@@ -441,6 +503,10 @@ msgstr "День"
 #: src/components/shell/new-app-notice.tsx
 msgid "A faster app takes this one's place, on TVs from 2018 on. It installs beside this one, the way you installed this one: the page this code opens has it."
 msgstr "На телевизорах 2018 года и новее это приложение заменит более быстрая версия. Она устанавливается рядом тем же способом: откройте ссылку по этому коду."
+
+#: src/components/guest-share.tsx
+msgid "A guest watches through this configuration's proxy, so the debrid service only ever sees one address. Set up a proxy on the configuration page first."
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "A month"
@@ -510,7 +576,12 @@ msgstr "Акцентный цвет"
 msgid "Accept incoming connections"
 msgstr "Принимать входящие подключения"
 
-#: src/app/settings/page.tsx src/components/shell/layout.tsx
+#: src/app/preshow/page.tsx
+msgid "Accompany this feature"
+msgstr ""
+
+#: src/app/settings/page.tsx
+#: src/components/shell/layout.tsx
 #: src/components/shell/nav/mobile-nav.tsx
 #: src/components/shell/nav/top-account-menu.tsx
 #: src/components/shell/nav/top-tabs.tsx
@@ -520,6 +591,10 @@ msgstr "Аккаунт"
 #: src/app/settings/cache.tsx
 msgid "Account and server"
 msgstr "Аккаунт и сервер"
+
+#: src/app/settings/profile.tsx
+msgid "Accounts"
+msgstr ""
 
 #: src/lib/format.ts
 msgctxt "genre"
@@ -535,14 +610,18 @@ msgstr "Боевик и приключения"
 msgid "Actions"
 msgstr "Действия"
 
-#: src/app/history/page.tsx src/app/home/page.tsx src/app/settings/apps.tsx
-#: src/app/settings/cache.tsx src/app/settings/interface.tsx
+#: src/app/history/page.tsx
+#: src/app/home/page.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/cache.tsx
+#: src/app/settings/interface.tsx
 #: src/components/shell/layout.tsx
 msgid "Activity"
 msgstr "Активность"
 
 #: src/app/settings/_components/css-items.tsx
-#: src/app/settings/_components/pack-list.tsx src/app/settings/streaming.tsx
+#: src/app/settings/_components/pack-list.tsx
+#: src/app/settings/streaming.tsx
 #: src/features/community/browser.tsx
 msgid "Add"
 msgstr "Добавить"
@@ -571,7 +650,8 @@ msgstr "Добавить клавишу для «{label}»"
 msgid "Add a language"
 msgstr "Добавить язык"
 
-#: src/app.tsx src/app/servers/page.tsx
+#: src/app.tsx
+#: src/app/servers/page.tsx
 msgid "Add a server"
 msgstr "Добавить сервер"
 
@@ -597,16 +677,22 @@ msgstr "В избранное"
 msgid "Add from Continue watching"
 msgstr "Добавить из «Продолжить просмотр»"
 
-#: src/app/item/_components/actions.tsx src/components/media/item-menu.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/media/item-menu.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Add to playlist"
 msgstr "Добавить в плейлист"
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Add to the app"
+msgstr ""
 
 #: src/features/playlists/playlists.tsx
 msgid "Add to this playlist"
 msgstr "Добавить в этот плейлист"
 
-#: src/features/community/browser.tsx src/features/player/options.tsx
+#: src/features/community/browser.tsx
+#: src/features/player/options.tsx
 msgid "Added"
 msgstr "Добавлено"
 
@@ -614,9 +700,14 @@ msgstr "Добавлено"
 msgid "Added {name}"
 msgstr "Добавлено: {name}"
 
-#: src/app/player/page.tsx src/features/playlists/playlists.tsx
+#: src/app/player/page.tsx
+#: src/features/playlists/playlists.tsx
 msgid "Added to {name}"
 msgstr "Добавлено в «{name}»"
+
+#: src/app/settings/profile.tsx
+msgid "Addons, catalogs and everyone's accounts."
+msgstr ""
 
 #: src/app/settings/account.tsx
 msgid "Addons, catalogs and profiles are set up on the configuration page."
@@ -647,6 +738,10 @@ msgctxt "genre"
 msgid "Adventure"
 msgstr "Приключения"
 
+#: src/app/welcome/page.tsx
+msgid "Again"
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "Ahead"
 msgstr "Впереди"
@@ -667,13 +762,16 @@ msgstr "Выходит {day} · {until}"
 msgid "airs {until}"
 msgstr "выходит {until}"
 
-#: src/app/discover/page.tsx src/app/favourites/page.tsx
-#: src/app/settings/browsing.tsx src/components/media/kind-tabs.tsx
+#: src/app/discover/page.tsx
+#: src/app/favourites/page.tsx
+#: src/app/settings/browsing.tsx
+#: src/components/media/kind-tabs.tsx
 #: src/features/versions/version-list.tsx
 msgid "All"
 msgstr "Все"
 
-#: src/app/home/page.tsx src/features/live-tv/live-tv.ts
+#: src/app/home/page.tsx
+#: src/features/live-tv/live-tv.ts
 msgid "All channels"
 msgstr "Все каналы"
 
@@ -713,7 +811,9 @@ msgstr "Также при возвращении спустя полчаса. П
 msgid "Alt"
 msgstr "Alt"
 
-#: src/app/settings/audio.tsx src/app/settings/interface.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/interface.tsx
+#: src/app/settings/player-example.tsx
 #: src/app/settings/subtitles.tsx
 msgid "Always"
 msgstr "Всегда"
@@ -726,7 +826,8 @@ msgstr "Всегда показывать субтитры на вашем яз�
 msgid "An audio track you pick plays again the next time you watch that title, and in a show's other episodes. Picking what the settings above would play forgets it."
 msgstr "Выбранная аудиодорожка будет включаться при следующем просмотре этого фильма или в других сериях сериала. Выбор дорожки по умолчанию из настроек выше сбрасывает запоминание."
 
-#: src/lib/hosts/jellyfin-android.ts src/lib/hosts/shell/android.ts
+#: src/lib/hosts/jellyfin-android.ts
+#: src/lib/hosts/shell/android.ts
 msgid "Android app"
 msgstr "Приложение для Android"
 
@@ -744,7 +845,8 @@ msgctxt "genre"
 msgid "Anime"
 msgstr "Аниме"
 
-#: src/app/settings/player.tsx src/lib/input/actions.ts
+#: src/app/settings/player.tsx
+#: src/lib/input/actions.ts
 msgid "Anime upscaling"
 msgstr "Апскейлинг аниме"
 
@@ -760,11 +862,32 @@ msgstr "Апскейлинг аниме: вкл."
 msgid "Another relay"
 msgstr "Другой ретранслятор"
 
+#: src/app/settings/profile.tsx
+msgid "Any"
+msgstr ""
+
+#: src/components/guest-share.tsx
+msgid "Anyone can open the link, so this caps how many play at once."
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Anyone using this device can switch to you without it."
+msgstr ""
+
+#: src/app/settings/account.tsx
+msgid "Anyone watching with it stops now, and the link no longer opens."
+msgstr ""
+
 #: src/features/party/not-in-party.tsx
 msgid "Anyone with the invite can join, from any server."
 msgstr "Присоединиться по приглашению может любой пользователь с любого сервера."
 
-#: src/app/settings/page.tsx src/lib/hosts/native-shell.ts
+#: src/components/guest-share.tsx
+msgid "Anyone with the link can watch <0>{title}</0> without an account, through your configuration."
+msgstr ""
+
+#: src/app/settings/page.tsx
+#: src/lib/hosts/native-shell.ts
 msgid "App"
 msgstr "Приложение"
 
@@ -836,6 +959,10 @@ msgstr "Изображения"
 msgid "As the host"
 msgstr "Как ведущий"
 
+#: src/app/settings/player-example.tsx
+msgid "As the version marks them"
+msgstr ""
+
 #: src/components/media/sort-picker.tsx
 msgid "Ascending"
 msgstr "По возрастанию"
@@ -843,6 +970,10 @@ msgstr "По возрастанию"
 #: src/app/settings/playback.tsx
 msgid "Ask if you are still watching"
 msgstr "Спрашивать, смотрите ли вы ещё"
+
+#: src/app/settings/player-example.tsx
+msgid "Ask me"
+msgstr ""
 
 #: src/app/settings/account.tsx
 msgid "Ask when the app opens"
@@ -852,7 +983,13 @@ msgstr "Спрашивать при открытии приложения"
 msgid "At 0% there is no background."
 msgstr "При 0% фон отсутствует."
 
-#: src/app/settings/page.tsx src/features/player/options.tsx
+#: src/app/settings/profile.tsx
+#: src/app/welcome/page.tsx
+msgid "At least {min} characters"
+msgstr ""
+
+#: src/app/settings/page.tsx
+#: src/features/player/options.tsx
 #: src/features/remote/remote-sheet.tsx
 msgid "Audio"
 msgstr "Аудио"
@@ -877,21 +1014,27 @@ msgstr "Аудио: {label}"
 msgid "Auto-play the first version"
 msgstr "Автозапуск первой версии"
 
-#: src/app/settings/audio.tsx src/app/settings/browsing.tsx
-#: src/app/settings/interface.tsx src/app/settings/player.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/interface.tsx
+#: src/app/settings/player.tsx
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: src/app/settings/browsing.tsx
-msgid "Automatic lists episodes on narrow screens and puts them in a row on wide ones."
-msgstr "В автоматическом режиме серии выводятся списком на узких экранах и в ряд на широких."
-
-#: src/app/link/page.tsx src/app/player/page.tsx src/app/servers/page.tsx
-#: src/app/settings/_components/licenses.tsx src/app/sign-in/page.tsx
-#: src/app/trailer/page.tsx src/components/back-button.tsx
-#: src/components/shell/history-buttons.tsx src/features/party/not-in-party.tsx
-#: src/features/player/controls.tsx src/features/player/failure.tsx
-#: src/features/player/next-episode.tsx src/lib/input/actions.ts
+#: src/app/link/page.tsx
+#: src/app/player/page.tsx
+#: src/app/servers/page.tsx
+#: src/app/settings/_components/licenses.tsx
+#: src/app/sign-in/page.tsx
+#: src/app/trailer/page.tsx
+#: src/app/welcome/page.tsx
+#: src/components/back-button.tsx
+#: src/components/shell/history-buttons.tsx
+#: src/features/party/not-in-party.tsx
+#: src/features/player/controls.tsx
+#: src/features/player/failure.tsx
+#: src/features/player/next-episode.tsx
+#: src/lib/input/actions.ts
 msgid "Back"
 msgstr "Назад"
 
@@ -904,7 +1047,8 @@ msgid "Back in the player"
 msgstr "«Назад» в плеере"
 
 #: src/app/settings/_components/version-settings.tsx
-#: src/app/settings/subtitles.tsx src/app/settings/theme.tsx
+#: src/app/settings/subtitles.tsx
+#: src/app/settings/theme.tsx
 msgid "Background"
 msgstr "Фон"
 
@@ -928,6 +1072,10 @@ msgstr "Значки от сообщества"
 msgid "Bar"
 msgstr "Панель"
 
+#: src/app/settings/profile.tsx
+msgid "Because you watched"
+msgstr ""
+
 #: src/app/settings/playback.tsx
 msgid "Before the end"
 msgstr "До конца"
@@ -936,7 +1084,8 @@ msgstr "До конца"
 msgid "Below zero plays the sound earlier, as for wireless headphones that lag behind the picture."
 msgstr "Значения ниже нуля опережают звук — полезно для беспроводных наушников с задержкой."
 
-#: src/features/player/options.tsx src/lib/input/actions.ts
+#: src/features/player/options.tsx
+#: src/lib/input/actions.ts
 msgid "Bigger subtitles"
 msgstr "Увеличить субтитры"
 
@@ -1026,7 +1175,8 @@ msgstr "Домашняя страница браузера"
 msgid "Browser Search"
 msgstr "Поиск в браузере"
 
-#: src/app/settings/page.tsx src/lib/discord.ts
+#: src/app/settings/page.tsx
+#: src/lib/discord.ts
 msgid "Browsing"
 msgstr "Обзор"
 
@@ -1042,15 +1192,28 @@ msgstr "Встроенный mpv"
 msgid "Built-in player"
 msgstr "Встроенный плеер"
 
+#: src/app/settings/playback.tsx
+msgid "Bumpers"
+msgstr ""
+
+#: src/features/player/preshow-dialog.tsx
+msgid "Bumpers and trailers for other movies, then the movie."
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Buttons, progress bars and highlights."
 msgstr "Кнопки, индикаторы прогресса и выделения."
+
+#: src/app/preshow/page.tsx
+msgid "By the Motion Picture Association of America, Inc."
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Bytes already played were wrong"
 msgstr "Уже воспроизведённые байты оказались повреждены"
 
-#: src/app/settings/page.tsx src/lib/hosts/shell/player.ts
+#: src/app/settings/page.tsx
+#: src/lib/hosts/shell/player.ts
 msgid "Cache"
 msgstr "Кэш"
 
@@ -1058,16 +1221,21 @@ msgstr "Кэш"
 msgid "Cache size"
 msgstr "Размер кэша"
 
-#: src/app/calendar/page.tsx src/app/home/page.tsx src/app/settings/apps.tsx
-#: src/app/settings/interface.tsx src/components/shell/layout.tsx
+#: src/app/calendar/page.tsx
+#: src/app/home/page.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/interface.tsx
+#: src/components/shell/layout.tsx
 msgid "Calendar"
 msgstr "Календарь"
 
-#: src/app/servers/page.tsx src/app/sign-in/page.tsx
+#: src/app/servers/page.tsx
+#: src/app/sign-in/page.tsx
 msgid "Can’t reach"
 msgstr "Нет ответа"
 
-#: src/app/sign-in/page.tsx src/components/shell/unreachable.tsx
+#: src/app/sign-in/page.tsx
+#: src/components/shell/unreachable.tsx
 #: src/lib/jellyfin/client.ts
 msgid "Can't reach the server"
 msgstr "Не удалось подключиться к серверу"
@@ -1076,11 +1244,20 @@ msgstr "Не удалось подключиться к серверу"
 msgid "Can’t reach the server"
 msgstr "Не удалось подключиться к серверу"
 
-#: src/app/downloads/page.tsx src/app/settings/_components/version-settings.tsx
-#: src/app/settings/streaming.tsx src/components/send-report.tsx
-#: src/features/playlists/playlists.tsx src/lib/i18n.ts
+#: src/app/downloads/page.tsx
+#: src/app/settings/_components/version-settings.tsx
+#: src/app/settings/profile.tsx
+#: src/app/settings/streaming.tsx
+#: src/components/send-report.tsx
+#: src/features/player/preshow-dialog.tsx
+#: src/features/playlists/playlists.tsx
+#: src/lib/i18n.ts
 msgid "Cancel"
 msgstr "Отмена"
+
+#: src/app/settings/browsing.tsx
+msgid "Card you rest on"
+msgstr ""
 
 #: src/app/settings/browsing.tsx
 msgid "Cards"
@@ -1106,11 +1283,20 @@ msgstr "Изменить"
 msgid "Change folder"
 msgstr "Сменить папку"
 
+#: src/app/settings/profile.tsx
+msgid "Change password"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Change PIN"
+msgstr ""
+
 #: src/app/settings/_components/reaction-setting.tsx
 msgid "Change reactions"
 msgstr "Изменить реакции"
 
-#: src/app/settings/account.tsx src/app/sign-in/page.tsx
+#: src/app/settings/account.tsx
+#: src/app/sign-in/page.tsx
 #: src/components/media/no-catalogs.tsx
 msgid "Change server"
 msgstr "Сменить сервер"
@@ -1139,9 +1325,13 @@ msgstr "Предыдущий канал"
 msgid "Channel up"
 msgstr "Следующий канал"
 
-#: src/app/favourites/page.tsx src/app/live-tv/page.tsx src/app/search/page.tsx
-#: src/app/settings/audio.tsx src/features/live-tv/channel-list.tsx
-#: src/features/player/live.tsx src/features/player/options.tsx
+#: src/app/favourites/page.tsx
+#: src/app/live-tv/page.tsx
+#: src/app/search/page.tsx
+#: src/app/settings/audio.tsx
+#: src/features/live-tv/channel-list.tsx
+#: src/features/player/live.tsx
+#: src/features/player/options.tsx
 msgid "Channels"
 msgstr "Каналы"
 
@@ -1149,11 +1339,13 @@ msgstr "Каналы"
 msgid "Channels show here once your setup has an addon with live TV."
 msgstr "Каналы появятся здесь, когда в вашей конфигурации будет дополнение с прямым эфиром."
 
-#: src/features/player/chapters.tsx src/features/player/keys.ts
+#: src/features/player/chapters.tsx
+#: src/features/player/keys.ts
 msgid "Chapter {number}"
 msgstr "Глава {number}"
 
-#: src/features/player/chapters.tsx src/features/player/options.tsx
+#: src/features/player/chapters.tsx
+#: src/features/player/options.tsx
 msgid "Chapters"
 msgstr "Главы"
 
@@ -1165,7 +1357,8 @@ msgstr "Чат"
 msgid "Check now"
 msgstr "Проверить сейчас"
 
-#: src/app/settings/apps.tsx src/lib/hosts/shell/updates.ts
+#: src/app/settings/apps.tsx
+#: src/lib/hosts/shell/updates.ts
 msgid "Checking…"
 msgstr "Проверка…"
 
@@ -1194,7 +1387,8 @@ msgstr "Выбрать версию"
 msgid "Choose episodes"
 msgstr "Выбрать серии"
 
-#: src/app/settings/cache.tsx src/app/settings/streaming.tsx
+#: src/app/settings/cache.tsx
+#: src/app/settings/streaming.tsx
 msgid "Clear"
 msgstr "Очистить"
 
@@ -1215,7 +1409,8 @@ msgid "Clear selection"
 msgstr "Снять выделение"
 
 #: src/components/shell/crash-report.tsx
-#: src/components/shell/window-controls.tsx src/features/player/mini-player.tsx
+#: src/components/shell/window-controls.tsx
+#: src/features/player/mini-player.tsx
 #: src/features/player/picture-in-picture.tsx
 msgid "Close"
 msgstr "Закрыть"
@@ -1232,8 +1427,10 @@ msgstr "Код скопирован"
 msgid "Code or invite link"
 msgstr "Код или ссылка-приглашение"
 
-#: src/app/discover/page.tsx src/app/item/_components/collection.tsx
-#: src/app/search/page.tsx src/lib/format.ts
+#: src/app/discover/page.tsx
+#: src/app/item/_components/collection.tsx
+#: src/app/search/page.tsx
+#: src/lib/format.ts
 msgid "Collections"
 msgstr "Коллекции"
 
@@ -1258,7 +1455,8 @@ msgctxt "genre"
 msgid "Comedy"
 msgstr "Комедия"
 
-#: src/app/settings/audio.tsx src/lib/playback/controller.ts
+#: src/app/settings/audio.tsx
+#: src/lib/playback/controller.ts
 msgid "Commentary"
 msgstr "Комментарии"
 
@@ -1274,7 +1472,12 @@ msgstr "Совместимость"
 msgid "Composer"
 msgstr "Композитор"
 
+#: src/app/welcome/welcome-apps.tsx
+msgid "Computer"
+msgstr ""
+
 #: src/app/settings/account.tsx
+#: src/app/settings/profile.tsx
 msgid "Configuration"
 msgstr "Конфигурация"
 
@@ -1282,11 +1485,8 @@ msgstr "Конфигурация"
 msgid "Configuration ids are left out of their copy too."
 msgstr "Идентификаторы конфигурации также исключаются из их копии."
 
-#: src/app/sign-in/page.tsx
-msgid "Configuration password"
-msgstr "Пароль конфигурации"
-
-#: src/app/item/_components/no-details.tsx src/components/media/no-catalogs.tsx
+#: src/app/item/_components/no-details.tsx
+#: src/components/media/no-catalogs.tsx
 msgid "Configure"
 msgstr "Настроить"
 
@@ -1295,6 +1495,8 @@ msgid "Confirm"
 msgstr "Подтвердить"
 
 #: src/app/servers/page.tsx
+#: src/app/settings/player-example.tsx
+#: src/app/settings/profile.tsx
 msgid "Connect"
 msgstr "Подключиться"
 
@@ -1318,12 +1520,16 @@ msgstr "Соединение потеряно"
 msgid "Connections"
 msgstr "Подключения"
 
-#: src/app.tsx src/app/sign-in/page.tsx
+#: src/app.tsx
+#: src/app/sign-in/page.tsx
+#: src/app/welcome/page.tsx
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/app/home/page.tsx src/app/settings/browsing.tsx
-#: src/components/shell/watch-next.tsx src/features/player/next-episode.tsx
+#: src/app/home/page.tsx
+#: src/app/settings/browsing.tsx
+#: src/components/shell/watch-next.tsx
+#: src/features/player/next-episode.tsx
 msgid "Continue watching"
 msgstr "Продолжить просмотр"
 
@@ -1335,11 +1541,17 @@ msgstr "Выходит"
 msgid "Controls"
 msgstr "Управление"
 
+#: src/app/welcome/welcome-apps.tsx
+msgid "Copied"
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "Copied as JSON"
 msgstr "Скопировано как JSON"
 
-#: src/app/settings/apps.tsx src/components/shell/crash-report.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/profile.tsx
+#: src/components/shell/crash-report.tsx
 msgid "Copy"
 msgstr "Копировать"
 
@@ -1351,7 +1563,9 @@ msgstr "Копировать как JSON"
 msgid "Copy code"
 msgstr "Копировать код"
 
-#: src/app/player/page.tsx src/features/party/in-party.tsx
+#: src/app/player/page.tsx
+#: src/components/guest-share.tsx
+#: src/features/party/in-party.tsx
 msgid "Copy link"
 msgstr "Копировать ссылку"
 
@@ -1363,7 +1577,8 @@ msgstr "Копировать ссылку на поток"
 msgid "Corner button"
 msgstr "Кнопка в углу"
 
-#: src/app/player/page.tsx src/features/playlists/playlists.tsx
+#: src/app/player/page.tsx
+#: src/features/playlists/playlists.tsx
 msgid "Could not add to {name}"
 msgstr "Не удалось добавить в {name}"
 
@@ -1375,6 +1590,8 @@ msgstr "Не удалось проверить: {error}"
 msgid "Could not connect: {message}"
 msgstr "Не удалось подключиться: {message}"
 
+#: src/app/settings/profile.tsx
+#: src/app/welcome/welcome-apps.tsx
 #: src/components/shell/crash-report.tsx
 msgid "Could not copy it"
 msgstr "Не удалось скопировать"
@@ -1387,13 +1604,20 @@ msgstr "Не удалось скопировать код"
 msgid "Could not copy the invite link"
 msgstr "Не удалось скопировать ссылку-приглашение"
 
-#: src/app/player/page.tsx src/features/versions/version-list.tsx
+#: src/app/player/page.tsx
+#: src/components/guest-share.tsx
+#: src/features/versions/version-list.tsx
 msgid "Could not copy the link"
 msgstr "Не удалось скопировать ссылку"
 
-#: src/app/settings/_components/version-settings.tsx src/app/settings/apps.tsx
+#: src/app/settings/_components/version-settings.tsx
+#: src/app/settings/apps.tsx
 msgid "Could not copy them"
 msgstr "Не удалось скопировать"
+
+#: src/app/settings/account.tsx
+msgid "Could not end the link"
+msgstr ""
 
 #: src/features/player/next-episode.tsx
 msgid "Could not find versions of that episode"
@@ -1468,6 +1692,10 @@ msgstr "Не удалось загрузить ваши каталоги"
 msgid "Could not load your favourites"
 msgstr "Не удалось загрузить избранное"
 
+#: src/components/guest-share.tsx
+msgid "Could not make the link"
+msgstr ""
+
 #: src/components/media/random-pick.tsx
 msgid "Could not pick one."
 msgstr "Не удалось выбрать."
@@ -1475,6 +1703,10 @@ msgstr "Не удалось выбрать."
 #: src/lib/subtitles/files.ts
 msgid "Could not read that file"
 msgstr "Не удалось прочитать этот файл"
+
+#: src/app/downloads/page.tsx
+msgid "Could not save it"
+msgstr ""
 
 #: src/lib/jellyfin/user-config.ts
 msgid "Could not save that setting"
@@ -1570,6 +1802,10 @@ msgstr "CSS от сообщества или по адресу"
 msgid "Ctrl"
 msgstr "Ctrl"
 
+#: src/app/settings/profile.tsx
+msgid "Current password"
+msgstr ""
+
 #: src/app/settings/subtitles.tsx
 msgid "Cursive"
 msgstr "Рукописный"
@@ -1624,7 +1860,9 @@ msgstr "Тёмно-фиолетовый"
 
 #. No colour of its own
 #: src/app/settings/_components/version-settings.tsx
-#: src/app/settings/subtitles.tsx src/app/settings/theme.tsx src/lib/i18n.ts
+#: src/app/settings/subtitles.tsx
+#: src/app/settings/theme.tsx
+#: src/lib/i18n.ts
 msgid "Default"
 msgstr "По умолчанию"
 
@@ -1636,7 +1874,8 @@ msgstr "Задержка"
 msgid "Delay: {delayLabel}"
 msgstr "Задержка: {delayLabel}"
 
-#: src/app/downloads/page.tsx src/features/playlists/playlists.tsx
+#: src/app/downloads/page.tsx
+#: src/features/playlists/playlists.tsx
 msgid "Delete"
 msgstr "Удалить"
 
@@ -1660,11 +1899,13 @@ msgstr "По убыванию"
 msgid "Desert"
 msgstr "Пустыня"
 
-#: src/app/settings/about.tsx src/lib/hosts/shell/desktop.ts
+#: src/app/settings/about.tsx
+#: src/lib/hosts/shell/desktop.ts
 msgid "Desktop app"
 msgstr "Приложение для ПК"
 
-#: src/app/item/_components/details.tsx src/components/media/item-menu.tsx
+#: src/app/item/_components/details.tsx
+#: src/components/media/item-menu.tsx
 #: src/features/versions/version-list.tsx
 msgid "Details"
 msgstr "Подробности"
@@ -1676,6 +1917,10 @@ msgstr "Сведения, сезоны и серии открытых вами �
 #: src/app/settings/audio.tsx
 msgid "Device"
 msgstr "Устройство"
+
+#: src/components/guest-share.tsx
+msgid "Devices at once"
+msgstr ""
 
 #: src/app/settings/apps.tsx
 msgid "Diagnostics copied"
@@ -1705,6 +1950,11 @@ msgstr "Дата смерти: {date} (возраст: {age})"
 msgid "Director"
 msgstr "Режиссёр"
 
+#: src/app/settings/player-example.tsx
+#: src/app/settings/profile.tsx
+msgid "Disconnect"
+msgstr ""
+
 #: src/app/settings/apps.tsx
 msgid "Discord"
 msgstr "Discord"
@@ -1717,12 +1967,15 @@ msgstr "Discord не запущен на этом компьютере."
 msgid "Discord refused the status: {message}"
 msgstr "Discord отклонил статус: {message}"
 
-#: src/app/discover/page.tsx src/app/settings/apps.tsx
-#: src/app/settings/interface.tsx src/components/shell/layout.tsx
+#: src/app/discover/page.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/interface.tsx
+#: src/components/shell/layout.tsx
 msgid "Discover"
 msgstr "Обзор"
 
-#: src/components/shell/unreachable.tsx src/features/live-tv/live-reminders.tsx
+#: src/components/shell/unreachable.tsx
+#: src/features/live-tv/live-reminders.tsx
 msgid "Dismiss"
 msgstr "Скрыть"
 
@@ -1733,10 +1986,6 @@ msgstr "Ничего не делать"
 #: src/app/settings/interface.tsx
 msgid "Docked"
 msgstr "Закреплённая"
-
-#: src/app/settings/interface.tsx
-msgid "Docked keeps it in a column of its own. Floating hovers it over the page, a little in from the edge. Corner button shrinks it to the current page's button in the top corner, which opens into the whole menu."
-msgstr "«Закреплённая» оставляет панель в отдельной колонке. «Плавающая» располагает её поверх страницы с небольшим отступом от края. «Кнопка в углу» сворачивает её до кнопки текущей страницы в верхнем углу, открывающей всё меню."
 
 #: src/lib/format.ts
 msgctxt "genre"
@@ -1770,7 +2019,8 @@ msgstr "Поддержать автора"
 #: src/app/settings/_components/gesture-settings.tsx
 #: src/app/settings/_components/reaction-setting.tsx
 #: src/app/settings/_components/version-settings.tsx
-#: src/components/send-report.tsx src/features/player/subtitle-sync.tsx
+#: src/components/send-report.tsx
+#: src/features/player/subtitle-sync.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Done"
 msgstr "Готово"
@@ -1783,11 +2033,14 @@ msgstr "Двойное нажатие для перемотки"
 msgid "Down"
 msgstr "Вниз"
 
-#: src/app/item/_components/actions.tsx src/app/settings/about.tsx
+#: src/app/item/_components/actions.tsx
+#: src/app/settings/about.tsx
+#: src/app/welcome/welcome-apps.tsx
 #: src/components/media/item-menu.tsx
 #: src/features/downloads/choose-episodes.tsx
 #: src/features/downloads/download-button.tsx
-#: src/features/versions/version-list.tsx src/lib/streams/index.ts
+#: src/features/versions/version-list.tsx
+#: src/lib/streams/index.ts
 msgid "Download"
 msgstr "Скачать"
 
@@ -1807,11 +2060,13 @@ msgstr "Загрузка приостановлена"
 msgid "Download the show"
 msgstr "Скачать сериал"
 
-#: src/app/downloads/page.tsx src/features/downloads/download-button.tsx
+#: src/app/downloads/page.tsx
+#: src/features/downloads/download-button.tsx
 msgid "Downloaded"
 msgstr "Скачано"
 
-#: src/app/downloads/page.tsx src/features/downloads/download-button.tsx
+#: src/app/downloads/page.tsx
+#: src/features/downloads/download-button.tsx
 msgid "Downloading"
 msgstr "Скачивание"
 
@@ -1827,8 +2082,10 @@ msgstr "Загрузка версии {version}…"
 msgid "Downloading, {percent}%"
 msgstr "Скачивание, {percent}%"
 
-#: src/app/downloads/page.tsx src/app/settings/interface.tsx
-#: src/app/settings/page.tsx src/components/shell/layout.tsx
+#: src/app/downloads/page.tsx
+#: src/app/settings/interface.tsx
+#: src/app/settings/page.tsx
+#: src/components/shell/layout.tsx
 #: src/components/shell/unreachable.tsx
 msgid "Downloads"
 msgstr "Загрузки"
@@ -1837,9 +2094,17 @@ msgstr "Загрузки"
 msgid "Downloads at once"
 msgstr "Одновременных загрузок"
 
+#: src/app/downloads/page.tsx
+msgid "Downloads run while the app is open, and carry on where they stopped when it opens again."
+msgstr ""
+
 #: src/app/settings/downloads.tsx
 msgid "Downloads wait for Wi-Fi or another unmetered network rather than use mobile data."
 msgstr "Загрузки будут ждать Wi-Fi или другую безлимитную сеть, не расходуя мобильный трафик."
+
+#: src/app/settings/profile.tsx
+msgid "Drag one, or use its arrows. A hidden one is left out of your libraries and home."
+msgstr ""
 
 #: src/lib/format.ts
 msgctxt "genre"
@@ -1862,7 +2127,8 @@ msgstr "Отрисовывает приложение собственным д�
 msgid "Drop"
 msgstr "Бросить"
 
-#: src/app/item/_components/actions.tsx src/components/media/item-menu.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/media/item-menu.tsx
 msgid "Drop show"
 msgstr "Бросить сериал"
 
@@ -1879,13 +2145,50 @@ msgstr "Э{e}"
 msgid "Each filter shows as a pill above the version list. Its search is words that must all appear, or a regular expression between slashes, such as /2160p|4k/. Case never matters."
 msgstr "Каждый фильтр отображается как кнопка над списком версий. Поиск ищет все указанные слова или регулярное выражение в косых чертах, например /2160p|4k/. Регистр не учитывается."
 
+#: src/app/settings/profile.tsx
+msgid "Each link installs your streams in Stremio. Anyone with one plays as you, so revoke a link you no longer use."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Each poster has its title and year under it."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Each poster has its title under it."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Each poster has its year under it."
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
+#: src/app/settings/profile.tsx
 msgid "Edit"
 msgstr "Изменить"
+
+#: src/app/settings/profile.tsx
+msgid "Edit name and picture"
+msgstr ""
 
 #: src/features/player/options.tsx
 msgid "Embedded"
 msgstr "Встроенные"
+
+#: src/app/settings/account.tsx
+msgid "End"
+msgstr ""
+
+#: src/app/settings/account.tsx
+msgid "End it"
+msgstr ""
+
+#: src/features/player/options.tsx
+msgid "End of this title"
+msgstr ""
+
+#: src/app/settings/account.tsx
+msgid "End this link"
+msgstr ""
 
 #: src/lib/format.ts
 msgid "Ended"
@@ -1895,6 +2198,10 @@ msgstr "Завершён"
 msgid "Ends at {endsAt}"
 msgstr "Закончится в {endsAt}"
 
+#: src/app/guest/page.tsx
+msgid "Ends within the hour"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Engine"
 msgstr "Движок"
@@ -1902,6 +2209,10 @@ msgstr "Движок"
 #: src/lib/input/keys.ts
 msgid "Enter"
 msgstr "Enter"
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Enter {address} as the address."
+msgstr ""
 
 #: src/app/settings/account.tsx
 msgid "Enter a code"
@@ -1931,7 +2242,12 @@ msgstr "Введите этот код в разделе Quick Connect в при
 msgid "Enter your password."
 msgstr "Введите ваш пароль."
 
-#: src/components/media/episodes.tsx src/features/player/pause-screen.tsx
+#: src/app/settings/browsing.tsx
+msgid "Episode {n}"
+msgstr ""
+
+#: src/components/media/episodes.tsx
+#: src/features/player/pause-screen.tsx
 msgid "Episode {number}"
 msgstr "Серия {number}"
 
@@ -1939,19 +2255,29 @@ msgstr "Серия {number}"
 msgid "Episode details"
 msgstr "Подробности серии"
 
+#: src/app/item/_components/seasons.tsx
+#: src/app/search/page.tsx
 #: src/app/settings/browsing.tsx
-msgid "Episode layout"
-msgstr "Отображение серий"
-
-#: src/app/item/_components/seasons.tsx src/app/search/page.tsx
-#: src/app/settings/browsing.tsx src/features/player/episodes.tsx
+#: src/features/player/episodes.tsx
 #: src/features/player/options.tsx
 msgid "Episodes"
 msgstr "Серии"
 
+#: src/app/settings/browsing.tsx
+msgid "Episodes are listed one under another, with more about each."
+msgstr ""
+
 #: src/app/settings/playback.tsx
 msgid "Episodes end without offering the next one."
 msgstr "По окончании серии следующая не предлагается."
+
+#: src/app/settings/browsing.tsx
+msgid "Episodes sit in a row on a wide screen, and in a list on a narrow one."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Episodes sit in a row you scroll sideways."
+msgstr ""
 
 #: src/app/settings/browsing.tsx
 msgid "Episodes that haven't aired yet show as unaired, ask before playing, and are passed over when playing on or downloading a season. Turn off if their air dates are often wrong."
@@ -1973,7 +2299,8 @@ msgstr "Каждую неделю: {list}"
 msgid "Every {list} at {time}"
 msgstr "Каждую неделю: {list} в {time}"
 
-#: src/app/history/page.tsx src/app/settings/page.tsx
+#: src/app/history/page.tsx
+#: src/app/settings/page.tsx
 msgid "Everyone"
 msgstr "Все"
 
@@ -1985,7 +2312,8 @@ msgstr "Всё"
 msgid "Everything unwatched"
 msgstr "Всё непросмотренное"
 
-#: src/components/shell/window-controls.tsx src/features/player/options.tsx
+#: src/components/shell/window-controls.tsx
+#: src/features/player/options.tsx
 msgid "Exit full screen"
 msgstr "Выйти из полноэкранного режима"
 
@@ -2009,7 +2337,8 @@ msgstr "Внешние"
 msgid "Fade"
 msgstr "Затухание"
 
-#: src/app/downloads/page.tsx src/lib/streams/index.ts
+#: src/app/downloads/page.tsx
+#: src/lib/streams/index.ts
 msgid "Failed"
 msgstr "Ошибка"
 
@@ -2023,7 +2352,8 @@ msgctxt "genre"
 msgid "Fantasy"
 msgstr "Фэнтези"
 
-#: src/features/remote/remote-sheet.tsx src/lib/input/keys.ts
+#: src/features/remote/remote-sheet.tsx
+#: src/lib/input/keys.ts
 msgid "Fast forward"
 msgstr "Перемотка вперёд"
 
@@ -2031,15 +2361,27 @@ msgstr "Перемотка вперёд"
 msgid "Faster"
 msgstr "Быстрее"
 
-#: src/app/item/_components/actions.tsx src/features/live-tv/channel-list.tsx
+#: src/app/item/_components/actions.tsx
+#: src/features/live-tv/channel-list.tsx
 msgid "Favourite"
 msgstr "В избранное"
 
-#: src/app/discover/page.tsx src/app/favourites/page.tsx
-#: src/app/settings/apps.tsx src/app/settings/interface.tsx
-#: src/components/shell/layout.tsx src/features/live-tv/live-tv.ts
+#: src/app/discover/page.tsx
+#: src/app/favourites/page.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/interface.tsx
+#: src/components/shell/layout.tsx
+#: src/features/live-tv/live-tv.ts
 msgid "Favourites"
 msgstr "Избранное"
+
+#: src/lib/playback/bumpers.ts
+msgid "Feature presentation"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Featured"
+msgstr ""
 
 #: src/app/settings/browsing.tsx
 msgid "Featured on home"
@@ -2077,7 +2419,8 @@ msgstr "Искать версии при открытии элемента"
 msgid "Finding a version to download"
 msgstr "Поиск версии для загрузки"
 
-#: src/app/downloads/page.tsx src/app/player/page.tsx
+#: src/app/downloads/page.tsx
+#: src/app/player/page.tsx
 #: src/features/versions/version-picker.tsx
 msgid "Finding a version…"
 msgstr "Поиск версии…"
@@ -2093,6 +2436,10 @@ msgstr "Поиск версий"
 #: src/features/player/next-episode.tsx
 msgid "Finding versions of {name}…"
 msgstr "Поиск версий для {name}…"
+
+#: src/app/welcome/page.tsx
+msgid "Finish"
+msgstr ""
 
 #: src/app/item/_components/details.tsx
 msgid "First aired"
@@ -2115,16 +2462,8 @@ msgid "Folder"
 msgstr "Папка"
 
 #: src/app/settings/browsing.tsx
-msgid "Following pins it above the rows and shows the card the pointer, keyboard or remote is on, starting with a featured title, behind the whole page or in its top corner. Touch screens and narrow windows keep it rotating."
-msgstr "Режим следования закрепляет блок над рядами и показывает карточку, на которую наведён курсор, клавиатура или пульт (начиная с рекомендуемого элемента) — на фоне всей страницы или в верхнем углу. На сенсорных экранах и в узких окнах элементы продолжают сменяться."
-
-#: src/app/settings/browsing.tsx
-msgid "Follows the selected card"
-msgstr "Следует за выбранной карточкой"
-
-#: src/app/settings/browsing.tsx
-msgid "Follows the selected card, in the corner"
-msgstr "Следует за выбранной карточкой, в углу"
+msgid "Follows the card"
+msgstr ""
 
 #: src/app/settings/subtitles.tsx
 msgid "Font"
@@ -2137,6 +2476,14 @@ msgstr "Файл шрифта"
 #: src/app/settings/audio.tsx
 msgid "For a receiver on an optical or ARC link, which gets other surround formats as stereo otherwise."
 msgstr "Для ресивера по оптическому кабелю или ARC, который иначе получает другие форматы объёмного звука как стерео."
+
+#: src/app/settings/profile.tsx
+msgid "For a screen that shows them washed out."
+msgstr ""
+
+#: src/components/guest-share.tsx
+msgid "For Alex"
+msgstr ""
 
 #: src/app/settings/interface.tsx
 msgid "For clocks and times of day, such as the player's clock and the TV guide."
@@ -2166,11 +2513,13 @@ msgstr "Тайминги кадров"
 msgid "From the cache"
 msgstr "Из кэша"
 
-#: src/app/live-tv/_components/channel-details.tsx src/features/player/live.tsx
+#: src/app/live-tv/_components/channel-details.tsx
+#: src/features/player/live.tsx
 #: src/features/versions/version-list.tsx
 msgid "From the start"
 msgstr "С начала"
 
+#: src/app/settings/interface.tsx
 #: src/app/settings/theme.tsx
 msgid "Frosted glass"
 msgstr "Матовое стекло"
@@ -2180,7 +2529,8 @@ msgid "Full"
 msgstr "Полный"
 
 #: src/app/live-tv/_components/channel-details.tsx
-#: src/features/player/options.tsx src/lib/input/actions.ts
+#: src/features/player/options.tsx
+#: src/lib/input/actions.ts
 msgid "Full screen"
 msgstr "Полноэкранный режим"
 
@@ -2193,9 +2543,17 @@ msgstr "Телеигра"
 msgid "General"
 msgstr "Общие"
 
+#: src/app/preshow/page.tsx
+msgid "General audiences"
+msgstr ""
+
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "Gestures"
 msgstr "Жесты"
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Get {name}."
+msgstr ""
 
 #: src/lib/streams/index.ts
 msgid "Getting the torrent's details…"
@@ -2216,6 +2574,14 @@ msgstr "Стеклянные панели"
 #: src/app/settings/theme.tsx
 msgid "Glass surface"
 msgstr "Стеклянная поверхность"
+
+#: src/app/settings/interface.tsx
+msgid "Glass that also bends what's behind its edges, which costs more on a slow device."
+msgstr ""
+
+#: src/app/settings/interface.tsx
+msgid "Glass that shows the page through it."
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "GLSL shader files for the built-in mpv, applied in name order to what plays. Heavy ones can make video stutter."
@@ -2241,7 +2607,8 @@ msgstr "Зелёный"
 msgid "Grey"
 msgstr "Серый"
 
-#: src/app/live-tv/page.tsx src/app/settings/_components/version-settings.tsx
+#: src/app/live-tv/page.tsx
+#: src/app/settings/_components/version-settings.tsx
 msgid "Group"
 msgstr "Группа"
 
@@ -2253,7 +2620,20 @@ msgstr "Группировать по дням"
 msgid "Groups"
 msgstr "Группы"
 
-#: src/app/live-tv/_components/guide.tsx src/app/live-tv/page.tsx
+#: src/features/party/in-party.tsx
+msgid "Guest"
+msgstr ""
+
+#: src/app/guest/page.tsx
+msgid "Guest {number}"
+msgstr ""
+
+#: src/app/settings/account.tsx
+msgid "Guest links"
+msgstr ""
+
+#: src/app/live-tv/_components/guide.tsx
+#: src/app/live-tv/page.tsx
 msgid "Guide"
 msgstr "Телепрограмма"
 
@@ -2309,7 +2689,8 @@ msgstr "Здесь"
 msgid "Hero"
 msgstr "Главный баннер"
 
-#: src/app/settings/browsing.tsx src/app/settings/interface.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/interface.tsx
 msgid "Hidden"
 msgstr "Скрыто"
 
@@ -2321,13 +2702,26 @@ msgstr "Если скрыто, каналы также пропадают из �
 msgid "Hide"
 msgstr "Скрыть"
 
+#: src/app/settings/profile.tsx
+msgid "Hide {name}"
+msgstr ""
+
 #: src/app/history/page.tsx
 msgid "Hide episodes"
 msgstr "Скрыть серии"
 
+#: src/components/guest-share.tsx
 #: src/features/party/in-party.tsx
 msgid "Hide QR code"
 msgstr "Скрыть QR-код"
+
+#: src/app/settings/profile.tsx
+msgid "Highest quality"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Highest resolution"
+msgstr ""
 
 #: src/lib/format.ts
 msgctxt "genre"
@@ -2339,12 +2733,18 @@ msgstr "История"
 msgid "Hold"
 msgstr "Удерживать"
 
+#: src/app/settings/playback.tsx
+msgid "Hold Play on a movie, or open its menu, to play bumpers and trailers before it as at the theater."
+msgstr ""
+
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "Hold to speed up"
 msgstr "Удерживайте для ускорения"
 
-#: src/app/settings/apps.tsx src/app/settings/browsing.tsx
-#: src/app/settings/interface.tsx src/components/shell/layout.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/interface.tsx
+#: src/components/shell/layout.tsx
 #: src/lib/input/actions.ts
 msgid "Home"
 msgstr "Главная"
@@ -2374,6 +2774,14 @@ msgstr "Ужасы"
 #: src/features/party/in-party.tsx
 msgid "Host"
 msgstr "Организатор"
+
+#: src/app/settings/interface.tsx
+msgid "Hovering over the page, a little in from the edge."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "How big?"
+msgstr ""
 
 #: src/app/settings/subtitles.tsx
 msgid "How far subtitles sit above their usual place near the bottom, or below it down to the edge."
@@ -2411,10 +2819,6 @@ msgstr "Какой объём просмотренного видео сохра
 msgid "How much the volume keys and the scroll wheel change the volume."
 msgstr "На сколько клавиши громкости и колесо прокрутки изменяют громкость."
 
-#: src/app/settings/interface.tsx
-msgid "How the tabs sit over the page: as floating pills, on a bar across the top, or on nothing but a fade down from the top edge."
-msgstr "Как вкладки располагаются поверх страницы: в виде плавающих кнопок, на верхней панели или просто на плавном затемнении от верхнего края."
-
 #: src/app/settings/_components/version-settings.tsx
 msgid "How these work"
 msgstr "Как это работает"
@@ -2423,13 +2827,25 @@ msgstr "Как это работает"
 msgid "How to use the app and what each setting does."
 msgstr "Как пользоваться приложением и за что отвечает каждая настройка."
 
+#: src/app/welcome/page.tsx
+msgid "How you watch"
+msgstr ""
+
 #: src/lib/subtitles/style.ts
 msgid "Huge"
 msgstr "Огромный"
 
+#: src/app/settings/player-example.tsx
+msgid "I didn't think you'd come back."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 msgid "If this app doesn't update by itself, the page this code opens has the new one."
 msgstr "Если приложение не обновляется само, новую версию можно скачать на странице по этому коду."
+
+#: src/app/settings/example.tsx
+msgid "If you pick it:"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Image"
@@ -2443,6 +2859,10 @@ msgstr "Импорт"
 msgid "Import a file"
 msgstr "Импортировать файл"
 
+#: src/app/settings/interface.tsx
+msgid "In a column of its own."
+msgstr ""
+
 #: src/lib/discord.ts
 msgid "In Activity"
 msgstr "В разделе «Активность»"
@@ -2455,17 +2875,27 @@ msgstr "В разделе «Обзор»"
 msgid "In Favourites"
 msgstr "В разделе «Избранное»"
 
+#: src/app/welcome/welcome-apps.tsx
+msgid "In Infuse, tap Add Files and pick Jellyfin."
+msgstr ""
+
 #: src/app/discover/page.tsx
 msgid "In progress"
 msgstr "В процессе"
 
-#: src/lib/playback/sound.ts src/lib/subtitles/delay.ts
+#: src/lib/playback/sound.ts
+#: src/lib/subtitles/delay.ts
 msgid "In sync"
 msgstr "Синхронизировано"
 
-#: src/app/downloads/page.tsx src/features/downloads/download-button.tsx
+#: src/app/downloads/page.tsx
+#: src/features/downloads/download-button.tsx
 msgid "In the app's downloads"
 msgstr "В загрузках приложения"
+
+#: src/app/settings/browsing.tsx
+msgid "In the corner"
+msgstr ""
 
 #: src/app/settings/browsing.tsx
 msgid "In the navigation only"
@@ -2487,6 +2917,14 @@ msgstr "Установите дополнение метаданных в раз
 msgid "Install catalog addons from Addons → Marketplace. For one that isn't listed, use the Custom addon there."
 msgstr "Установите дополнения каталогов в разделе «Дополнения → Магазин». Если нужного нет в списке, добавьте его там же через «Своё дополнение»."
 
+#: src/app/settings/profile.tsx
+msgid "Install in Stremio"
+msgstr ""
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Install it and open it once."
+msgstr ""
+
 #: src/app/settings/page.tsx
 msgid "Interface"
 msgstr "Интерфейс"
@@ -2494,6 +2932,14 @@ msgstr "Интерфейс"
 #: src/app/settings/playback.tsx
 msgid "Intros"
 msgstr "Заставки"
+
+#: src/app/settings/player-example.tsx
+msgid "Intros, recaps and credits are each set their own way below."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "Intros, recaps and credits?"
+msgstr ""
 
 #: src/features/party/in-party.tsx
 msgid "Invite"
@@ -2506,6 +2952,10 @@ msgstr "Код приглашения или ссылка"
 #: src/features/party/in-party.tsx
 msgid "Invite link copied"
 msgstr "Ссылка-приглашение скопирована"
+
+#: src/features/party/in-party.tsx
+msgid "Invite someone without an account"
+msgstr ""
 
 #: src/lib/hosts/shell/ios.ts
 msgid "iOS app"
@@ -2523,9 +2973,25 @@ msgstr "Отчёт содержит сведения об этом устрой�
 msgid "It didn't reach the developer, only this server: {forwardError}"
 msgstr "Отчёт дошёл только до этого сервера, но не до разработчика: {forwardError}"
 
+#: src/app/guest/page.tsx
+msgid "It expired, or whoever shared it ended it. Ask them for a new one."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "It stops, and you choose what's next."
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "It will be undone unless you keep it."
 msgstr "Изменения будут отменены, если вы их не сохраните."
+
+#: src/app/settings/profile.tsx
+msgid "It won't be shown again. Copy it now, or open it in Stremio on this device."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "It's marked watched on {marked}."
+msgstr ""
 
 #: src/app/settings/about.tsx
 msgid "Its Metal and AVFoundation video outputs."
@@ -2535,11 +3001,13 @@ msgstr "Вывод видео через Metal и AVFoundation."
 msgid "Jellyfin API"
 msgstr "Jellyfin API"
 
+#: src/app/guest/page.tsx
 #: src/features/party/not-in-party.tsx
 msgid "Join"
 msgstr "Присоединиться"
 
-#: src/features/party/not-in-party.tsx src/features/party/party-sheet.tsx
+#: src/features/party/not-in-party.tsx
+#: src/features/party/party-sheet.tsx
 msgid "Join a party"
 msgstr "Присоединиться к совместному просмотру"
 
@@ -2559,6 +3027,10 @@ msgstr "Перемотка видео"
 msgid "just now"
 msgstr "только что"
 
+#: src/app/settings/interface.tsx
+msgid "Just the current page's button in the top corner, which opens into the whole menu."
+msgstr ""
+
 #: src/app/settings/theme.tsx
 msgid "Keep"
 msgstr "Оставить"
@@ -2570,6 +3042,10 @@ msgstr "Синхронизировать изменением скорости"
 #: src/app/settings/streaming.tsx
 msgid "Keep on disk"
 msgstr "Хранить на диске"
+
+#: src/app/welcome/page.tsx
+msgid "Keep track"
+msgstr ""
 
 #: src/features/party/in-party.tsx
 msgid "Keeping in step"
@@ -2589,6 +3065,7 @@ msgstr "Продолжает воспроизводить видео в небо
 
 #: src/app/settings/_components/common.tsx
 #: src/app/settings/_components/settings-card.tsx
+#: src/app/settings/browsing.tsx
 msgid "Kept on this device."
 msgstr "Хранится на этом устройстве."
 
@@ -2596,7 +3073,8 @@ msgstr "Хранится на этом устройстве."
 msgid "Kept on this device. Select + and press a key to add it; a remote, a gamepad or the scroll wheel works too."
 msgstr "Хранится на этом устройстве. Нажмите + и нужную клавишу, чтобы добавить её; также подойдут пульт, геймпад или колесо прокрутки."
 
-#: src/components/shell/input-setup.tsx src/lib/input/actions.ts
+#: src/components/shell/input-setup.tsx
+#: src/lib/input/actions.ts
 msgid "Keyboard shortcuts"
 msgstr "Горячие клавиши"
 
@@ -2610,11 +3088,14 @@ msgid "Kids"
 msgstr "Детский"
 
 #: src/app/settings/_components/version-settings.tsx
+#: src/components/guest-share.tsx
 msgid "Label"
 msgstr "Метка"
 
-#: src/app/settings/audio.tsx src/app/settings/interface.tsx
-#: src/app/settings/page.tsx src/app/settings/subtitles.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/interface.tsx
+#: src/app/settings/page.tsx
+#: src/app/settings/subtitles.tsx
 msgid "Language"
 msgstr "Язык"
 
@@ -2630,13 +3111,30 @@ msgstr "Язык и навигация"
 msgid "Language and output"
 msgstr "Язык и вывод звука"
 
-#: src/app/settings/browsing.tsx src/lib/subtitles/style.ts
+#: src/app/settings/profile.tsx
+msgid "Languages"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+#: src/lib/subtitles/style.ts
 msgid "Large"
 msgstr "Крупный"
 
 #: src/app/settings/interface.tsx
 msgid "Larger, for reading from across the room and moving around with a remote or controller. Automatic uses it on TVs and games consoles. The app reloads to change it."
 msgstr "Крупнее — удобно читать с дивана и управлять с пульта или геймпада. При значении «Автоматически» включается на телевизорах и игровых консолях. Для применения приложение перезагрузится."
+
+#: src/app/settings/profile.tsx
+msgid "Largest episode"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Largest movie"
+msgstr ""
+
+#: src/components/guest-share.tsx
+msgid "Lasts"
+msgstr ""
 
 #: src/app/live-tv/_components/channel-details.tsx
 #: src/components/shell/new-app-notice.tsx
@@ -2660,6 +3158,10 @@ msgstr "Скрыть на экране выбора профиля"
 msgid "Leave the party"
 msgstr "Покинуть совместный просмотр"
 
+#: src/app/settings/player-example.tsx
+msgid "Leave them"
+msgstr ""
+
 #: src/app.tsx
 msgid "Leave this server to add {adding}?"
 msgstr "Покинуть этот сервер, чтобы добавить {adding}?"
@@ -2672,9 +3174,9 @@ msgstr "Выход из приложения"
 msgid "Left"
 msgstr "Влево"
 
-#: src/app/settings/browsing.tsx
-msgid "Left empty, posters stand alone. A poster without artwork still shows its title."
-msgstr "Если оставить пустым, постеры будут без подписей. Для постеров без обложки название всё равно отображается."
+#: src/app/settings/playback.tsx
+msgid "Left out"
+msgstr ""
 
 #: src/features/player/options.tsx
 msgid "Less dialogue boost"
@@ -2704,14 +3206,40 @@ msgstr "Приложение для LG TV"
 msgid "Licences"
 msgstr "Лицензии"
 
+#: src/components/guest-share.tsx
+msgid "Link"
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "Link a pack someone shares, in this app's format or the one Fusion and Nuvio use. It stays up to date with its author's changes."
 msgstr "Подключите набор по ссылке в формате этого приложения или Fusion и Nuvio. Он будет автоматически обновляться при изменениях автора."
+
+#: src/app/settings/profile.tsx
+msgid "Link another device"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+#: src/components/guest-share.tsx
+msgid "Link copied"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Link quick filters someone shares. They stay up to date with their author's changes."
 msgstr "Подключите быстрые фильтры по ссылке. Они будут автоматически обновляться при изменениях автора."
 
+#: src/app/settings/profile.tsx
+msgid "Link revoked"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Links"
+msgstr ""
+
+#: src/app/settings/account.tsx
+msgid "Links that let someone without an account watch one title, made from a title's page. {made} of {most} made this month."
+msgstr ""
+
+#: src/app/settings/interface.tsx
 #: src/app/settings/theme.tsx
 msgid "Liquid glass"
 msgstr "Жидкое стекло"
@@ -2723,6 +3251,10 @@ msgstr "Список"
 #: src/app/settings/subtitles.tsx
 msgid "List only my languages"
 msgstr "Показывать только мои языки"
+
+#: src/app/settings/browsing.tsx
+msgid "Listed on narrow screens, in a row on wide ones."
+msgstr ""
 
 #: src/app/search/page.tsx
 msgid "Listening…"
@@ -2740,17 +3272,27 @@ msgstr "Показывать версии, которые это устройс�
 msgid "Live"
 msgstr "В эфире"
 
-#: src/app/home/page.tsx src/app/live-tv/page.tsx src/app/settings/browsing.tsx
-#: src/app/settings/interface.tsx src/components/shell/layout.tsx
+#: src/app/home/page.tsx
+#: src/app/live-tv/page.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/interface.tsx
+#: src/components/shell/layout.tsx
 #: src/lib/input/actions.ts
 msgid "Live TV"
 msgstr "Прямой эфир"
 
-#: src/components/media/media-row/loading.tsx src/features/party/in-party.tsx
+#: src/app/settings/profile.tsx
+msgid "Living room TV"
+msgstr ""
+
+#: src/components/media/media-row/loading.tsx
+#: src/features/party/in-party.tsx
 msgid "Loading"
 msgstr "Загрузка"
 
-#: src/app/settings/_components/pack-list.tsx src/app/settings/streaming.tsx
+#: src/app/settings/_components/pack-list.tsx
+#: src/app/settings/account.tsx
+#: src/app/settings/streaming.tsx
 msgid "Loading…"
 msgstr "Загрузка…"
 
@@ -2778,13 +3320,22 @@ msgstr "Ищет версии сразу при открытии страниц�
 msgid "Lost the connection to {relay}. Reconnecting… Your player carries on, and gets back in step once it's back."
 msgstr "Потеряно соединение с {relay}. Переподключение… Воспроизведение продолжается и снова синхронизируется после восстановления связи."
 
-#: src/features/player/options.tsx src/lib/input/actions.ts
+#: src/features/player/options.tsx
+#: src/lib/input/actions.ts
 msgid "Lower subtitles"
 msgstr "Опустить субтитры"
 
 #: src/app/settings/player.tsx
 msgid "macOS draws the video, using less power, and shows Dolby Vision itself. Shaders and mpv's picture options do not apply."
 msgstr "macOS самостоятельно отрисовывает видео (снижая расход энергии) и выводит Dolby Vision. Шейдеры и настройки изображения mpv не применяются."
+
+#: src/app/settings/profile.tsx
+msgid "Made {made}, never used"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Made {made}, used {used}"
+msgstr ""
 
 #: src/lib/i18n.ts
 msgid "Magenta"
@@ -2793,6 +3344,10 @@ msgstr "Пурпурный"
 #: src/app/settings/audio.tsx
 msgid "Main"
 msgstr "Основная"
+
+#: src/components/guest-share.tsx
+msgid "Make the link"
+msgstr ""
 
 #: src/app.tsx
 msgid "Manage servers"
@@ -2806,16 +3361,22 @@ msgstr "Многие телевизоры отображают субтитры 
 msgid "Mark as watched"
 msgstr "Отметить как просмотренное"
 
+#: src/app/settings/player-example.tsx
+msgid "Mark it watched on"
+msgstr ""
+
 #: src/app/settings/browsing.tsx
 msgid "Mark unaired episodes"
 msgstr "Отмечать невышедшие серии"
 
-#: src/app/history/page.tsx src/app/item/_components/actions.tsx
+#: src/app/history/page.tsx
+#: src/app/item/_components/actions.tsx
 #: src/components/media/item-menu.tsx
 msgid "Mark unwatched"
 msgstr "Отметить как непросмотренное"
 
-#: src/app/item/_components/actions.tsx src/components/media/item-menu.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/media/item-menu.tsx
 msgid "Mark watched"
 msgstr "Отметить как просмотренное"
 
@@ -2830,6 +3391,10 @@ msgstr "Отмечено как просмотренное"
 #: src/app/history/page.tsx
 msgid "Marked unwatched"
 msgstr "Отмечено как непросмотренное"
+
+#: src/app/settings/player-example.tsx
+msgid "Marked watched on {marked}"
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
@@ -2887,9 +3452,12 @@ msgstr "Нет данных"
 msgid "Monospace"
 msgstr "Моноширинный"
 
-#: src/app/downloads/page.tsx src/app/item/_components/header.tsx
-#: src/components/media/episodes.tsx src/components/media/overview.tsx
-#: src/features/playlists/playlists.tsx src/features/versions/version-list.tsx
+#: src/app/downloads/page.tsx
+#: src/app/item/_components/header.tsx
+#: src/components/media/episodes.tsx
+#: src/components/media/overview.tsx
+#: src/features/playlists/playlists.tsx
+#: src/features/versions/version-list.tsx
 msgid "More"
 msgstr "Ещё"
 
@@ -2935,9 +3503,12 @@ msgstr "Переместить вверх"
 msgid "Moves between what's on screen, and to Search and Home. A gamepad's d-pad and left stick move too."
 msgstr "Перемещает фокус по элементам на экране, а также к поиску и на главную. Крестовина и левый стик геймпада тоже работают."
 
-#: src/app/discover/page.tsx src/app/favourites/page.tsx
-#: src/app/search/page.tsx src/components/media/kind-tabs.tsx
-#: src/components/media/random-pick.tsx src/lib/format.ts
+#: src/app/discover/page.tsx
+#: src/app/favourites/page.tsx
+#: src/app/search/page.tsx
+#: src/components/media/kind-tabs.tsx
+#: src/components/media/random-pick.tsx
+#: src/lib/format.ts
 msgid "Movies"
 msgstr "Фильмы"
 
@@ -2975,7 +3546,8 @@ msgctxt "genre"
 msgid "Musical"
 msgstr "Мюзикл"
 
-#: src/features/player/picture-in-picture.tsx src/features/player/volume.tsx
+#: src/features/player/picture-in-picture.tsx
+#: src/features/player/volume.tsx
 #: src/lib/input/actions.ts
 msgid "Mute"
 msgstr "Без звука"
@@ -2990,13 +3562,29 @@ msgid "Mystery"
 msgstr "Детектив"
 
 #: src/app/settings/_components/version-settings.tsx
-#: src/components/media/sort-picker.tsx src/features/playlists/playlists.tsx
+#: src/app/settings/profile.tsx
+#: src/app/welcome/page.tsx
+#: src/components/media/sort-picker.tsx
+#: src/features/playlists/playlists.tsx
 msgid "Name"
 msgstr "Название"
+
+#: src/app/settings/profile.tsx
+msgid "Name and picture"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Name it for the device it goes on."
+msgstr ""
 
 #: src/app/settings/interface.tsx
 msgid "Navigation"
 msgstr "Навигация"
+
+#: src/app/settings/browsing.tsx
+#: src/app/settings/interface.tsx
+msgid "Navigation background"
+msgstr ""
 
 #: src/app/sign-in/page.tsx
 msgid "Needed to switch to this profile."
@@ -3011,6 +3599,7 @@ msgid "Network"
 msgstr "Сеть"
 
 #: src/app/settings/playback.tsx
+#: src/app/settings/player-example.tsx
 msgid "Never"
 msgstr "Никогда"
 
@@ -3018,16 +3607,29 @@ msgstr "Никогда"
 msgid "New code"
 msgstr "Новый код"
 
+#: src/app/settings/profile.tsx
+msgid "New password"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "New PIN"
+msgstr ""
+
 #: src/features/playlists/playlists.tsx
 msgid "New playlist"
 msgstr "Новый плейлист"
+
+#: src/app/settings/profile.tsx
+msgid "New Stremio link"
+msgstr ""
 
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "News"
 msgstr "Новости"
 
-#: src/features/player/controls.tsx src/features/remote/remote-sheet.tsx
+#: src/features/player/controls.tsx
+#: src/features/remote/remote-sheet.tsx
 #: src/lib/i18n.ts
 msgid "Next"
 msgstr "Далее"
@@ -3036,7 +3638,8 @@ msgstr "Далее"
 msgid "Next audio track"
 msgstr "Следующая аудиодорожка"
 
-#: src/app/player/page.tsx src/features/player/controls.tsx
+#: src/app/player/page.tsx
+#: src/features/player/controls.tsx
 #: src/lib/input/actions.ts
 msgid "Next channel"
 msgstr "Следующий канал"
@@ -3045,10 +3648,17 @@ msgstr "Следующий канал"
 msgid "Next chapter"
 msgstr "Следующая глава"
 
-#: src/app/settings/playback.tsx src/features/player/controls.tsx
-#: src/features/player/next-episode.tsx src/lib/input/actions.ts
+#: src/app/settings/playback.tsx
+#: src/app/settings/player-example.tsx
+#: src/features/player/controls.tsx
+#: src/features/player/next-episode.tsx
+#: src/lib/input/actions.ts
 msgid "Next episode"
 msgstr "Следующая серия"
+
+#: src/app/settings/browsing.tsx
+msgid "Next episodes join the continue watching row, after what you are partway through."
+msgstr ""
 
 #: src/features/player/next-episode.tsx
 msgid "Next in {playlistName}"
@@ -3066,16 +3676,23 @@ msgstr "Следующие субтитры"
 msgid "Next track"
 msgstr "Следующий трек"
 
-#: src/app/trailer/page.tsx src/features/player/controls.tsx
+#: src/app/trailer/page.tsx
+#: src/features/player/controls.tsx
 msgid "Next trailer"
 msgstr "Следующий трейлер"
 
-#: src/app/home/page.tsx src/app/settings/browsing.tsx
+#: src/app/home/page.tsx
+#: src/app/settings/browsing.tsx
 #: src/components/shell/watch-next.tsx
 msgid "Next up"
 msgstr "Далее"
 
-#: src/app/settings/audio.tsx src/features/player/options.tsx
+#: src/lib/playback/bumpers.ts
+msgid "Nicole Kidman"
+msgstr ""
+
+#: src/app/settings/audio.tsx
+#: src/features/player/options.tsx
 msgid "Night mode"
 msgstr "Ночной режим"
 
@@ -3119,13 +3736,23 @@ msgstr "Там нет серий для загрузки"
 msgid "No favourite channels yet."
 msgstr "Избранных каналов пока нет."
 
-#: src/app/settings/cache.tsx src/app/settings/streaming.tsx
+#: src/app/settings/cache.tsx
+#: src/app/settings/profile.tsx
+#: src/app/settings/streaming.tsx
 msgid "No limit"
 msgstr "Без ограничений"
 
 #: src/features/player/subtitle-sync.tsx
 msgid "No line matches."
 msgstr "Подходящих строк не найдено."
+
+#: src/app/settings/account.tsx
+msgid "No links out."
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "No links yet"
+msgstr ""
 
 #: src/app/live-tv/page.tsx
 msgid "No live TV here"
@@ -3134,6 +3761,10 @@ msgstr "Прямого эфира здесь нет"
 #: src/features/party/chat.tsx
 msgid "No messages yet. Say hello."
 msgstr "Сообщений пока нет. Поздоровайтесь!"
+
+#: src/app/preshow/page.tsx
+msgid "No one 17 and under admitted"
+msgstr ""
 
 #: src/features/remote/remote-sheet.tsx
 msgid "No other device is ready. Open the app on another device signed in here, and it shows up."
@@ -3195,7 +3826,8 @@ msgstr "Подходящих версий не найдено."
 msgid "No versions were found."
 msgstr "Версий не найдено."
 
-#: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/subtitles.tsx
 msgid "None"
 msgstr "Нет"
 
@@ -3207,12 +3839,14 @@ msgstr "Ни в одном из ваших дополнений нет свед�
 msgid "None yet, so traffic waits until one is added."
 msgstr "Пока ничего не добавлено, поэтому трафик приостановлен."
 
-#: src/app/settings/subtitles.tsx src/features/player/keys.ts
+#: src/app/settings/subtitles.tsx
+#: src/features/player/keys.ts
 #: src/lib/subtitles/style.ts
 msgid "Normal"
 msgstr "Обычный"
 
-#: src/features/player/keys.ts src/lib/input/actions.ts
+#: src/features/player/keys.ts
+#: src/lib/input/actions.ts
 msgid "Normal speed"
 msgstr "Обычная скорость"
 
@@ -3223,6 +3857,10 @@ msgstr "Ещё не вышло"
 #: src/lib/hosts/shell/updates.ts
 msgid "Not checked yet."
 msgstr "Ещё не проверялось."
+
+#: src/app/settings/profile.tsx
+msgid "Not connected"
+msgstr ""
 
 #: src/lib/hosts/shell/player.ts
 msgid "not found"
@@ -3241,7 +3879,8 @@ msgstr "Не сейчас"
 msgid "Not sent. Try again"
 msgstr "Не отправлено. Попробуйте снова"
 
-#: src/app/settings/browsing.tsx src/app/settings/streaming.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/streaming.tsx
 msgid "Nothing"
 msgstr "Ничего"
 
@@ -3269,7 +3908,8 @@ msgstr "Ничего из этого пока не работает в этой 
 msgid "Nothing here yet. Add titles from their menu, or from the suggestions below."
 msgstr "Здесь пока пусто. Добавьте элементы через их меню или из предложений ниже."
 
-#: src/app/discover/page.tsx src/app/item/_components/collection.tsx
+#: src/app/discover/page.tsx
+#: src/app/item/_components/collection.tsx
 msgid "Nothing here."
 msgstr "Здесь пусто."
 
@@ -3277,13 +3917,16 @@ msgstr "Здесь пусто."
 msgid "Nothing is playing there."
 msgstr "Там ничего не воспроизводится."
 
-#: src/app/favourites/page.tsx src/components/media/random-pick.tsx
+#: src/app/favourites/page.tsx
+#: src/components/media/random-pick.tsx
 msgid "Nothing marked as a favourite yet."
 msgstr "В избранном пока ничего нет."
 
 #: src/app/settings/_components/licenses.tsx
-#: src/app/settings/_components/version-settings.tsx src/app/settings/audio.tsx
-#: src/app/settings/browsing.tsx src/app/settings/theme.tsx
+#: src/app/settings/_components/version-settings.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/theme.tsx
 #: src/components/option-menu.tsx
 msgid "Nothing matches."
 msgstr "Ничего не найдено."
@@ -3328,7 +3971,7 @@ msgstr "Теперь нажмите «Увидено», когда эта реп
 msgid "Now: {shown}"
 msgstr "Сейчас: {shown}"
 
-#: src/app/settings/browsing.tsx src/app/settings/theme.tsx
+#: src/app/settings/theme.tsx
 msgid "Nowhere"
 msgstr "Нигде"
 
@@ -3348,9 +3991,12 @@ msgstr "Объектный звук"
 msgid "Ocean"
 msgstr "Океан"
 
-#: src/app/settings/audio.tsx src/app/settings/interface.tsx
-#: src/app/settings/streaming.tsx src/app/settings/subtitles.tsx
-#: src/features/player/options.tsx src/features/remote/remote-sheet.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/interface.tsx
+#: src/app/settings/streaming.tsx
+#: src/app/settings/subtitles.tsx
+#: src/features/player/options.tsx
+#: src/features/remote/remote-sheet.tsx
 #: src/lib/playback/sound.ts
 msgid "Off"
 msgstr "Выкл."
@@ -3371,7 +4017,8 @@ msgstr "Если выключено, трейлер всё равно будет
 msgid "Off, the video jumps instead."
 msgstr "Если выключено, видео будет перематываться скачком."
 
-#: src/components/shell/new-app-notice.tsx src/components/shell/usage-stats.tsx
+#: src/components/shell/new-app-notice.tsx
+#: src/components/shell/usage-stats.tsx
 msgid "OK"
 msgstr "ОК"
 
@@ -3396,8 +4043,8 @@ msgid "On home and in the navigation"
 msgstr "На главной и в навигации"
 
 #: src/app/settings/browsing.tsx
-msgid "On home while the hero rotates, in search and in grids. Under a mouse a card pops out; with a keyboard or remote it opens out to its details."
-msgstr "На главной при смене баннера, в поиске и в сетках. При наведении мышью карточка увеличивается; с клавиатуры или пульта открывается её описание."
+msgid "On home while the hero rotates, in search and in grids. Under a mouse a card pops out; with a keyboard or remote it opens out to its details. Kept on this device."
+msgstr ""
 
 #: src/lib/discord.ts
 msgid "On the calendar"
@@ -3411,9 +4058,9 @@ msgstr "На главной странице"
 msgid "On this server"
 msgstr "На этом сервере"
 
-#: src/app/settings/interface.tsx
-msgid "On wide screens"
-msgstr "На широких экранах"
+#: src/app/settings/profile.tsx
+msgid "On top of what the owner set up, for you alone. Left alone, theirs stands."
+msgstr ""
 
 #: src/app/servers/page.tsx
 msgid "On your network"
@@ -3427,13 +4074,17 @@ msgstr "Раз в день приложение отправляет анони�
 msgid "Once one of the controls is selected, the arrow keys move between the controls instead."
 msgstr "Когда выбран один из элементов управления, клавиши со стрелками переключают между ними."
 
-#: src/app/settings/browsing.tsx
-msgid "Once you rest on a title for a moment. In the hero, only one you went to."
-msgstr "После небольшой паузы на элементе. На главном баннере — только для выбранного вами."
-
 #: src/app/settings/starting.tsx
 msgid "One at a time"
 msgstr "По одной"
+
+#: src/app/settings/browsing.tsx
+msgid "One grid instead of a row each for movies and shows."
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "One link a line; each showing plays one from each at random, the welcome before the trailers and the rest after. Any video or YouTube link works, and an empty one is left out. When time is short, the feature presentation is kept longest."
+msgstr ""
 
 #: src/app/settings/streaming.tsx
 msgid "One network only"
@@ -3447,6 +4098,7 @@ msgstr "Можно добавить только шрифты .ttf и .otf"
 msgid "Only {names} files can be added"
 msgstr "Можно добавить только файлы {names}"
 
+#: src/app/settings/player-example.tsx
 #: src/app/settings/subtitles.tsx
 msgid "Only forced"
 msgstr "Только форсированные"
@@ -3475,6 +4127,10 @@ msgstr "Управлять воспроизведением может толь�
 msgid "Only the ones your TV or receiver decodes; this app decodes the rest. DTS-HD needs DTS too."
 msgstr "Только те форматы, которые декодирует ваш телевизор или ресивер; остальные декодирует приложение. Для DTS-HD также нужен DTS."
 
+#: src/components/guest-share.tsx
+msgid "Only you see it, in Settings, to tell links apart."
+msgstr ""
+
 #: src/lib/i18n.ts
 msgid "Oops!"
 msgstr "Ой!"
@@ -3483,20 +4139,33 @@ msgstr "Ой!"
 msgid "Opacity: {backgroundOpacity}%"
 msgstr "Непрозрачность: {backgroundOpacity}%"
 
-#: src/app/history/page.tsx src/app/settings/account.tsx
-#: src/app/settings/apps.tsx src/app/settings/downloads.tsx
-#: src/components/media/item-menu.tsx src/components/media/random-pick.tsx
+#: src/app/history/page.tsx
+#: src/app/settings/account.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/downloads.tsx
+#: src/app/settings/profile.tsx
+#: src/components/media/item-menu.tsx
+#: src/components/media/random-pick.tsx
 msgid "Open"
 msgstr "Открыть"
 
-#: src/app/downloads/page.tsx src/app/settings/apps.tsx
+#: src/app/downloads/page.tsx
+#: src/app/settings/apps.tsx
 #: src/app/settings/player.tsx
 msgid "Open folder"
 msgstr "Открыть папку"
 
+#: src/app/settings/profile.tsx
+msgid "Open in Stremio"
+msgstr ""
+
 #: src/app/trailer/page.tsx
 msgid "Open its page"
 msgstr "Открыть страницу"
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Open Jellyfin and add {address} as a server."
+msgstr ""
 
 #: src/features/versions/version-list.tsx
 msgid "Open link"
@@ -3513,6 +4182,10 @@ msgstr "Открыть плейлист"
 #: src/app/link/page.tsx
 msgid "Open settings"
 msgstr "Открыть настройки"
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Open Streamyfin and enter {address} as the server."
+msgstr ""
 
 #: src/app/downloads/page.tsx
 msgid "Open the app's downloads"
@@ -3546,6 +4219,14 @@ msgstr "Необязательно."
 msgid "Optional. An image address, shown in place of the label."
 msgstr "Необязательно. Адрес изображения, которое показывается вместо подписи."
 
+#: src/app/welcome/page.tsx
+msgid "Optional. Connect an account and what you watch here is marked there, and the other way round."
+msgstr ""
+
+#: src/app/welcome/page.tsx
+msgid "Optional. Each change saves as you make it, and you can change it later in settings."
+msgstr ""
+
 #: src/app/settings/_components/version-settings.tsx
 msgid "Optional. Match only these parts of a version, named as the formatter names them, such as seMatched for the stream expression it matched."
 msgstr "Необязательно. Искать совпадения только в указанных полях версии, используя имена из форматтера, например seMatched для совпавшего выражения потока."
@@ -3553,6 +4234,10 @@ msgstr "Необязательно. Искать совпадения тольк
 #: src/app/settings/_components/version-settings.tsx
 msgid "Optional. Only the first badge of a group that matches shows."
 msgstr "Необязательно. В группе показывается только первый совпавший значок."
+
+#: src/app/welcome/page.tsx
+msgid "Optional. Watch on your phone or computer by adding this server to an app there."
+msgstr ""
 
 #: src/lib/input/actions.ts
 msgid "Options"
@@ -3574,6 +4259,11 @@ msgstr "Параметры, которыми управляет само при�
 msgid "Or type one"
 msgstr "Или введите свой"
 
+#: src/app/settings/profile.tsx
+msgid "Order"
+msgstr ""
+
+#: src/app/settings/player-example.tsx
 #: src/lib/playback/quality.ts
 msgid "Original"
 msgstr "Оригинал"
@@ -3663,13 +4353,27 @@ msgstr "От него зависят оттенки страниц и панел
 msgid "Pages load from the server again until they are saved anew."
 msgstr "Страницы снова будут загружаться с сервера, пока не сохранятся заново."
 
+#: src/app/preshow/page.tsx
+msgid "Parental guidance suggested"
+msgstr ""
+
+#: src/app/preshow/page.tsx
+msgid "Parents strongly cautioned"
+msgstr ""
+
 #: src/app/settings/audio.tsx
 msgid "Pass surround audio through"
 msgstr "Сквозная передача объёмного звука"
 
+#: src/app/settings/profile.tsx
 #: src/app/sign-in/page.tsx
+#: src/app/welcome/page.tsx
 msgid "Password"
 msgstr "Пароль"
+
+#: src/app/settings/profile.tsx
+msgid "Password saved"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Past this, what was used longest ago goes first."
@@ -3695,10 +4399,12 @@ msgstr "Вставьте текст файла .conf от вашего VPN-се�
 msgid "Pattern"
 msgstr "Шаблон"
 
-#: src/app/downloads/page.tsx src/features/player/controls.tsx
+#: src/app/downloads/page.tsx
+#: src/features/player/controls.tsx
 #: src/features/player/mini-player.tsx
 #: src/features/player/picture-in-picture.tsx
-#: src/features/remote/remote-sheet.tsx src/lib/input/actions.ts
+#: src/features/remote/remote-sheet.tsx
+#: src/lib/input/actions.ts
 #: src/lib/input/keys.ts
 msgid "Pause"
 msgstr "Пауза"
@@ -3739,6 +4445,10 @@ msgstr "Люди"
 msgid "People and invite"
 msgstr "Участники и приглашение"
 
+#: src/app/welcome/welcome-apps.tsx
+msgid "Phone or tablet"
+msgstr ""
+
 #: src/lib/i18n.ts
 msgid "Pick a colour"
 msgstr "Выберите цвет"
@@ -3775,7 +4485,8 @@ msgstr "Выберите начало: серию или весь сезон"
 msgid "Pick where to stop"
 msgstr "Выберите конец"
 
-#: src/app/settings/player.tsx src/features/player/options.tsx
+#: src/app/settings/player.tsx
+#: src/features/player/options.tsx
 #: src/lib/input/actions.ts
 msgid "Picture-in-picture"
 msgstr "Картинка в картинке"
@@ -3800,6 +4511,7 @@ msgstr "Размер фрагмента"
 msgid "Pills above the version list that each apply a search you save, such as one for 4K versions."
 msgstr "Кнопки над списком версий, каждая из которых применяет сохранённый вами поиск, например для версий в 4K."
 
+#: src/app/settings/profile.tsx
 #: src/app/sign-in/page.tsx
 msgid "PIN"
 msgstr "PIN"
@@ -3807,6 +4519,14 @@ msgstr "PIN"
 #: src/app/sign-in/page.tsx
 msgid "PIN or password"
 msgstr "PIN или пароль"
+
+#: src/app/settings/profile.tsx
+msgid "PIN removed"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "PIN saved"
+msgstr ""
 
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "Pinch to fill the screen"
@@ -3816,14 +4536,25 @@ msgstr "Сведение и разведение пальцев для запо�
 msgid "Pink"
 msgstr "Розовый"
 
-#: src/app/item/_components/header.tsx src/app/item/_components/no-details.tsx
+#: src/app/settings/browsing.tsx
+msgid "Pinned above the rows, showing the card the pointer, keyboard or remote is on. Touch screens and narrow windows keep it rotating."
+msgstr ""
+
+#: src/app/item/_components/header.tsx
+#: src/app/item/_components/no-details.tsx
 #: src/app/live-tv/_components/channel-details.tsx
-#: src/components/media/hero.tsx src/components/media/item-menu.tsx
-#: src/components/media/random-pick.tsx src/features/player/controls.tsx
+#: src/app/settings/player-example.tsx
+#: src/components/media/hero.tsx
+#: src/components/media/item-menu.tsx
+#: src/components/media/random-pick.tsx
+#: src/features/player/controls.tsx
 #: src/features/player/mini-player.tsx
 #: src/features/player/picture-in-picture.tsx
-#: src/features/playlists/playlists.tsx src/features/remote/remote-sheet.tsx
-#: src/lib/input/actions.ts src/lib/input/keys.ts
+#: src/features/player/preshow-dialog.tsx
+#: src/features/playlists/playlists.tsx
+#: src/features/remote/remote-sheet.tsx
+#: src/lib/input/actions.ts
+#: src/lib/input/keys.ts
 msgid "Play"
 msgstr "Воспроизвести"
 
@@ -3838,6 +4569,10 @@ msgstr "Всё равно воспроизвести"
 #: src/app/settings/browsing.tsx
 msgid "Play by themselves"
 msgstr "Воспроизводить автоматически"
+
+#: src/app/settings/browsing.tsx
+msgid "Play by themselves once you rest on a title for a moment. In the hero, only one you went to. Kept on this device."
+msgstr ""
 
 #: src/app/search/page.tsx
 msgid "Play file"
@@ -3875,7 +4610,8 @@ msgstr "Смотреть сейчас"
 msgid "Play on"
 msgstr "Воспроизвести на"
 
-#: src/app/item/_components/actions.tsx src/components/media/item-menu.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/media/item-menu.tsx
 #: src/features/remote/remote-sheet.tsx
 msgid "Play on another device"
 msgstr "Воспроизвести на другом устройстве"
@@ -3903,6 +4639,10 @@ msgstr "Воспроизвести первую версию"
 #: src/app/settings/playback.tsx
 msgid "Play the first version when none matches"
 msgstr "Воспроизводить первую версию, если совпадений нет"
+
+#: src/app/settings/player-example.tsx
+msgid "Play the next one"
+msgstr ""
 
 #: src/features/player/options.tsx
 msgid "Play the sound earlier"
@@ -3932,6 +4672,14 @@ msgstr "Воспроизводить версии Usenet"
 msgid "Play versions in"
 msgstr "Воспроизводить версии в"
 
+#: src/features/player/preshow-dialog.tsx
+msgid "Play with a pre-show"
+msgstr ""
+
+#: src/components/media/item-menu.tsx
+msgid "Play with a pre-show…"
+msgstr ""
+
 #: src/lib/hosts/shell/player.ts
 msgid "Play with ExoPlayer"
 msgstr "Воспроизвести в ExoPlayer"
@@ -3944,8 +4692,10 @@ msgstr "Воспроизвести в mpv"
 msgid "Play/Pause"
 msgstr "Воспроизведение / Пауза"
 
-#: src/app/settings/page.tsx src/lib/hosts/shell/player-stats.ts
-#: src/lib/hosts/shell/player.ts src/lib/playback/webgpu.ts
+#: src/app/settings/page.tsx
+#: src/lib/hosts/shell/player-stats.ts
+#: src/lib/hosts/shell/player.ts
+#: src/lib/playback/webgpu.ts
 msgid "Playback"
 msgstr "Воспроизведение"
 
@@ -3957,7 +4707,8 @@ msgstr "Управление воспроизведением"
 msgid "Playback failed"
 msgstr "Ошибка воспроизведения"
 
-#: src/app/link/page.tsx src/app/player/page.tsx
+#: src/app/link/page.tsx
+#: src/app/player/page.tsx
 msgid "Playback failed: {failure}"
 msgstr "Ошибка воспроизведения: {failure}"
 
@@ -3965,8 +4716,10 @@ msgstr "Ошибка воспроизведения: {failure}"
 msgid "Played here"
 msgstr "Просмотрено здесь"
 
-#: src/app/settings/about.tsx src/app/settings/page.tsx
-#: src/app/settings/player.tsx src/lib/input/actions.ts
+#: src/app/settings/about.tsx
+#: src/app/settings/page.tsx
+#: src/app/settings/player.tsx
+#: src/lib/input/actions.ts
 msgid "Player"
 msgstr "Плеер"
 
@@ -3979,9 +4732,12 @@ msgid "Player window"
 msgstr "Окно плеера"
 
 #: src/app/history/_components/sessions.tsx
-#: src/app/item/_components/trailer.tsx src/features/party/in-party.tsx
-#: src/features/player/chapters.tsx src/features/player/episodes.tsx
-#: src/features/playlists/playlists.tsx src/features/versions/version-list.tsx
+#: src/app/item/_components/trailer.tsx
+#: src/features/party/in-party.tsx
+#: src/features/player/chapters.tsx
+#: src/features/player/episodes.tsx
+#: src/features/playlists/playlists.tsx
+#: src/features/versions/version-list.tsx
 msgid "Playing"
 msgstr "Воспроизводится"
 
@@ -4009,12 +4765,14 @@ msgstr "Воспроизводится на {name}"
 msgid "Playing on and the next and previous buttons pass over episodes marked as filler. You can still play one yourself."
 msgstr "Автопереход и кнопки следующей и предыдущей серии пропускают серии, отмеченные как филлер. Вы всё равно сможете включить их вручную."
 
-#: src/app/item/_components/actions.tsx src/features/player/options.tsx
+#: src/app/item/_components/actions.tsx
+#: src/features/player/options.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Playlist"
 msgstr "Плейлист"
 
-#: src/components/shell/layout.tsx src/features/playlists/playlists.tsx
+#: src/components/shell/layout.tsx
+#: src/features/playlists/playlists.tsx
 msgid "Playlists"
 msgstr "Плейлисты"
 
@@ -4025,6 +4783,10 @@ msgstr "Воспроизводит <0>{title}</0> для всех участни
 #: src/app/settings/playback.tsx
 msgid "Plays a little faster or slower to catch up with the party. Off, the video jumps instead."
 msgstr "Слегка ускоряет или замедляет видео, чтобы догнать комнату. Если выключить, видео будет перематываться скачком."
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Plays almost anything, on iPhone, iPad and Apple TV."
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "Plays Dolby Vision where the screen shows it. Turn it off to play the HDR10 picture most of these videos also carry, if Dolby Vision looks dim or flickers. Videos with no HDR10 picture still play in Dolby Vision."
@@ -4051,12 +4813,24 @@ msgid "Poster size"
 msgstr "Размер постеров"
 
 #: src/app/settings/browsing.tsx
-msgid "Posters and grids"
-msgstr "Постеры и сетки"
+msgid "Posters and search"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Posters stand alone."
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Posters, backdrops, logos and photos."
 msgstr "Постеры, фоны, логотипы и фотографии."
+
+#: src/app/settings/playback.tsx
+msgid "Pre-show"
+msgstr ""
+
+#: src/features/player/preshow-dialog.tsx
+msgid "Pre-show length"
+msgstr ""
 
 #: src/app/settings/theme.tsx
 msgid "Presets"
@@ -4065,6 +4839,10 @@ msgstr "Пресеты"
 #: src/app/settings/_components/shortcut-settings.tsx
 msgid "Press a key"
 msgstr "Нажмите клавишу"
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Press Add to the app below, or enter {address} in it yourself."
+msgstr ""
 
 #: src/lib/hosts/shell/leave.ts
 msgid "Press Back again to leave"
@@ -4088,13 +4866,16 @@ msgctxt "Episode segments showing the next episode"
 msgid "Previews"
 msgstr "Анонсы"
 
-#: src/features/player/controls.tsx src/features/remote/remote-sheet.tsx
+#: src/features/player/controls.tsx
+#: src/features/remote/remote-sheet.tsx
 #: src/lib/i18n.ts
 msgid "Previous"
 msgstr "Назад"
 
-#: src/app/player/page.tsx src/features/player/controls.tsx
-#: src/features/player/live.tsx src/lib/input/actions.ts
+#: src/app/player/page.tsx
+#: src/features/player/controls.tsx
+#: src/features/player/live.tsx
+#: src/lib/input/actions.ts
 msgid "Previous channel"
 msgstr "Предыдущий канал"
 
@@ -4102,7 +4883,8 @@ msgstr "Предыдущий канал"
 msgid "Previous chapter"
 msgstr "Предыдущая глава"
 
-#: src/features/player/controls.tsx src/lib/input/actions.ts
+#: src/features/player/controls.tsx
+#: src/lib/input/actions.ts
 msgid "Previous episode"
 msgstr "Предыдущая серия"
 
@@ -4114,7 +4896,8 @@ msgstr "Предыдущий месяц"
 msgid "Previous track"
 msgstr "Предыдущий трек"
 
-#: src/app/trailer/page.tsx src/features/player/controls.tsx
+#: src/app/trailer/page.tsx
+#: src/features/player/controls.tsx
 msgid "Previous trailer"
 msgstr "Предыдущий трейлер"
 
@@ -4127,6 +4910,8 @@ msgid "Producer"
 msgstr "Продюсер"
 
 #: src/app/history/page.tsx
+#: src/app/settings/page.tsx
+#: src/components/shell/layout.tsx
 msgid "Profile"
 msgstr "Профиль"
 
@@ -4134,6 +4919,7 @@ msgstr "Профиль"
 msgid "Puts every key back the way it came."
 msgstr "Сбрасывает все сочетания клавиш к исходным значениям."
 
+#: src/components/guest-share.tsx
 #: src/features/party/in-party.tsx
 msgid "QR code"
 msgstr "QR-код"
@@ -4150,11 +4936,13 @@ msgstr "QR-код приглашения"
 msgid "QR code of the page with the new app"
 msgstr "QR-код страницы с новым приложением"
 
-#: src/app/settings/player.tsx src/features/player/options.tsx
+#: src/app/settings/player.tsx
+#: src/features/player/options.tsx
 msgid "Quality"
 msgstr "Качество"
 
-#: src/app/settings/account.tsx src/app/sign-in/page.tsx
+#: src/app/settings/account.tsx
+#: src/app/sign-in/page.tsx
 msgid "Quick Connect"
 msgstr "Quick Connect"
 
@@ -4179,7 +4967,8 @@ msgstr "Узкая панель"
 msgid "Rainforest"
 msgstr "Тропический лес"
 
-#: src/features/player/options.tsx src/lib/input/actions.ts
+#: src/features/player/options.tsx
+#: src/lib/input/actions.ts
 msgid "Raise subtitles"
 msgstr "Поднять субтитры"
 
@@ -4191,7 +4980,8 @@ msgstr "Усиливает центральный канал, в котором 
 msgid "Random"
 msgstr "Случайный"
 
-#: src/app/item/_components/actions.tsx src/components/media/item-menu.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/media/item-menu.tsx
 #: src/components/media/random-pick.tsx
 msgid "Random episode"
 msgstr "Случайная серия"
@@ -4204,7 +4994,8 @@ msgstr "Случайное из избранного"
 msgid "Random pick"
 msgstr "Случайный выбор"
 
-#: src/app/item/_components/actions.tsx src/app/item/_components/rating.tsx
+#: src/app/item/_components/actions.tsx
+#: src/app/item/_components/rating.tsx
 msgid "Rate"
 msgstr "Оценить"
 
@@ -4212,7 +5003,8 @@ msgstr "Оценить"
 msgid "Rate season"
 msgstr "Оценить сезон"
 
-#: src/components/media/scores.tsx src/components/media/sort-picker.tsx
+#: src/components/media/scores.tsx
+#: src/components/media/sort-picker.tsx
 msgid "Rating"
 msgstr "Рейтинг"
 
@@ -4262,7 +5054,8 @@ msgstr "Недавние запросы"
 msgid "Reconnecting to the party…"
 msgstr "Переподключение к совместному просмотру…"
 
-#: src/components/shell/unreachable.tsx src/features/player/controls.tsx
+#: src/components/shell/unreachable.tsx
+#: src/features/player/controls.tsx
 #: src/features/player/picture-in-picture.tsx
 msgid "Reconnecting…"
 msgstr "Переподключение…"
@@ -4271,7 +5064,8 @@ msgstr "Переподключение…"
 msgid "Red"
 msgstr "Красный"
 
-#: src/app/item/_components/no-details.tsx src/components/media/no-catalogs.tsx
+#: src/app/item/_components/no-details.tsx
+#: src/components/media/no-catalogs.tsx
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -4295,7 +5089,8 @@ msgstr "Дата выхода"
 msgid "Released"
 msgstr "Вышел"
 
-#: src/app/settings/audio.tsx src/app/settings/subtitles.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/subtitles.tsx
 msgid "Remember picks"
 msgstr "Запоминать выбор"
 
@@ -4315,10 +5110,13 @@ msgstr "Напоминание удалено"
 msgid "Reminder set"
 msgstr "Напоминание установлено"
 
-#: src/app/search/page.tsx src/app/servers/page.tsx
+#: src/app/search/page.tsx
+#: src/app/servers/page.tsx
 #: src/app/settings/_components/common.tsx
 #: src/app/settings/_components/version-settings.tsx
+#: src/app/settings/profile.tsx
 #: src/app/settings/streaming.tsx
+#: src/components/avatar-picker.tsx
 msgid "Remove"
 msgstr "Удалить"
 
@@ -4326,7 +5124,8 @@ msgstr "Удалить"
 msgid "Remove {key}"
 msgstr "Удалить {key}"
 
-#: src/app/settings/_components/common.tsx src/features/party/in-party.tsx
+#: src/app/settings/_components/common.tsx
+#: src/features/party/in-party.tsx
 msgid "Remove {name}"
 msgstr "Удалить {name}"
 
@@ -4360,6 +5159,10 @@ msgstr "Удалить из плейлиста"
 msgid "Remove from the list, keep the file"
 msgstr "Удалить из списка, но оставить файл"
 
+#: src/app/settings/profile.tsx
+msgid "Remove PIN"
+msgstr ""
+
 #: src/app/servers/page.tsx
 msgid "Remove server"
 msgstr "Удалить сервер"
@@ -4392,7 +5195,9 @@ msgstr "Отчёт скопирован"
 msgid "Request failed ({status})"
 msgstr "Ошибка запроса ({status})"
 
-#: src/app/history/page.tsx src/app/settings/_components/reaction-setting.tsx
+#: src/app/history/page.tsx
+#: src/app/settings/_components/reaction-setting.tsx
+#: src/app/settings/playback.tsx
 #: src/features/player/options.tsx
 msgid "Reset"
 msgstr "Сбросить"
@@ -4441,11 +5246,16 @@ msgstr "Перезапустить для переключения"
 msgid "Restore"
 msgstr "Восстановить"
 
+#: src/app/preshow/page.tsx
+msgid "Restricted"
+msgstr ""
+
 #: src/app/settings/cache.tsx
 msgid "Results of what you searched for."
 msgstr "Результаты ваших поисковых запросов."
 
-#: src/app/downloads/page.tsx src/components/media/item-menu.tsx
+#: src/app/downloads/page.tsx
+#: src/components/media/item-menu.tsx
 #: src/components/media/random-pick.tsx
 msgid "Resume"
 msgstr "Продолжить"
@@ -4458,7 +5268,8 @@ msgstr "Продолжить {code}"
 msgid "Resume all"
 msgstr "Возобновить все"
 
-#: src/app/item/_components/header.tsx src/features/versions/version-list.tsx
+#: src/app/item/_components/header.tsx
+#: src/features/versions/version-list.tsx
 #: src/lib/playback/use-player.ts
 msgid "Resume from {resumeAt}"
 msgstr "Продолжить с {resumeAt}"
@@ -4471,7 +5282,12 @@ msgstr "Тайминг и синхронизация настроены авто
 msgid "Retry"
 msgstr "Повторить"
 
-#: src/features/remote/remote-sheet.tsx src/lib/input/keys.ts
+#: src/app/settings/profile.tsx
+msgid "Revoke {label}"
+msgstr ""
+
+#: src/features/remote/remote-sheet.tsx
+#: src/lib/input/keys.ts
 msgid "Rewind"
 msgstr "Перемотка назад"
 
@@ -4485,8 +5301,12 @@ msgid "Romance"
 msgstr "Мелодрама"
 
 #: src/app/settings/browsing.tsx
-msgid "Rotates through featured titles"
-msgstr "Меняет рекомендованные элементы"
+msgid "Rotates"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "Rotates through the featured titles."
+msgstr ""
 
 #: src/components/media/scores.tsx
 msgid "Rotten Tomatoes audience"
@@ -4495,6 +5315,10 @@ msgstr "Зрители Rotten Tomatoes"
 #: src/app/settings/browsing.tsx
 msgid "Row"
 msgstr "Ряд"
+
+#: src/app/settings/browsing.tsx
+msgid "Rows"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Rows, catalogs and the calendar."
@@ -4526,7 +5350,9 @@ msgid "Sans serif"
 msgstr "Без засечек"
 
 #: src/app/settings/_components/version-settings.tsx
-#: src/app/settings/player.tsx src/app/settings/streaming.tsx
+#: src/app/settings/player.tsx
+#: src/app/settings/profile.tsx
+#: src/app/settings/streaming.tsx
 #: src/features/playlists/playlists.tsx
 msgid "Save"
 msgstr "Сохранить"
@@ -4562,6 +5388,10 @@ msgstr "Сохранять субтитры"
 #: src/app/settings/cache.tsx
 msgid "Save title pages"
 msgstr "Сохранять страницы элементов"
+
+#: src/app/downloads/page.tsx
+msgid "Save to device"
+msgstr ""
 
 #: src/app/settings/cache.tsx
 msgid "Save what you browse"
@@ -4638,10 +5468,15 @@ msgstr "SDH"
 msgid "SDH, with sounds described"
 msgstr "SDH, с описанием звуков"
 
-#: src/app/search/page.tsx src/app/settings/_components/licenses.tsx
-#: src/app/settings/_components/version-settings.tsx src/app/settings/apps.tsx
-#: src/components/option-menu.tsx src/components/shell/layout.tsx
-#: src/features/community/browser.tsx src/lib/input/actions.ts
+#: src/app/search/page.tsx
+#: src/app/settings/_components/licenses.tsx
+#: src/app/settings/_components/version-settings.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/browsing.tsx
+#: src/components/option-menu.tsx
+#: src/components/shell/layout.tsx
+#: src/features/community/browser.tsx
+#: src/lib/input/actions.ts
 msgid "Search"
 msgstr "Поиск"
 
@@ -4673,9 +5508,14 @@ msgstr "Поисковые запросы"
 msgid "Searching"
 msgstr "Ищет"
 
-#: src/features/player/pause-screen.tsx src/lib/format.ts
+#: src/features/player/pause-screen.tsx
+#: src/lib/format.ts
 msgid "Season {season}"
 msgstr "Сезон {season}"
+
+#: src/app/settings/browsing.tsx
+msgid "Season 1"
+msgstr ""
 
 #: src/app/item/_components/seasons.tsx
 msgid "Seasons"
@@ -4706,7 +5546,9 @@ msgstr "Перемотка"
 msgid "Seek bar previews"
 msgstr "Миниатюры при перемотке"
 
-#: src/app/history/page.tsx src/lib/i18n.ts src/lib/input/actions.ts
+#: src/app/history/page.tsx
+#: src/lib/i18n.ts
+#: src/lib/input/actions.ts
 msgid "Select"
 msgstr "Выбрать"
 
@@ -4714,7 +5556,8 @@ msgstr "Выбрать"
 msgid "Select all"
 msgstr "Выбрать всё"
 
-#: src/components/send-report.tsx src/features/party/chat.tsx
+#: src/components/send-report.tsx
+#: src/features/party/chat.tsx
 msgid "Send"
 msgstr "Отправить"
 
@@ -4722,7 +5565,8 @@ msgstr "Отправить"
 msgid "Send a report"
 msgstr "Отправить отчёт"
 
-#: src/app/settings/apps.tsx src/components/shell/crash-report.tsx
+#: src/app/settings/apps.tsx
+#: src/components/shell/crash-report.tsx
 msgid "Send report"
 msgstr "Отправить отчёт"
 
@@ -4766,7 +5610,8 @@ msgstr "Отправляется, когда это устройство заг�
 msgid "Serif"
 msgstr "С засечками"
 
-#: src/app/settings/about.tsx src/app/settings/account.tsx
+#: src/app/settings/about.tsx
+#: src/app/settings/account.tsx
 msgid "Server"
 msgstr "Сервер"
 
@@ -4778,11 +5623,21 @@ msgstr "Адрес сервера"
 msgid "server error"
 msgstr "ошибка сервера"
 
+#: src/app/settings/profile.tsx
+msgid "Set a password"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Set a PIN"
+msgstr ""
+
 #: src/features/player/options.tsx
 msgid "Set by hand"
 msgstr "Задано вручную"
 
-#: src/app/settings/page.tsx src/components/shell/layout.tsx
+#: src/app/settings/page.tsx
+#: src/components/guest-layout.tsx
+#: src/components/shell/layout.tsx
 msgid "Settings"
 msgstr "Настройки"
 
@@ -4802,9 +5657,22 @@ msgstr "Шейдеры"
 msgid "Shadow"
 msgstr "Тень"
 
+#: src/app/item/_components/actions.tsx
+msgid "Share"
+msgstr ""
+
 #: src/features/party/in-party.tsx
 msgid "Share the invite"
 msgstr "Поделиться приглашением"
+
+#: src/components/guest-share.tsx
+msgid "Share the link"
+msgstr ""
+
+#: src/app/item/_components/actions.tsx
+#: src/components/guest-share.tsx
+msgid "Share with a guest"
+msgstr ""
 
 #: src/features/community/browser.tsx
 msgid "Share yours on the community site"
@@ -4823,6 +5691,7 @@ msgid "Shortcuts"
 msgstr "Горячие клавиши"
 
 #. A dot under the banner that brings this title up
+#: src/app/settings/profile.tsx
 #: src/components/media/hero.tsx
 msgid "Show {name}"
 msgstr "Показать {name}"
@@ -4887,9 +5756,12 @@ msgstr "Показаны сохранённые страницы"
 msgid "Shown"
 msgstr "Показаны"
 
-#: src/app/discover/page.tsx src/app/favourites/page.tsx
-#: src/app/search/page.tsx src/components/media/kind-tabs.tsx
-#: src/components/media/random-pick.tsx src/lib/format.ts
+#: src/app/discover/page.tsx
+#: src/app/favourites/page.tsx
+#: src/app/search/page.tsx
+#: src/components/media/kind-tabs.tsx
+#: src/components/media/random-pick.tsx
+#: src/lib/format.ts
 msgid "Shows"
 msgstr "Сериалы"
 
@@ -4901,14 +5773,6 @@ msgstr "Показывает кадр видео при наведении, пе
 msgid "Shows HDR video in HDR on a screen that can show it, instead of converting it to SDR. Leave it off on a screen without HDR."
 msgstr "Показывает HDR-видео в HDR на совместимом экране вместо преобразования в SDR. Оставьте выключенным на экране без HDR."
 
-#: src/app/settings/browsing.tsx
-msgid "Shows next episodes in the continue watching row, after what you are partway through."
-msgstr "Показывает следующие серии в строке «Продолжить просмотр» после недосмотренных."
-
-#: src/app/settings/browsing.tsx
-msgid "Shows search results in one grid instead of a row each for movies and shows."
-msgstr "Показывает результаты поиска в одной сетке вместо отдельных строк для фильмов и сериалов."
-
 #: src/app/settings/subtitles.tsx
 msgid "Shows subtitles in your language unless the audio already is."
 msgstr "Показывает субтитры на вашем языке, если аудиодорожка на другом языке."
@@ -4917,6 +5781,10 @@ msgstr "Показывает субтитры на вашем языке, есл
 msgid "Shows the time of day at the top of the player with the controls."
 msgstr "Показывает текущее время в верхней части плеера вместе с элементами управления."
 
+#: src/features/player/preshow-dialog.tsx
+msgid "Showtime"
+msgstr ""
+
 #: src/features/playlists/playlists.tsx
 msgid "Shuffle"
 msgstr "Перемешать"
@@ -4924,10 +5792,6 @@ msgstr "Перемешать"
 #: src/app/settings/interface.tsx
 msgid "Side rail"
 msgstr "Боковая панель"
-
-#: src/app/settings/interface.tsx
-msgid "Side rail runs down the side of the screen; Top tabs sit along the top of each page."
-msgstr "Боковая панель располагается сбоку экрана, а верхние вкладки — вверху каждой страницы."
 
 #: src/app/settings/interface.tsx
 msgid "Sidebar"
@@ -4941,6 +5805,18 @@ msgstr "Войдите под своим аккаунтом на другом у
 msgid "Sign in"
 msgstr "Войти"
 
+#: src/app/welcome/page.tsx
+msgid "Sign in as {name} on any device. Stremio links and apps are in Settings, under Profile."
+msgstr ""
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Sign in as {name} with your password, then save."
+msgstr ""
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "Sign in as {name} with your password."
+msgstr ""
+
 #: src/app/sign-in/page.tsx
 msgid "Sign in failed"
 msgstr "Не удалось войти"
@@ -4949,7 +5825,8 @@ msgstr "Не удалось войти"
 msgid "Sign in there, then you can delete this app."
 msgstr "Войдите там, после чего это приложение можно удалить."
 
-#: src/app/servers/page.tsx src/app/settings/account.tsx
+#: src/app/servers/page.tsx
+#: src/app/settings/account.tsx
 msgid "Sign out"
 msgstr "Выйти"
 
@@ -4965,18 +5842,31 @@ msgstr "Выйти в этом браузере?"
 msgid "Sign out of this server?"
 msgstr "Выйти с этого сервера?"
 
+#: src/app/settings/profile.tsx
+msgid "Signed in as {account}"
+msgstr ""
+
 #: src/app/servers/page.tsx
 msgid "Signed out"
 msgstr "Выход выполнен"
 
-#: src/app/settings/subtitles.tsx src/lib/playback/controller.ts
+#: src/app/settings/subtitles.tsx
+#: src/lib/playback/controller.ts
 msgid "Signs and songs"
 msgstr "Надписи и песни"
 
-#: src/app/settings/subtitles.tsx src/features/player/options.tsx
+#: src/lib/playback/bumpers.ts
+msgid "Silence your phones"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+#: src/app/settings/subtitles.tsx
+#: src/features/player/options.tsx
 msgid "Size"
 msgstr "Размер"
 
+#: src/app/guest/page.tsx
+#: src/features/player/controls.tsx
 #: src/features/player/segments.ts
 msgid "Skip"
 msgstr "Пропустить"
@@ -5009,6 +5899,11 @@ msgstr "Пропускать филлеры"
 msgid "Skip forward"
 msgstr "Перемотать вперёд"
 
+#: src/app/settings/profile.tsx
+msgid "Skip HDR and Dolby Vision"
+msgstr ""
+
+#: src/app/settings/player-example.tsx
 #: src/features/player/segments.ts
 msgid "Skip intro"
 msgstr "Пропустить заставку"
@@ -5032,6 +5927,14 @@ msgstr "Пропускать серии-пересказы"
 #: src/lib/input/actions.ts
 msgid "Skip the intro or credits"
 msgstr "Пропустить заставку или титры"
+
+#: src/app/settings/player-example.tsx
+msgid "Skip them"
+msgstr ""
+
+#: src/app/preshow/page.tsx
+msgid "Skip to the movie"
+msgstr ""
 
 #: src/features/player/segments.ts
 msgid "Skipped ad"
@@ -5057,9 +5960,29 @@ msgstr "Краткое содержание пропущено"
 msgid "Skipped segment"
 msgstr "Фрагмент пропущен"
 
+#: src/app/settings/player-example.tsx
+msgid "Skipped the intro"
+msgstr ""
+
 #: src/app/settings/playback.tsx
 msgid "Skipping"
 msgstr "Пропуск фрагментов"
+
+#: src/features/player/options.tsx
+msgid "Sleep timer"
+msgstr ""
+
+#: src/features/player/options.tsx
+msgid "Sleep timer off"
+msgstr ""
+
+#: src/features/player/options.tsx
+msgid "Sleep timer: stops after this"
+msgstr ""
+
+#: src/features/player/options.tsx
+msgid "Sleep timer: stops at {sleepEnds}"
+msgstr ""
 
 #: src/app/settings/_components/reaction-setting.tsx
 msgid "Slot {n}: {emoji}"
@@ -5069,7 +5992,8 @@ msgstr "Слот {n}: {emoji}"
 msgid "Slower"
 msgstr "Медленнее"
 
-#: src/app/settings/browsing.tsx src/lib/subtitles/style.ts
+#: src/app/settings/browsing.tsx
+#: src/lib/subtitles/style.ts
 msgid "Small"
 msgstr "Мелкий"
 
@@ -5077,7 +6001,8 @@ msgstr "Мелкий"
 msgid "Small labels on each version for what it has, from packs you link or badges you make."
 msgstr "Небольшие метки на каждой версии с её характеристиками из подключённых наборов или созданных вами значков."
 
-#: src/features/player/options.tsx src/lib/input/actions.ts
+#: src/features/player/options.tsx
+#: src/lib/input/actions.ts
 msgid "Smaller subtitles"
 msgstr "Уменьшить субтитры"
 
@@ -5086,11 +6011,13 @@ msgctxt "genre"
 msgid "Soap"
 msgstr "Мыльная опера"
 
+#: src/app/settings/interface.tsx
 #: src/app/settings/theme.tsx
 msgid "Solid"
 msgstr "Сплошной"
 
-#: src/lib/party/actions.ts src/lib/party/party.ts
+#: src/lib/party/actions.ts
+#: src/lib/party/party.ts
 msgid "Someone"
 msgstr "Кто-то"
 
@@ -5106,7 +6033,8 @@ msgstr "То, что это устройство не может прочита�
 msgid "Sort by"
 msgstr "Сортировка"
 
-#: src/app/settings/audio.tsx src/app/settings/browsing.tsx
+#: src/app/settings/audio.tsx
+#: src/app/settings/browsing.tsx
 #: src/features/player/options.tsx
 msgid "Sound"
 msgstr "Звук"
@@ -5127,7 +6055,8 @@ msgstr "Пробел"
 msgid "Space to use"
 msgstr "Объём кэша"
 
-#: src/features/player/pause-screen.tsx src/lib/format.ts
+#: src/features/player/pause-screen.tsx
+#: src/lib/format.ts
 msgid "Specials"
 msgstr "Спецвыпуски"
 
@@ -5142,6 +6071,10 @@ msgstr "Скорость {shown}×"
 #: src/lib/input/actions.ts
 msgid "Speed up while held"
 msgstr "Ускорить при удержании"
+
+#: src/app/settings/browsing.tsx
+msgid "Spoilers"
+msgstr ""
 
 #: src/lib/format.ts
 msgctxt "genre"
@@ -5164,6 +6097,10 @@ msgstr "Открывать при запуске"
 msgid "Start the next after"
 msgstr "Запускать следующую через"
 
+#: src/app/welcome/page.tsx
+msgid "Start watching"
+msgstr ""
+
 #: src/lib/streams/index.ts
 msgid "Starting"
 msgstr "Запуск"
@@ -5176,6 +6113,10 @@ msgstr "Начало воспроизведения"
 msgid "Starting…"
 msgstr "Запуск…"
 
+#: src/components/guest-share.tsx
+msgid "Starts a party here, which the link brings them into."
+msgstr ""
+
 #: src/app/settings/subtitles.tsx
 msgid "Starts without subtitles."
 msgstr "Запуск без субтитров."
@@ -5184,22 +6125,33 @@ msgstr "Запуск без субтитров."
 msgid "State"
 msgstr "Состояние"
 
-#: src/features/player/options.tsx src/lib/input/actions.ts
+#: src/features/player/options.tsx
+#: src/lib/input/actions.ts
 msgid "Statistics"
 msgstr "Статистика"
 
-#: src/app/history/page.tsx src/app/settings/apps.tsx
+#: src/app/history/page.tsx
+#: src/app/settings/apps.tsx
 msgid "Status"
 msgstr "Статус"
+
+#: src/app/welcome/page.tsx
+msgid "Step {number} of {total}"
+msgstr ""
 
 #: src/app/settings/audio.tsx
 msgid "Stereo"
 msgstr "Стерео"
 
-#: src/features/remote/remote-sheet.tsx src/lib/input/actions.ts
+#: src/features/remote/remote-sheet.tsx
+#: src/lib/input/actions.ts
 #: src/lib/input/keys.ts
 msgid "Stop"
 msgstr "Стоп"
+
+#: src/app/settings/player-example.tsx
+msgid "Stop and wait"
+msgstr ""
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Stop choosing"
@@ -5209,15 +6161,25 @@ msgstr "Закончить выбор"
 msgid "Stop listening"
 msgstr "Остановить прослушивание"
 
+#: src/features/player/options.tsx
+msgid "Stops after this"
+msgstr ""
+
+#: src/features/player/options.tsx
+msgid "Stops at {at}"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Stops playing"
 msgstr "Останавливает воспроизведение"
 
-#: src/app/settings/about.tsx src/lib/playback/use-player.ts
+#: src/app/settings/about.tsx
+#: src/lib/playback/use-player.ts
 msgid "Stream engine"
 msgstr "Движок потоков"
 
-#: src/app/player/page.tsx src/features/versions/version-list.tsx
+#: src/app/player/page.tsx
+#: src/features/versions/version-list.tsx
 msgid "Stream link copied"
 msgstr "Ссылка на поток скопирована"
 
@@ -5229,6 +6191,18 @@ msgstr "Трансляция"
 msgid "Streaming on this device"
 msgstr "Потоковая передача на этом устройстве"
 
+#: src/app/settings/profile.tsx
+msgid "Streams"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Streams in these come first, in this order."
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Stremio"
+msgstr ""
+
 #: src/features/player/options.tsx
 msgid "Stretch"
 msgstr "Растянуть"
@@ -5237,7 +6211,7 @@ msgstr "Растянуть"
 msgid "Studios"
 msgstr "Студии"
 
-#: src/app/settings/interface.tsx src/features/player/options.tsx
+#: src/features/player/options.tsx
 msgid "Style"
 msgstr "Стиль"
 
@@ -5265,8 +6239,10 @@ msgstr "Размер субтитров: {label}"
 msgid "Subtitle types"
 msgstr "Типы субтитров"
 
-#: src/app/settings/page.tsx src/app/settings/subtitles.tsx
-#: src/features/player/options.tsx src/features/remote/remote-sheet.tsx
+#: src/app/settings/page.tsx
+#: src/app/settings/subtitles.tsx
+#: src/features/player/options.tsx
+#: src/features/remote/remote-sheet.tsx
 msgid "Subtitles"
 msgstr "Субтитры"
 
@@ -5359,7 +6335,8 @@ msgstr "Свайп вверх/вниз справа для громкости"
 msgid "Switch"
 msgstr "Переключить"
 
-#: src/app/settings/account.tsx src/components/media/no-catalogs.tsx
+#: src/app/settings/account.tsx
+#: src/components/media/no-catalogs.tsx
 #: src/components/shell/layout.tsx
 msgid "Switch profile"
 msgstr "Сменить профиль"
@@ -5376,7 +6353,8 @@ msgstr "Переключает телевизор на частоту обнов
 msgid "Sync automatically"
 msgstr "Синхронизировать автоматически"
 
-#: src/features/player/subtitle-sync.tsx src/lib/input/actions.ts
+#: src/features/player/subtitle-sync.tsx
+#: src/lib/input/actions.ts
 msgid "Sync by ear"
 msgstr "Синхронизация на слух"
 
@@ -5468,7 +6446,8 @@ msgstr "Не совпало. Попробуйте ещё раз."
 msgid "That file is not a font"
 msgstr "Этот файл не является шрифтом"
 
-#: src/lib/subtitles/files.ts src/lib/subtitles/font-file.ts
+#: src/lib/subtitles/files.ts
+#: src/lib/subtitles/font-file.ts
 msgid "That file is too big"
 msgstr "Этот файл слишком большой"
 
@@ -5560,6 +6539,10 @@ msgstr "Приложение сохраняет загруженные файл�
 msgid "The app's downloads"
 msgstr "Загрузки приложения"
 
+#: src/app/settings/interface.tsx
+msgid "The app's own colour."
+msgstr ""
+
 #: src/lib/hosts/native-shell.ts
 msgid "The app's own settings"
 msgstr "Собственные настройки приложения"
@@ -5575,6 +6558,10 @@ msgstr "Плеер приложения и его параметры, напри
 #: src/app/settings/theme.tsx
 msgid "The artwork of the title you're on, blurred and darkened, behind these pages. The version list shows it with title pages."
 msgstr "Обложка открытого элемента, размытая и затемнённая, на фоне этих страниц. Список версий показывает её вместе со страницами элементов."
+
+#: src/app/settings/browsing.tsx
+msgid "The card you're on shows in the top corner, leaving the page to the rows."
+msgstr ""
 
 #: src/features/community/browser.tsx
 msgid "The community site didn't answer. Try again in a moment."
@@ -5600,6 +6587,26 @@ msgstr "Вход на устройстве выполнен"
 msgid "The file at this address changed since you added it."
 msgstr "Файл по этому адресу изменился с момента добавления."
 
+#: src/app/preshow/page.tsx
+msgid "The film advertised has been rated"
+msgstr ""
+
+#: src/app/preshow/page.tsx
+msgid "The film advertised has not yet been rated"
+msgstr ""
+
+#: src/app/preshow/page.tsx
+msgid "The following preview has been <0>approved</0> to"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "The hero rotates through featured titles above the rows."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "The hero shows the card you're on, behind the whole page."
+msgstr ""
+
 #: src/lib/party/party.ts
 msgid "The host removed you from the party."
 msgstr "Организатор удалил вас из совместного просмотра."
@@ -5607,6 +6614,14 @@ msgstr "Организатор удалил вас из совместного �
 #: src/app/settings/about.tsx
 msgid "The interface is built on its components."
 msgstr "Интерфейс построен на его компонентах."
+
+#: src/app/settings/player-example.tsx
+msgid "The intro is skipped before you see it."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "The intro plays like any other part."
+msgstr ""
 
 #: src/app/settings/_components/licenses.tsx
 msgid "The licences couldn't be loaded."
@@ -5619,6 +6634,14 @@ msgstr "ссылка вернула HTTP {status}"
 #: src/lib/hosts/shell/player.ts
 msgid "the link answered HTTP {status} ({meaning})"
 msgstr "ссылка вернула HTTP {status} ({meaning})"
+
+#: src/components/guest-share.tsx
+msgid "The link brings them into the party you're in."
+msgstr ""
+
+#: src/components/guest-share.tsx
+msgid "The link is shown only now. You can end it any time in Settings."
+msgstr ""
 
 #: src/router.tsx
 msgid "The link may be old, or the page moved."
@@ -5641,13 +6664,41 @@ msgstr "Мини-плеер продолжает воспроизводить в
 msgid "The most a version may stream at. Above it, the server converts it down, which helps on a slow connection. Original plays every version as it is. The player's own quality menu changes this too."
 msgstr "Максимальный битрейт потока для версии. Всё, что выше, сервер перекодирует с понижением, что помогает при медленном соединении. «Оригинал» воспроизводит любую версию без изменений. Меню качества в самом плеере также меняет этот параметр."
 
+#: src/features/player/preshow-dialog.tsx
+msgid "The movie fills the showtime, so it starts straight away."
+msgstr ""
+
 #: src/app/settings/apps.tsx
 msgid "The movie or show whose page is open."
 msgstr "Фильм или сериал, страница которого открыта."
 
+#: src/features/player/preshow-dialog.tsx
+msgid "The movie runs {runs}, leaving {leaves} of pre-show."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "The navigation is frosted glass, the page blurred through it."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "The navigation is liquid glass, bending the page at its edges."
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "The navigation sits on the app's own colour."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "The next episode starts after a countdown you can cancel."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 msgid "The next update replaces this app with a faster one. It keeps nothing this app saved on the TV, so you'll add your server and sign in again. Your profile's settings come back once you do."
 msgstr "Следующее обновление заменит это приложение на более быстрое. Оно не сохранит данные этого приложения на телевизоре, поэтому вам потребуется снова добавить сервер и войти. После этого настройки вашего профиля восстановятся."
+
+#: src/app/welcome/welcome-apps.tsx
+msgid "The official Jellyfin app."
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "The older way mpv draws, for Macs where the others fail. Some Dolby Vision videos show the wrong colours."
@@ -5657,9 +6708,17 @@ msgstr "Устаревший способ отрисовки mpv для комп
 msgid "The open-source software in this app, and the licence of each."
 msgstr "Программное обеспечение с открытым исходным кодом в этом приложении и лицензия каждого компонента."
 
+#: src/app/settings/profile.tsx
+msgid "The order of your libraries and home rows. A catalog added to your addon later goes at the end."
+msgstr ""
+
 #: src/features/remote/remote-sheet.tsx
 msgid "The other device could not be reached"
 msgstr "Не удалось связаться с другим устройством"
+
+#: src/app/settings/profile.tsx
+msgid "The owner's choice"
+msgstr ""
 
 #: src/components/shell/crash-report.tsx
 msgid "The page restarted unexpectedly"
@@ -5721,6 +6780,24 @@ msgstr "То же самое для серий, отмеченных как кр
 #: src/lib/playback/transcoding.ts
 msgid "the server could not convert this version"
 msgstr "серверу не удалось преобразовать эту версию"
+
+#. Follows "Playback failed:"
+#: src/lib/playback/remux.ts
+msgid "the server could not convert this version."
+msgstr ""
+
+#. Follows "Playback failed:"
+#: src/lib/playback/remux.ts
+msgid "the server is converting as many versions as it can."
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "The shared password and a PIN"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "The shared password, no PIN"
+msgstr ""
 
 #. Follows "Playback failed:"
 #: src/lib/playback/use-player.ts
@@ -5806,6 +6883,10 @@ msgstr "Они идут перед значками из наборов. Зна�
 msgid "These come before the packs' filters."
 msgstr "Они идут перед фильтрами из наборов."
 
+#: src/app/welcome/page.tsx
+msgid "These don't match"
+msgstr ""
+
 #: src/lib/subtitles/delay.ts
 msgid "These subtitles don't match the video's own"
 msgstr "Эти субтитры не совпадают с субтитрами видео"
@@ -5830,14 +6911,28 @@ msgstr "Тонкая"
 msgid "This app decodes Dolby and DTS audio itself, which loses Atmos."
 msgstr "Приложение само декодирует аудио Dolby и DTS, при этом теряется Atmos."
 
+#: src/app/welcome/welcome-apps.tsx
+msgid "This app with mpv built in, which plays what a browser can't, on Windows, Mac and Linux."
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "This browser"
 msgstr "Этот браузер"
 
 #. Follows "Playback failed:"
+#: src/lib/playback/remux.ts
+msgid "this browser cannot play streams."
+msgstr ""
+
+#. Follows "Playback failed:"
 #: src/lib/playback/video.ts
 msgid "this browser cannot play this version. Nothing is converted on the server, so try another version, an external player or the desktop app."
 msgstr "этот браузер не может воспроизвести эту версию. На сервере ничего не конвертируется, поэтому попробуйте другую версию, внешний плеер или приложение для ПК."
+
+#. Follows "Playback failed:"
+#: src/lib/playback/remux.ts
+msgid "this browser cannot play this version's video, which the server only repackages. Try another version, an external player or the desktop app."
+msgstr ""
 
 #: src/lib/file-store.ts
 msgid "This browser keeps no files for this site."
@@ -5903,10 +6998,19 @@ msgstr "Этот элемент не найден"
 msgid "This link didn't start: {error}"
 msgstr "Не удалось открыть ссылку: {error}"
 
+#: src/app/guest/page.tsx
+msgid "This link has ended"
+msgstr ""
+
+#: src/features/player/preshow-dialog.tsx
+msgid "This movie's runtime isn't known, so the pre-show runs up to 30 minutes."
+msgstr ""
+
 #: src/app/sign-in/page.tsx
 msgid "This profile has a PIN."
 msgstr "Этот профиль защищён PIN-кодом."
 
+#: src/components/guest-share.tsx
 #: src/features/downloads/download-button.tsx
 msgid "This season"
 msgstr "Этот сезон"
@@ -5963,9 +7067,15 @@ msgstr "Эта версия не запустилась."
 msgid "This version is no longer available."
 msgstr "Эта версия больше недоступна."
 
-#: src/app/link/page.tsx src/app/player/page.tsx
+#: src/app/link/page.tsx
+#: src/app/player/page.tsx
 msgid "This video didn't load."
 msgstr "Не удалось загрузить видео."
+
+#. Follows "Playback failed:"
+#: src/lib/playback/youtube-engine.ts
+msgid "this video only plays on YouTube"
+msgstr ""
 
 #: src/app/settings/about.tsx
 msgid "This web app with a player of its own, which plays what a browser can't, on Windows, Mac and Linux."
@@ -6000,12 +7110,15 @@ msgstr "Синхронизация"
 msgid "Tiny"
 msgstr "Крошечный"
 
-#: src/app/history/page.tsx src/app/settings/browsing.tsx
+#: src/app/history/page.tsx
+#: src/app/settings/browsing.tsx
 msgid "Title"
 msgstr "Название"
 
-#: src/app/settings/apps.tsx src/app/settings/browsing.tsx
-#: src/app/settings/cache.tsx src/app/settings/theme.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/browsing.tsx
+#: src/app/settings/cache.tsx
+#: src/app/settings/theme.tsx
 msgid "Title pages"
 msgstr "Страницы элементов"
 
@@ -6017,7 +7130,8 @@ msgstr ""
 msgid "Titles, synopses and version names stay in the language the server sends."
 msgstr "Названия, описания и имена версий остаются на языке, который присылает сервер."
 
-#: src/app/calendar/page.tsx src/app/live-tv/page.tsx
+#: src/app/calendar/page.tsx
+#: src/app/live-tv/page.tsx
 msgid "Today"
 msgstr "Сегодня"
 
@@ -6053,6 +7167,10 @@ msgstr "Торрент"
 msgid "Track {n}"
 msgstr "Дорожка {n}"
 
+#: src/app/settings/profile.tsx
+msgid "Tracking"
+msgstr ""
+
 #: src/lib/hosts/shell/player.ts
 msgid "Tracks"
 msgstr "Дорожки"
@@ -6061,27 +7179,43 @@ msgstr "Дорожки"
 msgid "Traffic only leaves through this network adapter, such as a VPN app's. While it isn't connected, nothing leaves."
 msgstr "Трафик идёт только через этот сетевой адаптер, например от VPN-приложения. Пока он не подключён, данные не передаются."
 
-#: src/app/item/_components/actions.tsx src/features/trailers/preview.tsx
+#: src/app/item/_components/actions.tsx
+#: src/app/preshow/page.tsx
+#: src/features/trailers/preview.tsx
 #: src/lib/playback/trailers.ts
 msgid "Trailer"
 msgstr "Трейлер"
 
-#: src/app/item/_components/trailers.tsx src/app/settings/browsing.tsx
+#: src/app/item/_components/trailers.tsx
+#: src/app/settings/browsing.tsx
 msgid "Trailers"
 msgstr "Трейлеры"
+
+#: src/app/settings/playback.tsx
+msgid "Trailers for movies like this one come first, then the newest."
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "Trailers in the same genre"
+msgstr ""
 
 #: src/app/settings/subtitles.tsx
 msgid "Tried in order for the subtitles the setting below shows."
 msgstr "Проверяются по порядку для субтитров, выбранных в настройке ниже."
 
-#: src/app/settings/apps.tsx src/app/settings/page.tsx
+#: src/app/settings/apps.tsx
+#: src/app/settings/page.tsx
 msgid "Troubleshooting"
 msgstr "Устранение неполадок"
 
-#: src/app/downloads/page.tsx src/app/sign-in/page.tsx
-#: src/components/media/random-pick.tsx src/features/party/not-in-party.tsx
-#: src/features/versions/version-list.tsx src/lib/playback/failover.ts
-#: src/lib/playback/transcoding.ts src/lib/playback/use-player.ts
+#: src/app/downloads/page.tsx
+#: src/app/sign-in/page.tsx
+#: src/components/media/random-pick.tsx
+#: src/features/party/not-in-party.tsx
+#: src/features/versions/version-list.tsx
+#: src/lib/playback/failover.ts
+#: src/lib/playback/transcoding.ts
+#: src/lib/playback/use-player.ts
 msgid "Try again"
 msgstr "Попробовать снова"
 
@@ -6146,7 +7280,9 @@ msgstr "Введите название релиза, чтобы увидеть 
 msgid "Typewriter"
 msgstr "Печатная машинка"
 
-#: src/components/media/episodes.tsx src/lib/format.ts
+#: src/app/settings/browsing.tsx
+#: src/components/media/episodes.tsx
+#: src/lib/format.ts
 msgid "Unaired"
 msgstr "Не вышло"
 
@@ -6162,17 +7298,29 @@ msgstr "Вернуть сериал"
 msgid "Unfinished"
 msgstr "Незавершённый"
 
-#: src/features/player/options.tsx src/lib/playback/controller.ts
+#: src/features/player/options.tsx
+#: src/lib/playback/controller.ts
 msgid "Unknown language"
 msgstr "Неизвестный язык"
 
-#: src/features/player/picture-in-picture.tsx src/features/player/volume.tsx
+#: src/features/player/picture-in-picture.tsx
+#: src/features/player/volume.tsx
 msgid "Unmute"
 msgstr "Включить звук"
 
 #: src/lib/i18n.ts
 msgid "Unnamed"
 msgstr "Без названия"
+
+#: src/app/guest/page.tsx
+#: src/app/settings/account.tsx
+#: src/components/guest-share.tsx
+msgid "Until {until}"
+msgstr ""
+
+#: src/components/guest-share.tsx
+msgid "Until {until}, with your party"
+msgstr ""
 
 #: src/app/discover/page.tsx
 msgid "Unwatched"
@@ -6238,11 +7386,20 @@ msgstr "Обновления, Discord и устранение неполадок
 msgid "Upload"
 msgstr "Отдача"
 
+#: src/components/avatar-picker.tsx
+msgid "Upload a picture"
+msgstr ""
+
+#: src/components/avatar-picker.tsx
+msgid "Upload picture"
+msgstr ""
+
 #: src/app/settings/streaming.tsx
 msgid "Upload while playing"
 msgstr "Отдавать во время просмотра"
 
-#: src/app/settings/about.tsx src/components/shell/usage-stats.tsx
+#: src/app/settings/about.tsx
+#: src/components/shell/usage-stats.tsx
 msgid "Usage statistics"
 msgstr "Статистика использования"
 
@@ -6255,16 +7412,12 @@ msgid "Use another font"
 msgstr "Использовать другой шрифт"
 
 #: src/app/sign-in/page.tsx
-msgid "Use Quick Connect, or the configuration’s password."
-msgstr "Используйте Quick Connect или пароль конфигурации."
+msgid "Use Quick Connect."
+msgstr ""
 
 #: src/app/settings/_components/css-items.tsx
 msgid "Use the changed {name}?"
 msgstr "Использовать изменённый {name}?"
-
-#: src/app/sign-in/page.tsx
-msgid "Use the configuration’s password."
-msgstr "Используйте пароль конфигурации."
 
 #: src/app/settings/theme.tsx
 msgid "Use this server's CSS"
@@ -6273,10 +7426,6 @@ msgstr "Использовать CSS этого сервера"
 #: src/app/sign-in/page.tsx
 msgid "Use your configuration’s UUID or alias and its password."
 msgstr "Используйте UUID или псевдоним конфигурации и её пароль."
-
-#: src/app/sign-in/page.tsx
-msgid "Use your PIN, or the configuration’s password."
-msgstr "Используйте ваш PIN-код или пароль конфигурации."
 
 #: src/app/sign-in/page.tsx
 msgid "Use your PIN."
@@ -6322,7 +7471,8 @@ msgstr "Версия {version} готова к установке."
 msgid "Version searches at once"
 msgstr "Одновременных поисков версий"
 
-#: src/app/settings/playback.tsx src/features/player/options.tsx
+#: src/app/settings/playback.tsx
+#: src/features/player/options.tsx
 #: src/features/versions/version-picker.tsx
 msgid "Versions"
 msgstr "Версии"
@@ -6351,6 +7501,10 @@ msgstr "Версии воспроизводятся в этом браузере
 msgid "Versions starting at once"
 msgstr "Одновременно запускаемых версий"
 
+#: src/app/settings/profile.tsx
+msgid "Versions to show"
+msgstr ""
+
 #: src/app/settings/page.tsx
 msgid "Versions, next episode and skipping"
 msgstr "Версии, следующая серия и пропуск"
@@ -6371,7 +7525,8 @@ msgstr "Вывод видео"
 msgid "View"
 msgstr "Просмотр"
 
-#: src/app/settings/_components/licenses.tsx src/app/settings/about.tsx
+#: src/app/settings/_components/licenses.tsx
+#: src/app/settings/about.tsx
 msgid "Visit"
 msgstr "Открыть"
 
@@ -6383,7 +7538,8 @@ msgstr "Сбой голосового поиска"
 msgid "Volume"
 msgstr "Громкость"
 
-#: src/features/player/gestures.ts src/features/player/keys.ts
+#: src/features/player/gestures.ts
+#: src/features/player/keys.ts
 msgid "Volume {percent}%"
 msgstr "Громкость {percent}%"
 
@@ -6422,6 +7578,10 @@ msgstr "Ожидание"
 #: src/app/downloads/page.tsx
 msgid "Waiting · {of}"
 msgstr "Ожидание · {of}"
+
+#: src/features/party/party-layer.tsx
+msgid "Waiting for {hostName} to play"
+msgstr ""
 
 #: src/features/party/party-layer.tsx
 msgid "Waiting for {names}"
@@ -6466,18 +7626,26 @@ msgstr "Смотрите от имени другого профиля в это
 msgid "Watch parties"
 msgstr "Совместные просмотры"
 
-#: src/app/item/_components/actions.tsx src/components/shell/layout.tsx
-#: src/features/party/party-sheet.tsx src/features/player/options.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/guest-layout.tsx
+#: src/components/shell/layout.tsx
+#: src/features/party/party-sheet.tsx
+#: src/features/player/options.tsx
 msgid "Watch party"
 msgstr "Совместный просмотр"
 
-#: src/app/item/_components/actions.tsx src/components/shell/layout.tsx
-#: src/features/party/in-party.tsx src/features/party/party-sheet.tsx
+#: src/app/item/_components/actions.tsx
+#: src/components/guest-layout.tsx
+#: src/components/guest-share.tsx
+#: src/components/shell/layout.tsx
+#: src/features/party/in-party.tsx
+#: src/features/party/party-sheet.tsx
 #: src/features/player/options.tsx
 msgid "Watch together"
 msgstr "Смотреть вместе"
 
-#: src/app/discover/page.tsx src/app/history/page.tsx
+#: src/app/discover/page.tsx
+#: src/app/history/page.tsx
 #: src/app/item/_components/actions.tsx
 msgid "Watched"
 msgstr "Просмотрено"
@@ -6490,7 +7658,8 @@ msgstr "Просмотрено ×{playCount}"
 msgid "Watched marks and resume points are removed from this server. Favourites stay. Titles a tracker still lists come back when it next syncs."
 msgstr "Отметки о просмотре и позиции воспроизведения будут удалены с этого сервера. Избранное останется. Элементы, которые ещё есть в трекере, вернутся при следующей синхронизации."
 
-#: src/app/settings/page.tsx src/features/party/in-party.tsx
+#: src/app/settings/page.tsx
+#: src/features/party/in-party.tsx
 msgid "Watching"
 msgstr "Просмотр"
 
@@ -6506,18 +7675,38 @@ msgstr "Смотрят: {name}"
 msgid "Watching {name}, {at} in"
 msgstr "Смотрят: {name}, {at}"
 
+#: src/app/guest/page.tsx
+msgid "Watching as a guest"
+msgstr ""
+
 #: src/app/settings/about.tsx
 msgid "Web app"
 msgstr "Веб-приложение"
+
+#: src/lib/playback/bumpers.ts
+msgid "Welcome"
+msgstr ""
+
+#: src/app/welcome/page.tsx
+msgid "Welcome, {greeting}"
+msgstr ""
 
 #: src/lib/format.ts
 msgctxt "genre"
 msgid "Western"
 msgstr "Вестерн"
 
+#: src/app/welcome/page.tsx
+msgid "What everyone on this server sees."
+msgstr ""
+
 #: src/components/send-report.tsx
 msgid "What happened"
 msgstr "Что произошло"
+
+#: src/app/settings/player-example.tsx
+msgid "What language do you watch in?"
+msgstr ""
 
 #: src/app/settings/streaming.tsx
 msgid "What other peers may download from this device each second, while a torrent is open."
@@ -6526,6 +7715,10 @@ msgstr "Сколько другие пиры могут скачивать с э
 #: src/features/party/in-party.tsx
 msgid "What others send shows over the video for a few seconds. It always stays in the chat."
 msgstr "Сообщения других участников появляются поверх видео на несколько секунд. Они всегда остаются в чате."
+
+#: src/app/guest/page.tsx
+msgid "What should the party call you?"
+msgstr ""
 
 #: src/app/settings/apps.tsx
 msgid "What the app did each day, kept for a week."
@@ -6554,6 +7747,10 @@ msgstr "Действия при касании или удержании вид�
 #: src/app/settings/_components/reaction-setting.tsx
 msgid "What you can send from a party's chat."
 msgstr "Что можно отправлять из чата совместного просмотра."
+
+#: src/app/settings/profile.tsx
+msgid "What you watch is marked on these, and what you mark there shows here."
+msgstr ""
 
 #: src/app/settings/apps.tsx
 msgid "What your Discord profile shows."
@@ -6591,6 +7788,18 @@ msgstr "Если у версии несколько субтитров на ва
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
 msgstr "Если версия долго запускается, параллельно запускается следующая, и воспроизводится та, что готова первой. Версия по ссылке дополнения считается готовой, как только дополнение нашло файл, что может добавить его в ваш сервис Debrid."
 
+#: src/app/settings/player-example.tsx
+msgid "When an episode ends?"
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "When I don't understand"
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "When should subtitles show?"
+msgstr ""
+
 #: src/app/settings/subtitles.tsx
 msgid "When the audio is not in my language"
 msgstr "Когда аудио не на моём языке"
@@ -6616,12 +7825,12 @@ msgid "Where the app is made, and where to report a problem."
 msgstr "Где разрабатывается приложение и куда сообщить о проблеме."
 
 #: src/app/settings/interface.tsx
-msgid "Where the navigation goes when the screen is wide enough for a sidebar, such as a tablet held sideways."
-msgstr "Где располагается навигация, когда экран достаточно широк для боковой панели, например на планшете в альбомной ориентации."
-
-#: src/app/settings/interface.tsx
 msgid "Where the navigation goes when the window is wide enough for a sidebar."
 msgstr "Где располагается навигация, когда окно достаточно широко для боковой панели."
+
+#: src/app/settings/interface.tsx
+msgid "Where the navigation goes when there's room for a sidebar, such as a tablet held sideways."
+msgstr ""
 
 #: src/app/settings/page.tsx
 msgid "Where they go and how many run at once"
@@ -6630,14 +7839,6 @@ msgstr "Куда сохраняются и сколько загружается
 #: src/app/settings/interface.tsx
 msgid "Whether the bar at the bottom, and tabs along the top, name each page."
 msgstr "Показывать ли подписи страниц на нижней панели и верхних вкладках."
-
-#: src/app/settings/interface.tsx
-msgid "Whether the rail names each page only while you're in it, all the time, or never."
-msgstr "Показывать ли подписи страниц на боковой панели только для активной страницы, всегда или никогда."
-
-#: src/app/settings/interface.tsx
-msgid "Whether the rail names each page under its icon."
-msgstr "Показывать ли подписи страниц под значками на боковой панели."
 
 #: src/app/settings/interface.tsx
 msgid "Whether the tabs name each page beside its icon."
@@ -6675,6 +7876,14 @@ msgstr "Кто смотрит"
 msgid "Who's watching?"
 msgstr "Кто смотрит?"
 
+#: src/components/guest-share.tsx
+msgid "Whole show"
+msgstr ""
+
+#: src/app/settings/interface.tsx
+msgid "Wide screens"
+msgstr ""
+
 #: src/app/settings/subtitles.tsx
 msgid "Width"
 msgstr "Ширина"
@@ -6694,6 +7903,14 @@ msgstr "С {names}"
 #: src/app/settings/_components/gesture-settings.tsx
 msgid "With a finger or the mouse button, at the held speed."
 msgstr "Пальцем или кнопкой мыши с заданной скоростью при удержании."
+
+#: src/app/settings/account.tsx
+msgid "With a party"
+msgstr ""
+
+#: src/app/settings/browsing.tsx
+msgid "With neither, posters stand alone. One without artwork still shows its title."
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 msgid "Words or /pattern/"
@@ -6715,11 +7932,13 @@ msgstr "Жёлтый"
 msgid "Yesterday"
 msgstr "Вчера"
 
-#: src/app/settings/page.tsx src/components/shell/nav/account.tsx
+#: src/app/settings/page.tsx
+#: src/components/shell/nav/account.tsx
 #: src/components/shell/nav/corner-menu.tsx
 #: src/components/shell/nav/mobile-nav.tsx
 #: src/components/shell/nav/top-account-menu.tsx
-#: src/components/shell/nav/touch-rail.tsx src/components/shell/nav/tv-rail.tsx
+#: src/components/shell/nav/touch-rail.tsx
+#: src/components/shell/nav/tv-rail.tsx
 msgid "You"
 msgstr "Вы"
 
@@ -6727,13 +7946,53 @@ msgstr "Вы"
 msgid "You can change this later in Settings, under About."
 msgstr "Вы можете изменить это позже в разделе «Настройки» → «О приложении»."
 
+#: src/app/settings/player-example.tsx
+msgid "You hear {heard}, so subtitles stay out of the way."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "You hear {heard}, with {reads} subtitles."
+msgstr ""
+
+#: src/app/settings/player-example.tsx
+msgid "You hear {heard}. Subtitles stay off."
+msgstr ""
+
 #: src/lib/party/party.ts
 msgid "You left the party."
 msgstr "Вы вышли из совместного просмотра."
 
+#: src/app/settings/player-example.tsx
+msgid "You share the main history, so it's marked on its accounts."
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "You share the main history, so what you watch is tracked on its accounts."
+msgstr ""
+
+#: src/app/settings/page.tsx
+msgid "You, tracking, your streams and Stremio"
+msgstr ""
+
 #: src/app/live-tv/page.tsx
 msgid "You'll be reminded at {time}"
 msgstr "Напоминание придёт в {time}"
+
+#: src/app/welcome/page.tsx
+msgid "You'll sign in with your name and this, here and in Jellyfin apps. Once it's set, this link only opens on this device."
+msgstr ""
+
+#: src/app/welcome/page.tsx
+msgid "You're set, {name}"
+msgstr ""
+
+#: src/app/welcome/page.tsx
+msgid "You've been added to this server. A few steps and it's yours."
+msgstr ""
+
+#: src/components/guest-share.tsx
+msgid "You've made all the links you can this month."
+msgstr ""
 
 #: src/app/settings/player.tsx
 msgid "Your {name}"
@@ -6743,9 +8002,41 @@ msgstr "Ваш {name}"
 msgid "Your badges"
 msgstr "Ваши значки"
 
+#: src/app/settings/profile.tsx
+msgid "Your devices stay signed in."
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Your libraries"
+msgstr ""
+
+#: src/app/guest/page.tsx
+msgid "Your name"
+msgstr ""
+
+#: src/app/welcome/page.tsx
+msgid "Your other apps"
+msgstr ""
+
 #: src/lib/playback/player-choice.ts
 msgid "Your own {name}"
 msgstr "Свой {name}"
+
+#: src/app/settings/profile.tsx
+msgid "Your own password and a PIN"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Your own password, no PIN"
+msgstr ""
+
+#: src/app/welcome/page.tsx
+msgid "Your password"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Your password confirms it's you."
+msgstr ""
 
 #: src/lib/playback/player-choice.ts
 msgid "your player"
@@ -6775,9 +8066,22 @@ msgstr "Ваша оценка"
 msgid "Your server: <0>{server}</0>"
 msgstr "Ваш сервер: <0>{server}</0>"
 
+#: src/app/settings/profile.tsx
+msgid "Your streams"
+msgstr ""
+
+#: src/app/settings/profile.tsx
+msgid "Your Stremio link"
+msgstr ""
+
 #: src/app/settings/cache.tsx
 msgid "Your watch history and totals."
 msgstr "Ваша история просмотров и статистика."
+
+#. Follows "Playback failed:"
+#: src/lib/playback/youtube-engine.ts
+msgid "YouTube could not play this video"
+msgstr ""
 
 #: src/lib/playback/links.ts
 msgid "YouTube video"
