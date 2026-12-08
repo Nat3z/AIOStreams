@@ -543,12 +543,13 @@ function queueRemuxProbe(
     kind: infoHash ? 'torrent' : 'usenet',
     reader: 'http',
     dedupeKey: `remux:${md5(version.url)}`,
-    onStored: async (record, file) => {
+    onStored: async (record, stored) => {
       if (infoHash)
         contribute({
           source: { kind: 'torrent', infoHash },
-          file,
+          file: stored.file,
           record,
+          stored,
           ...ids,
         });
     },
