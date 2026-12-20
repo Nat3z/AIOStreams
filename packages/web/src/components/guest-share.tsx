@@ -26,7 +26,7 @@ import { relayBase, type Invite } from '@/lib/party/invite';
 import { party, useParty } from '@/lib/party/party';
 import type { BaseItemDto } from '@/lib/jellyfin/types';
 import { PillTabs } from './pill-tabs';
-import { QrCode } from '@/features/party/qr-code';
+import { QrCode } from './qr-code';
 
 /*
  * Makes a guest link: someone without an account watches the title through
@@ -315,7 +315,11 @@ function Made({ pass, url }: { pass: OwnedPass; url: string }) {
         </p>
         {showQr && (
           <div className="mx-auto mt-2 w-44 overflow-hidden rounded-lg">
-            <QrCode text={url} className="h-auto w-full" />
+            <QrCode
+              text={url}
+              label={t`QR code of the guest link`}
+              className="h-auto w-full"
+            />
           </div>
         )}
       </div>
