@@ -4860,6 +4860,10 @@ msgstr "QR-kode"
 msgid "QR code of the address"
 msgstr "Del invitasjonen"
 
+#: src/components/guest-share.tsx
+msgid "QR code of the guest link"
+msgstr ""
+
 #: src/features/party/in-party.tsx
 #, fuzzy
 msgid "QR code of the invite"

@@ -4910,6 +4910,10 @@ msgstr "二维码"
 msgid "QR code of the address"
 msgstr "分享邀请"
 
+#: src/components/guest-share.tsx
+msgid "QR code of the guest link"
+msgstr ""
+
 #: src/features/party/in-party.tsx
 #, fuzzy
 msgid "QR code of the invite"

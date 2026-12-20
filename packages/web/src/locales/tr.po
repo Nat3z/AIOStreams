@@ -4908,6 +4908,10 @@ msgstr "QR kodu"
 msgid "QR code of the address"
 msgstr "Daveti paylaş"
 
+#: src/components/guest-share.tsx
+msgid "QR code of the guest link"
+msgstr ""
+
 #: src/features/party/in-party.tsx
 #, fuzzy
 msgid "QR code of the invite"

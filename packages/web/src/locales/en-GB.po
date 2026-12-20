@@ -4805,6 +4805,10 @@ msgstr "QR code"
 msgid "QR code of the address"
 msgstr "QR code of the address"
 
+#: src/components/guest-share.tsx
+msgid "QR code of the guest link"
+msgstr "QR code of the guest link"
+
 #: src/features/party/in-party.tsx
 msgid "QR code of the invite"
 msgstr "QR code of the invite"

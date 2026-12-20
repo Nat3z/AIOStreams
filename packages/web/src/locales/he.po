@@ -4809,6 +4809,10 @@ msgstr "קוד QR"
 msgid "QR code of the address"
 msgstr "קוד QR של הכתובת"
 
+#: src/components/guest-share.tsx
+msgid "QR code of the guest link"
+msgstr ""
+
 #: src/features/party/in-party.tsx
 msgid "QR code of the invite"
 msgstr "קוד QR להזמנה"
