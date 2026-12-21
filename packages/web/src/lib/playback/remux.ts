@@ -40,7 +40,7 @@ export function remuxAudio(
     chooseTracks(
       tracks,
       [],
-      { audio: current, subtitle: null },
+      current,
       prefs,
       source,
       false
