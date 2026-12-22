@@ -8,7 +8,7 @@ import { Button } from '@aiostreams/ui/button';
 import { cn } from '@aiostreams/ui/core/styling';
 import { copyToClipboard } from '@aiostreams/ui/utils/clipboard';
 import { useSession } from '@/lib/jellyfin/session';
-import { appBridge } from '@/lib/hosts/shell/bridge';
+import { currentHost } from '@/lib/hosts';
 import { PillTabs } from '@/components/pill-tabs';
 
 /*
@@ -164,8 +164,8 @@ function Num({ n }: { n: number }) {
 
 export function AppsGuide() {
   const { client, user } = useSession();
-  // Inside the desktop app, it's the phone apps left to add.
-  const shell = appBridge();
+  // Inside one of the apps, it's the phone apps left to add.
+  const shell = !!currentHost().app;
   const apps = shell ? APPS.filter((a) => a.device === 'phone') : APPS;
   const [device, setDevice] = React.useState<Device>(() =>
     shell || /android|iphone|ipad/i.test(navigator.userAgent)
