@@ -6,7 +6,6 @@ import { Button } from '@aiostreams/ui/button';
 import { Modal } from '@aiostreams/ui/modal';
 import { duration, ticksToMs } from '@/lib/format';
 import { createLive, useLive } from '@/lib/live-value';
-import { useRestoreFocus } from '@/lib/input/restore-focus';
 import {
   PRESHOW_MINUTES,
   SHOWTIME_MINUTES,
@@ -34,7 +33,6 @@ export const openPreshow = (movie: BaseItemDto) => asking.set(movie);
  */
 export function PreshowDialog() {
   const movie = useLive(asking);
-  const restoreFocus = useRestoreFocus(!!movie);
   const picker = useVersionPicker();
   const [mode, setMode] = useSetting(settings.preshow.mode);
   const [length, setLength] = useSetting(settings.preshow.minutes);
@@ -63,8 +61,7 @@ export function PreshowDialog() {
       data-name="preshow"
       open={!!movie}
       onOpenChange={(open) => !open && asking.set(null)}
-      onCloseAutoFocus={(e) => {
-        restoreFocus(e);
+      onCloseAutoFocus={() => {
         const run = pending.current;
         pending.current = null;
         run?.();

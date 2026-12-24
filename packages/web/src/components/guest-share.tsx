@@ -10,7 +10,6 @@ import { TextInput } from '@aiostreams/ui/text-input';
 import { cn } from '@aiostreams/ui/core/styling';
 import { copyToClipboard } from '@aiostreams/ui/utils/clipboard';
 import { currentHost } from '@/lib/hosts';
-import { useRestoreFocus } from '@/lib/input';
 import { useSession } from '@/lib/jellyfin/session';
 import { fullTitle } from '@/lib/format';
 import { formatLocale } from '@/lib/i18n';
@@ -69,14 +68,12 @@ const GUTTER = 'ps-4 pe-[max(1rem,env(safe-area-inset-right))]';
 
 export function GuestShareSheet() {
   const { open, opening } = useSheet();
-  const restoreFocus = useRestoreFocus(open);
   return (
     <Drawer
       data-ui="dialog"
       data-name="guest-share"
       open={open}
       onOpenChange={(next) => !next && closeGuestShare()}
-      onCloseAutoFocus={restoreFocus}
       title={t`Share with a guest`}
       side="right"
       size="sm"
