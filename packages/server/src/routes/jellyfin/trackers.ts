@@ -111,7 +111,7 @@ async function link(
     who.persona ?? OWNER_ID,
     { addons: { source: SOURCE, addons } }
   );
-  await forgetConfig(who.uuid, who.encryptedPassword);
+  await forgetConfig(who.uuid);
 }
 
 function sendError(res: Response, error: unknown): void {

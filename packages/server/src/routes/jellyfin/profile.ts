@@ -65,7 +65,7 @@ export async function saveSelf(
   const dec = decryptString(ctx.encryptedPassword);
   if (!dec.success || !dec.data) throw new Error('Unreadable session');
   await updateSelf(ctx.uuid, dec.data, ctx.profile.id, patch);
-  await forgetConfig(ctx.uuid, ctx.encryptedPassword);
+  await forgetConfig(ctx.uuid);
 }
 
 /** Re-asks the user's own password for a change that hands something out. */
