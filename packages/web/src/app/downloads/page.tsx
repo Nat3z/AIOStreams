@@ -17,7 +17,7 @@ import { DropdownMenu, DropdownMenuItem } from '@aiostreams/ui/dropdown-menu';
 import { Tooltip } from '@aiostreams/ui/tooltip';
 import { cn } from '@aiostreams/ui/core/styling';
 import { formatBytes, formatSpeed } from '@aiostreams/ui/core/format';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { useSession } from '@/lib/jellyfin/session';
 import { duration, fullTitle, itemSubtitle, itemTitle } from '@/lib/format';
 import { landscapeUrl, posterUrl } from '@/lib/artwork/urls';
