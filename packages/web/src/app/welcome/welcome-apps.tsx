@@ -1,7 +1,7 @@
 import React from 'react';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { toast } from 'sonner';
+import { toast } from '@/lib/toast';
 import { LuCopy, LuDownload, LuMonitor } from 'react-icons/lu';
 import { SiAndroid, SiApple, SiInfuse, SiJellyfin } from 'react-icons/si';
 import { Button } from '@aiostreams/ui/button';
