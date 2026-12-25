@@ -41,7 +41,11 @@ import {
   type UserData,
   type WatchScope,
 } from '@aiostreams/core';
-import { loadConfig, type LoadedConfig } from '../../utils/loaded-config.js';
+import {
+  forgetConfig as forgetLoadedConfig,
+  loadConfig,
+  type LoadedConfig,
+} from '../../utils/loaded-config.js';
 import { buildVariantRequestContext } from '../../utils/variant-context.js';
 import { attemptLimiter } from '../../middlewares/ratelimit.js';
 
@@ -135,12 +139,8 @@ async function loadedConfig(
 }
 
 /** Drops a cached config so a change its own users just made is read back at once. */
-export async function forgetConfig(
-  uuid: string,
-  encryptedPassword: string
-): Promise<void> {
-  const key = `${uuid}|${getSimpleTextHash(encryptedPassword)}`;
-  await configCache.delete(key).catch(() => undefined);
+export async function forgetConfig(uuid: string): Promise<void> {
+  await forgetLoadedConfig(uuid).catch(() => undefined);
 }
 
 /**
