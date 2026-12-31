@@ -16,7 +16,11 @@ import {
   resolveByMediaSource,
   resolveByPlaySession,
   resolveByClient,
+  hasTrackLists,
+  lighterVersions,
   remuxSupportOf,
+  startingAudioLanguage,
+  wantsRemux,
   writeClientSession,
   writePlaybackMemo,
   type ContentDescriptor,
@@ -25,6 +29,8 @@ import {
   type MemoPointer,
   type PlaybackMemo,
   type PlaySupport,
+  type RemuxSupport,
+  type TrackPreferences,
 } from '@aiostreams/core';
 import {
   bodyField,
@@ -238,6 +244,53 @@ function pickSource(
     : memo.sources.find((s) => !s.needs);
 }
 
+// Clients whose quality setting picks a lighter version. Others send a cap
+// their user never chose.
+const QUALITY_CLIENTS = /^streamyfin$/i;
+/** Each may wait for a probe, so few are tried before the one asked for plays. */
+const LIGHTER_TRIES = 2;
+
+function numberField(req: Request, name: string): number | undefined {
+  const value = Number(bodyField(req, name) ?? qs(req, name) ?? NaN);
+  return Number.isFinite(value) ? value : undefined;
+}
+
+/**
+ * The version to play in place of `chosen` under the client's quality: one
+ * with the audio language it asked for, that is remuxed so that track plays.
+ */
+async function lighterFor(
+  req: Request,
+  loc: Located,
+  memo: PlaybackMemo,
+  chosen: MediaSourceRecord,
+  audioIndex: number | undefined,
+  tracks: TrackPreferences,
+  remux: RemuxSupport
+): Promise<MediaSourceRecord | undefined> {
+  const cap = numberField(req, 'MaxStreamingBitrate');
+  if (!cap || cap <= 0 || !remux.hls) return undefined;
+  if (!QUALITY_CLIENTS.test(loc.ctx.client.name)) return undefined;
+  const language = startingAudioLanguage(
+    chosen,
+    tracks,
+    memo.titleMetadata?.originalLanguage,
+    audioIndex
+  );
+  const candidates = lighterVersions(memo.sources, chosen, cap, language);
+  for (const record of candidates.slice(0, LIGHTER_TRIES)) {
+    await applyProbedMediaInfo(loc.ctx, memo, record.msid, {
+      playing: true,
+      remux,
+    });
+    const has =
+      !language ||
+      record.parsedFile?.audioTracks?.some((t) => t.lang === language);
+    if (has && wantsRemux(record, remux)) return record;
+  }
+  return undefined;
+}
+
 function fieldsOf(req: Request): ReadonlySet<string> | undefined {
   const asked = qs(req, 'MediaSourceFields');
   return asked
@@ -328,15 +381,30 @@ async function playbackInfo(req: Request, res: Response) {
       pointerPersona(loc.ctx)
     );
   const target = loc.requestedMsid ?? offered[0].msid;
-  if (bodyOf(req).SkipSubtitles !== true)
-    await enrichSourceSubtitles(loc.ctx, memo, target, videoFileOf(req));
-  await applyProbedMediaInfo(loc.ctx, memo, target, {
-    playing: isPlaying(req, loc),
-    remux: remuxSupportOf(profile),
-  });
+  const chosen = memo.sources.find((s) => s.msid === target);
+  // Before its probe a version lists stand-ins for its tracks, whose numbers
+  // name none of the file's.
+  const listed = hasTrackLists(chosen?.parsedFile);
+  // Side by side, as each waits on something slow: subtitle addons, a probe.
+  // They fill different fields of the one memo, so each write holds both.
+  const playing = isPlaying(req, loc);
+  const remux = remuxSupportOf(profile);
+  const [tracks] = await Promise.all([
+    trackPreferences(loc.ctx),
+    bodyOf(req).SkipSubtitles !== true &&
+      enrichSourceSubtitles(loc.ctx, memo, target, videoFileOf(req)),
+    applyProbedMediaInfo(loc.ctx, memo, target, { playing, remux }),
+  ]);
+  const audioIndex = listed ? numberField(req, 'AudioStreamIndex') : undefined;
+  const lighter =
+    playing && chosen
+      ? await lighterFor(req, loc, memo, chosen, audioIndex, tracks, remux)
+      : undefined;
   const sources = mediaSourcesFrom(req, loc.ctx, memo, {
     firstId: named?.msid ?? loc.itemId,
-    tracks: await trackPreferences(loc.ctx),
+    tracks,
+    audioIndex,
+    lighter,
     offered: named ? [named] : offered,
     support,
     profile,

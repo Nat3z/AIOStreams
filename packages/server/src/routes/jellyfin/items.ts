@@ -63,6 +63,8 @@ import {
   turnSpent,
   subtitleFormatFor,
   trackPreferencesFrom,
+  matchingTrack,
+  standingInFor,
   msToTicks,
   ratingUserData,
   seasonAnimeIds,
@@ -79,6 +81,7 @@ import {
   type JellyfinDescriptor,
   type JellyfinItem,
   type JellyfinMediaSource,
+  type JellyfinMediaStream,
   type MetaPreview,
   type ProgramDescriptor,
   type ParsedMeta,
@@ -1035,6 +1038,10 @@ export function mediaSourcesFrom(
     support?: PlaySupport;
     profile?: DeviceProfile;
     hasSegments?: boolean;
+    /** The audio track named for the first source. */
+    audioIndex?: number;
+    /** A lighter version that plays in place of the first source. */
+    lighter?: MediaSourceRecord;
   }
 ): JellyfinMediaSource[] {
   const format = (sourceExtension: string) =>
@@ -1059,12 +1066,16 @@ export function mediaSourcesFrom(
         ...ordered.slice(idx + 1),
       ];
   }
-  return ordered.map((record, i) => {
+  const build = (
+    record: MediaSourceRecord,
+    id: string,
+    audioIndex?: number
+  ): JellyfinMediaSource => {
     const remux = wantsRemux(record, remuxSupport)
       ? remuxUrlsFor(memo.itemId, record.msid, memo.psid, token)
       : undefined;
     return buildMediaSource(record, {
-      id: i === 0 ? opts.firstId : record.msid,
+      id,
       subtitleFormat: format,
       subtitleUrl: subtitleUrlFor(memo.itemId, record.msid),
       subtitleToken: token,
@@ -1075,11 +1086,28 @@ export function mediaSourcesFrom(
       hasSegments: opts.hasSegments,
       noticePath: nothingToPlayPath(req, ctx),
       tracks: opts.tracks,
+      audioIndex,
       originalLanguage: memo.titleMetadata?.originalLanguage,
       fields: opts.fields,
       remuxUrl: remux?.playlist,
       remuxSubtitleUrl: remux?.subtitle,
     });
+  };
+  return ordered.map((record, i) => {
+    if (i > 0) return build(record, record.msid);
+    const chosen = build(record, opts.firstId, opts.audioIndex);
+    if (!opts.lighter) return chosen;
+    const wanted = (chosen.MediaStreams as JellyfinMediaStream[]).find(
+      (s) => s.Type === 'Audio' && s.Index === chosen.DefaultAudioStreamIndex
+    );
+    const own = build(opts.lighter, opts.firstId);
+    const audio =
+      wanted &&
+      matchingTrack(own.MediaStreams as JellyfinMediaStream[], wanted);
+    return standingInFor(
+      chosen,
+      audio ? build(opts.lighter, opts.firstId, audio.Index) : own
+    );
   });
 }
 

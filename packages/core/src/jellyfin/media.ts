@@ -781,6 +781,8 @@ export interface MediaSourceBuildOptions {
   noticePath?: string;
   /** The user's choices, which pick the tracks a version starts with. */
   tracks?: TrackPreferences;
+  /** The audio track the client named, by its MediaStream index. */
+  audioIndex?: number;
   originalLanguage?: string;
   /** Only these top-level fields, lowercased; every field when absent. */
   fields?: ReadonlySet<string>;
@@ -797,6 +799,26 @@ export interface MediaSourceBuildOptions {
     streamIndex: number,
     format: RemuxSubtitleFormat
   ) => string;
+}
+
+/** The language, as the parser names it, of the audio a version starts with. */
+export function startingAudioLanguage(
+  record: MediaSourceRecord,
+  prefs: TrackPreferences,
+  originalLanguage?: string,
+  asked?: number
+): string | undefined {
+  const streams = embeddedStreams(record.parsedFile, record.bitrate);
+  const { audio } = defaultTrackIndexes(
+    streams,
+    prefs,
+    originalLanguage,
+    asked
+  );
+  const at = streams
+    .filter((s) => s.Type === 'Audio')
+    .findIndex((s) => s.Index === audio);
+  return record.parsedFile?.audioTracks?.[at]?.lang;
 }
 
 function onlyFields<T extends object>(
@@ -934,12 +956,18 @@ export function buildMediaSource(
   const mediaStreams =
     wants('mediastreams') ||
     wants('defaultaudiostreamindex') ||
+    wants('transcodingurl') ||
     wants('defaultsubtitlestreamindex')
       ? buildMediaStreams(record, opts)
       : [];
   const audioIndex = mediaStreams.findIndex((s) => s.Type === 'Audio');
   const defaults = opts.tracks
-    ? defaultTrackIndexes(mediaStreams, opts.tracks, opts.originalLanguage)
+    ? defaultTrackIndexes(
+        mediaStreams,
+        opts.tracks,
+        opts.originalLanguage,
+        opts.audioIndex
+      )
     : { audio: audioIndex >= 0 ? audioIndex : undefined, subtitle: -1 };
   const durationMs = record.live
     ? undefined
@@ -966,7 +994,11 @@ export function buildMediaSource(
   };
   if (opts.remuxUrl) {
     source.SupportsTranscoding = true;
-    source.TranscodingUrl = opts.remuxUrl;
+    // A remux carries one audio track, so its address names it.
+    source.TranscodingUrl =
+      defaults.audio === undefined
+        ? opts.remuxUrl
+        : `${opts.remuxUrl}&AudioStreamIndex=${defaults.audio}`;
     source.TranscodingSubProtocol = 'hls';
     source.TranscodingContainer = 'mp4';
   }

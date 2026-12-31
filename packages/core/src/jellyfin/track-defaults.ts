@@ -299,14 +299,18 @@ function defaultSubtitle(
 
 /**
  * The audio and subtitle tracks a version starts with, as Jellyfin picks them
- * for a user; -1 starts without subtitles.
+ * for a user; -1 starts without subtitles. `asked` is the audio track the
+ * client named, which wins where the version has it.
  */
 export function defaultTrackIndexes(
   streams: JellyfinMediaStream[],
   prefs: TrackPreferences,
-  originalLanguage?: string
+  originalLanguage?: string,
+  asked?: number
 ): { audio: number | undefined; subtitle: number } {
-  const audio = defaultAudio(streams, prefs, originalLanguage);
+  const audio = streams.some((s) => s.Type === 'Audio' && s.Index === asked)
+    ? asked
+    : defaultAudio(streams, prefs, originalLanguage);
   const audioLanguage = streams.find((s) => s.Index === audio)?.Language;
   return {
     audio,
@@ -316,4 +320,24 @@ export function defaultTrackIndexes(
       typeof audioLanguage === 'string' ? audioLanguage : undefined
     ),
   };
+}
+
+/**
+ * The track of another version's file that stands in for `wanted`: one in its
+ * language, of the same kind where there is one.
+ */
+export function matchingTrack(
+  streams: JellyfinMediaStream[],
+  wanted: JellyfinMediaStream
+): JellyfinMediaStream | undefined {
+  const language = canonical(wanted.Language);
+  const kind = (s: JellyfinMediaStream) =>
+    s.Type === 'Audio' ? audioType(s) : subtitleType(s);
+  const alike = streams.filter(
+    (s) =>
+      s.Type === wanted.Type &&
+      !flag(s, 'IsExternal') &&
+      canonical(s.Language) === language
+  );
+  return alike.find((s) => kind(s) === kind(wanted)) ?? alike[0];
 }
