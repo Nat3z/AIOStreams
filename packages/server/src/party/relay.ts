@@ -111,6 +111,8 @@ interface Party {
   seats: Map<string, Seat>;
   banned: string[];
   lastActivity: number;
+  /** The last audio pick, sealed, which a member joining matches. */
+  audio?: string;
 }
 
 interface SavedParty extends Omit<Party, 'id' | 'group' | 'seats'> {
@@ -136,6 +138,7 @@ interface Conn {
   chats?: Bucket;
   reactions?: Bucket;
   offsets?: Bucket;
+  audio?: Bucket;
   hello?: ReturnType<typeof setTimeout>;
   /** Messages after a hello wait their turn. */
   queue?: Promise<void>;
@@ -209,6 +212,7 @@ function saveParty(party: Party): SavedParty {
     seats: [...party.seats.values()],
     banned: party.banned,
     lastActivity: party.lastActivity,
+    audio: party.audio,
     group: party.group.save(),
   };
 }
@@ -418,6 +422,7 @@ function welcome(
     lock: party.lock,
     members: members(party),
     chat,
+    audio: party.audio ?? null,
     now: Date.now(),
   };
 }
@@ -950,6 +955,21 @@ function inParty(conn: Conn, m: PartyClientMessage): void {
         encode({ t: 'react', from: me, emoji: m.emoji })
       );
       return parties.publish(id, tx);
+    }
+    case 'audio': {
+      conn.audio ??= new Bucket(1, 5);
+      if (!conn.audio.take()) return;
+      // While only the host controls playback, only its pick is passed on.
+      return quietly(
+        asMember(conn, (party, tx, seat) => {
+          if (party.lock.control && seat.id !== party.host) return;
+          party.audio = m.track;
+          tx.send(
+            everyone(party).filter((other) => other !== me),
+            encode({ t: 'audio', from: me, track: m.track })
+          );
+        })
+      );
     }
     case 'name':
       return quietly(

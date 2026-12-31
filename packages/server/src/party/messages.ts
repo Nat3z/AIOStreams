@@ -238,6 +238,10 @@ export function parseMessage(text: string): PartyClientMessage | null {
       return isSealed(v.emoji, PARTY_LIMITS.reaction)
         ? { t: 'react', emoji: v.emoji }
         : null;
+    case 'audio':
+      return isSealed(v.track, PARTY_LIMITS.audio)
+        ? { t: 'audio', track: v.track }
+        : null;
     case 'name':
       return isSealed(v.name, PARTY_LIMITS.name)
         ? { t: 'name', name: v.name }

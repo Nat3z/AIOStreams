@@ -928,6 +928,7 @@ export function ProfileList({
       password: value.password || undefined,
       configure: (!editingOwner && value.configure) || undefined,
       guestPasses: value.guestPasses,
+      quickConnect: value.quickConnect === false ? false : undefined,
       ...(editingOwner
         ? {}
         : {
@@ -980,6 +981,7 @@ export function ProfileList({
           profile.hidden ? 'hidden from the picker' : null,
           profile.lock ? 'PIN' : null,
           profile.guestPasses ? 'guest links' : null,
+          profile.quickConnect === false ? 'no Quick Connect' : null,
         ]
       : [
           variantsLabel(profile.variants),
@@ -997,6 +999,7 @@ export function ProfileList({
           profile.lock ? 'PIN' : null,
           profile.configure ? 'configures' : null,
           profile.guestPasses ? 'guest links' : null,
+          profile.quickConnect === false ? 'no Quick Connect' : null,
         ]
     )
       .filter(Boolean)
@@ -1182,6 +1185,16 @@ export function ProfileList({
                 onChange={(guestPasses) => set({ guestPasses })}
               />
             )}
+
+            <Switch
+              label="Quick Connect"
+              help="Lets them sign in a TV or another app as themselves by entering its code in the web app or any signed-in Jellyfin app."
+              side="right"
+              value={value.quickConnect !== false}
+              onValueChange={(on) =>
+                set({ quickConnect: on ? undefined : false })
+              }
+            />
 
             {instance && !editingOwner && (
               <Switch

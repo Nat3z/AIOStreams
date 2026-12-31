@@ -419,6 +419,10 @@ msgstr "Συνέχιση από: {who}"
 msgid "{who} started {title}"
 msgstr "Έναρξη του {title} από: {who}"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3414,6 +3418,11 @@ msgstr "Σημειώθηκε ότι δεν το έχεις δει"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Αντιστοίχιση με τον ρυθμό καρέ του βίντεο"
@@ -3511,6 +3520,10 @@ msgstr "Μετακίνηση του {name} πάνω"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "Μετακίνηση κάτω"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4036,6 +4049,10 @@ msgstr "Αν το απενεργοποιήσεις, το τρέιλερ εξακ
 msgid "Off, the video jumps instead."
 msgstr "Αν απενεργοποιηθεί, γίνεται άμεση μετακίνηση στο βίντεο."
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4507,6 +4524,10 @@ msgstr ""
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
 msgstr ""
 
 #: src/app/settings/player.tsx
@@ -7106,6 +7127,10 @@ msgstr "Η αναπαραγωγή αυτής της έκδοσης δεν ξεκ
 msgid "This version is no longer available."
 msgstr "Αυτή η έκδοση δεν είναι πλέον διαθέσιμη."
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7831,6 +7856,10 @@ msgstr "Όταν μια έκδοση διαθέτει περισσότερους
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
 msgstr "Αν μια έκδοση αργεί να ξεκινήσει, η εφαρμογή δοκιμάζει παράλληλα την επόμενη και παίζει όποια ετοιμαστεί πρώτη. Μια έκδοση από σύνδεσμο προσθέτου θεωρείται έτοιμη μόλις το πρόσθετο βρει το αρχείο. Αυτό μπορεί να προσθέσει το αρχείο στην υπηρεσία debrid σου."
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
+msgstr ""
 
 #: src/app/settings/player-example.tsx
 msgid "When an episode ends?"

@@ -427,6 +427,10 @@ msgstr "{who} kaldığı yerden devam ettirdi"
 msgid "{who} started {title}"
 msgstr "{who}, {title} başlığını başlattı"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3461,6 +3465,11 @@ msgstr "İzlenmedi olarak işaretlendi"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Videonun kare hızına eşleştir"
@@ -3560,6 +3569,10 @@ msgstr "{name} öğesini yukarı taşı"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "Aşağı taşı"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4099,6 +4112,10 @@ msgstr ""
 msgid "Off, the video jumps instead."
 msgstr "Kapalıysa video konumu doğrudan değiştirilir."
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4573,6 +4590,10 @@ msgstr ""
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
 msgstr ""
 
 #: src/app/settings/player.tsx
@@ -7223,6 +7244,10 @@ msgstr "Bu video yüklenemedi."
 msgid "This version is no longer available."
 msgstr "Bu sürüm artık mevcut değil."
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7967,6 +7992,10 @@ msgstr "Bir sürümde tercih ettiğin dilde birden fazla altyazı varsa bu liste
 
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
 msgstr ""
 
 #: src/app/settings/player-example.tsx

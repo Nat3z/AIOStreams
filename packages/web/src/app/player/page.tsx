@@ -30,9 +30,10 @@ import {
   lastVersionOf,
   lastVersions,
   playableSources,
+  shortOfTitle,
 } from '@/lib/playback/sources';
 import { type Live, useLive } from '@/lib/live-value';
-import { chosenPlayer } from '@/lib/playback/player-choice';
+import { chosenPlayer, playsRemux } from '@/lib/playback/player-choice';
 import {
   directUrl,
   remuxedUrl,
@@ -159,6 +160,12 @@ import { useLatest } from '@/hooks/use-latest';
 import { openPartySheet } from '@/features/party/sheet-state';
 import { usePlaylistEdits, usePlaylistName } from '@/lib/playlists';
 import { takeSleepAtEnd, useSleepCountdown } from '@/lib/playback/sleep-timer';
+import {
+  firstUnstalled,
+  noteStalled,
+  useStallSwitch,
+} from '@/lib/playback/stall-switch';
+import { warmRemux } from '@/lib/playback/remux';
 
 interface PlayerProps {
   mini: boolean;
@@ -248,7 +255,10 @@ export function PlayerPage({
   const [instead, setInstead] = React.useState<string>();
   const [autoPlay] = useSetting(settings.playback.autoPlayFirst);
   const named =
-    instead || sourceId || playableSources(listed.data)[0]?.Id || undefined;
+    instead ||
+    sourceId ||
+    firstUnstalled(itemId, playableSources(listed.data))?.Id ||
+    undefined;
   const info = usePlaybackInfo(itemId, {
     sourceId: named,
     enabled: !local && !!named,
@@ -256,6 +266,9 @@ export function PlayerPage({
   const playback = usePlaybackPrefs();
   const picks = useRememberedPicks();
   useSessionPage(mini);
+  React.useEffect(() => {
+    if (!local && playsRemux()) warmRemux();
+  }, [local]);
 
   // Pinned once found: a refreshed version list must not restart playback.
   const [playing, setPlaying] = React.useState<Omit<
@@ -508,8 +521,10 @@ function useNextVersion(
 ) {
   const queryClient = useQueryClient();
   const infoOptions = usePlaybackInfoOptions();
-  return async (startMs: number): Promise<boolean> => {
+  /** `played` once it had started, so it stalled or broke off. */
+  return async (startMs: number, played: boolean): Promise<boolean> => {
     noteFailed(item.Id!, source);
+    if (played) noteStalled(item.Id!, source);
     const options = infoOptions(item.Id!);
     const after = (versions: SourceInfo[]) =>
       nextVersions(item.Id!, versions, source)[0];
@@ -1012,6 +1027,7 @@ function Player({
       pictures: trickplayFeed(client, item, source),
     };
   }, [local, youTube, client, item, source]);
+  const played = React.useRef(false);
   // The subtitle hash reads the original file, never the remux.
   const streamed = engine?.url ?? directUrl(client, item.Id!, source);
   const headers = local?.local ? undefined : requiredHeaders(source);
@@ -1047,7 +1063,9 @@ function Player({
     },
     // A party plays one version for everyone.
     onLiveFailed: playlistItemId ? undefined : nextLiveVersion,
-    onFailover: playlistItemId ? undefined : nextVersion,
+    onFailover: playlistItemId
+      ? undefined
+      : (at) => nextVersion(at, played.current),
     stream: engine?.stream,
     thumbnails: engine ? false : undefined,
     prefs,
@@ -1065,10 +1083,16 @@ function Player({
     () => engine?.stream?.onCorrupt(() => onReload?.(position.current())),
     [engine, onReload, position]
   );
-  const { started } = player.state;
+  const { started, durationMs } = player.state;
   React.useEffect(() => {
     if (started) noteStarted(item.Id!);
   }, [started, item.Id]);
+  // A notice clip in the version's place says nothing about its file.
+  const runtimeMs = ticksToMs(item.RunTimeTicks) ?? 0;
+  React.useEffect(() => {
+    if (started && durationMs > 0 && !shortOfTitle(durationMs, runtimeMs))
+      played.current = true;
+  }, [started, durationMs, runtimeMs]);
   const segments = useShownSegments(
     item,
     useSegments(item.Id!).data?.Items,
@@ -1138,6 +1162,16 @@ function Player({
   useRemotePlayer(controls, item, source, act, queue);
   useKeepAwake(player, !hostPlayer);
   useSleepCountdown(player);
+  useStallSwitch(player, {
+    itemId: item.Id!,
+    enabled:
+      !local &&
+      !youTube &&
+      !launched &&
+      !playlistItemId &&
+      !source.IsInfiniteStream,
+    next: (at) => nextVersion(at, true),
+  });
   const launchedName = launched?.name ?? '';
   const failure = player.state.error ?? '';
   const pip = useAppPip();

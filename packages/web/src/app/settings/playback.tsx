@@ -147,6 +147,9 @@ export function PlaybackSection() {
   const { prefs, update, locked } = usePlaybackPrefs();
   const [autoPlay, setAutoPlay] = useSetting(settings.playback.autoPlayFirst);
   const [preload, setPreload] = useSetting(settings.playback.preloadVersions);
+  const [stallSwitch, setStallSwitch] = useSetting(
+    settings.playback.stallSwitch
+  );
   const [nextPrompt, setNextPrompt] = useSetting(settings.next.prompt);
   const [nextLead, setNextLead] = useSetting(settings.next.lead);
   const [nextCountdown, setNextCountdown] = useSetting(settings.next.countdown);
@@ -165,6 +168,9 @@ export function PlaybackSection() {
   );
   const [partySpeedSync, setPartySpeedSync] = useSetting(
     settings.party.speedSync
+  );
+  const [partyAudioSync, setPartyAudioSync] = useSetting(
+    settings.party.audioSync
   );
   const autoplay = prefs.EnableNextEpisodeAutoPlay !== false;
   const [chapterSkips, setChapterSkips] = useSetting(
@@ -193,6 +199,13 @@ export function PlaybackSection() {
           help={t`Looks for versions as soon as a title's page opens, so Play and the version list don't wait. Each title you open is looked up, even if you don't play it.`}
           value={preload}
           onValueChange={setPreload}
+        />
+        <Switch
+          side="right"
+          label={t`Move on from a version that keeps stalling`}
+          help={t`When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself.`}
+          value={stallSwitch}
+          onValueChange={setStallSwitch}
         />
         <QuickFiltersRow />
         <BadgesRow />
@@ -339,6 +352,13 @@ export function PlaybackSection() {
           help={t`Plays a little faster or slower to catch up with the party. Off, the video jumps instead.`}
           value={partySpeedSync}
           onValueChange={setPartySpeedSync}
+        />
+        <Switch
+          side="right"
+          label={t`Match audio tracks`}
+          help={t`Picking an audio track switches it for everyone who matches too, in their own version.`}
+          value={partyAudioSync}
+          onValueChange={setPartyAudioSync}
         />
       </SettingsCard>
     </>

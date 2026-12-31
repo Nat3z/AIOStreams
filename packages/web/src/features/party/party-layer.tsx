@@ -61,6 +61,14 @@ function ActionLine({ name, action }: { name: string; action: PartyAction }) {
         </Trans>
       );
     }
+    case 'audio': {
+      const { label } = action;
+      return (
+        <Trans>
+          {who} switched the audio to {label}
+        </Trans>
+      );
+    }
   }
 }
 
@@ -72,6 +80,7 @@ export function PartyLayer() {
   const [actions, addAction] = useFleeting<PartyAction>(ACTION_MS, 1);
   const [showMessages] = useSetting(settings.party.messages);
   const [showReactions] = useSetting(settings.party.reactions);
+  const [audioSync] = useSetting(settings.party.audioSync);
   const sheetOpen = usePartySheetOpen();
   const playing = !!state?.timeline?.playing;
   const [played, setPlayed] = React.useState(playing);
@@ -81,7 +90,11 @@ export function PartyLayer() {
       addBubble(event.message.name, event.message.text);
     else if (event.type === 'react' && showReactions)
       addReaction(event.name, event.emoji);
-    else if (event.type === 'action') addAction(event.name, event.action);
+    else if (
+      event.type === 'action' &&
+      (event.action.kind !== 'audio' || audioSync)
+    )
+      addAction(event.name, event.action);
   });
   if (!state) return null;
   const waitingFor = state.members.filter((m) => m.buffering && !m.you);

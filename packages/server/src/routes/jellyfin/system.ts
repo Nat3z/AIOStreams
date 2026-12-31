@@ -182,7 +182,7 @@ router.get(
 
 router.get('/Branding/Configuration', (_req, res) => {
   res.json({
-    LoginDisclaimer: `Sign in with your ${serverName()} configuration UUID or alias and its password, or approve a Quick Connect code from the configuration page.`,
+    LoginDisclaimer: `Sign in with your ${serverName()} configuration UUID or alias and its password, or approve a Quick Connect code from the configuration page or the web app's account settings.`,
     CustomCss: '',
     SplashscreenEnabled: false,
   });

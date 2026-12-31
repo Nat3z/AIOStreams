@@ -426,6 +426,10 @@ msgstr "{who} melanjutkan pemutaran"
 msgid "{who} started {title}"
 msgstr "{who} mulai memutar {title}"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3448,6 +3452,11 @@ msgstr "Ditandai belum ditonton"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Sesuaikan dengan laju bingkai video"
@@ -3546,6 +3555,10 @@ msgstr "Pindahkan {name} ke atas"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "Pindahkan ke bawah"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4081,6 +4094,10 @@ msgstr ""
 msgid "Off, the video jumps instead."
 msgstr "Jika dinonaktifkan, video akan melompat sebagai gantinya."
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4554,6 +4571,10 @@ msgstr ""
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
 msgstr ""
 
 #: src/app/settings/player.tsx
@@ -7196,6 +7217,10 @@ msgstr "Video ini gagal dimuat."
 msgid "This version is no longer available."
 msgstr "Versi ini sudah tidak tersedia."
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7938,6 +7963,10 @@ msgstr "Jika suatu versi memiliki lebih dari satu subtitel dalam bahasa Anda, je
 
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
 msgstr ""
 
 #: src/app/settings/player-example.tsx

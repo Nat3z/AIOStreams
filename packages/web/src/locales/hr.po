@@ -419,6 +419,10 @@ msgstr "{who} nastavlja reprodukciju"
 msgid "{who} started {title}"
 msgstr "{who} pokreće naslov „{title}”"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3411,6 +3415,11 @@ msgstr "Označeno kao nepogledano"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Uskladi osvježavanje zaslona s brzinom izmjene kadrova"
@@ -3508,6 +3517,10 @@ msgstr "Pomakni {name} gore"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "Pomakni dolje"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4033,6 +4046,10 @@ msgstr "Kad je opcija isključena, najava se i dalje reproducira sa zvukom kad j
 msgid "Off, the video jumps instead."
 msgstr "Kad je opcija isključena, reprodukcija umjesto toga preskače na odgovarajući položaj."
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4503,6 +4520,10 @@ msgstr ""
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
 msgstr ""
 
 #: src/app/settings/player.tsx
@@ -7101,6 +7122,10 @@ msgstr "Pokretanje ove verzije nije uspjelo."
 msgid "This version is no longer available."
 msgstr "Ova verzija više nije dostupna."
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7826,6 +7851,10 @@ msgstr "Ako verzija ima više titlova na tvojem jeziku, prikazuje se prva dostup
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
 msgstr "Ako se verzija sporo pokreće, pokreće se i sljedeća. Reproducira se ona koja prva bude spremna. Verzija s poveznice dodatka smatra se spremnom čim dodatak pronađe datoteku. Pritom se datoteka može dodati na tvoj debrid servis."
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
+msgstr ""
 
 #: src/app/settings/player-example.tsx
 msgid "When an episode ends?"

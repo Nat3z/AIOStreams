@@ -26,6 +26,7 @@ export const PARTY_LIMITS = {
   avatar: 2048,
   chat: 1400,
   reaction: 128,
+  audio: 512,
   /** Chat messages a joining member is sent. */
   history: 20,
 } as const;
@@ -104,6 +105,8 @@ export type PartyClientMessage =
   | { t: 'offset'; offsetMs?: number }
   | { t: 'chat'; text: string }
   | { t: 'react'; emoji: string }
+  /** The audio track this member picked, which the others match. */
+  | { t: 'audio'; track: string }
   | { t: 'name'; name: string }
   | { t: 'kick'; member: string }
   | { t: 'lock'; control?: boolean; joins?: boolean }
@@ -174,6 +177,8 @@ export type PartyServerMessage =
       lock: PartyLock;
       members: PartyMemberInfo[];
       chat: PartyChat[];
+      /** The last audio pick, null when none; missing from relays that don't pass them on. */
+      audio?: string | null;
       now: number;
     }
   | { t: 'preview'; preview: PartyPreview }
@@ -192,6 +197,7 @@ export type PartyServerMessage =
   | { t: 'status'; members: Omit<PartyMemberInfo, 'name' | 'avatar'>[] }
   | { t: 'chat'; message: PartyChat }
   | { t: 'react'; from: string; emoji: string }
+  | { t: 'audio'; from: string; track: string }
   | { t: 'lock'; lock: PartyLock }
   /** To a member that just became host. */
   | { t: 'host'; ticket: string }

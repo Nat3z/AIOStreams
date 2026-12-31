@@ -641,10 +641,12 @@ export const settings = {
     artGlass: device<boolean>('aiostreams-web-theme-art-glass', false),
   },
   playback: {
-    autoPlayFirst: syncedFlag('autoPlayFirst', false, [
+    autoPlayFirst: syncedFlag('autoPlayFirst', true, [
       'aiostreams-web-skip-versions',
     ]),
-    preloadVersions: syncedFlag('preloadVersions'),
+    preloadVersions: syncedFlag('preloadVersions', true),
+    /** A version that keeps stalling gives way to another. */
+    stallSwitch: syncedFlag('stallSwitch', true),
     chapterSkips: syncedFlag('chapterSkips', true, [
       'aiostreams-desktop-chapter-skips',
     ]),
@@ -719,6 +721,8 @@ export const settings = {
     /** The ones this user sends. */
     reactionSet: syncedList('partyReactionSet', PARTY_REACTIONS),
     speedSync: syncedFlag('partySpeedSync', true),
+    /** Audio track picks follow the party's. */
+    audioSync: syncedFlag('partyAudioSync', true),
   },
   controls: {
     seekStep: device<number>(

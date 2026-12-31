@@ -200,6 +200,8 @@ const ProfileSchema = z.object({
   /** Opens the configure page as an admin, as the instance's owner does. */
   configure: z.boolean().optional(),
   guestPasses: GuestPassLeaveSchema,
+  /** False stops it approving Quick Connect codes; absent, it may. */
+  quickConnect: z.boolean().optional(),
 });
 
 export type Profile = z.infer<typeof ProfileSchema>;

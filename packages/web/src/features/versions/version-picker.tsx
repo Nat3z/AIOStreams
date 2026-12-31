@@ -24,6 +24,7 @@ import {
   lastVersions,
   playableSources,
 } from '@/lib/playback/sources';
+import { firstUnstalled } from '@/lib/playback/stall-switch';
 import { usePlay } from '@/features/player/use-play';
 import { currentHost } from '@/lib/hosts';
 import { airsLater, itemSubtitle, itemTitle, ticksToMs } from '@/lib/format';
@@ -172,7 +173,8 @@ export function VersionPickerProvider({
   };
 
   const value = React.useMemo<PickerValue>(() => {
-    // The version last played when resuming, else the first; the list when none plays.
+    // The version last played when resuming, else the first that hasn't
+    // stalled here; the list when none plays.
     const playStraight = async (
       item: BaseItemDto,
       startMs: number,
@@ -198,7 +200,8 @@ export function VersionPickerProvider({
       try {
         const info = await queryClient.fetchQuery(infoOptions(item.Id!));
         const sources = playableSources(info);
-        const source = findVersion(sources, last) ?? sources[0];
+        const source =
+          findVersion(sources, last) ?? firstUnstalled(item.Id!, sources);
         if (!source) setRequest({ item, startMs, replace, playlist });
         else
           await playVersion(item, {

@@ -37,14 +37,7 @@ export function remuxAudio(
   const current =
     server === undefined || server === null ? null : `server:${server}`;
   return (
-    chooseTracks(
-      tracks,
-      [],
-      current,
-      prefs,
-      source,
-      false
-    ).audio ?? current
+    chooseTracks(tracks, [], current, prefs, source, false).audio ?? current
   );
 }
 
@@ -52,6 +45,11 @@ const hasMediaSource = () =>
   typeof (window as { MediaSource?: unknown }).MediaSource === 'function' ||
   typeof (window as { ManagedMediaSource?: unknown }).ManagedMediaSource ===
     'function';
+
+/** Fetches hls.js while the version is still being found, so a remux starts without waiting on it. */
+export function warmRemux(): void {
+  if (hasMediaSource()) void import('hls.js').catch(() => undefined);
+}
 
 /** Whether the page can play HLS, through hls.js or natively. */
 function playsHls(): boolean {

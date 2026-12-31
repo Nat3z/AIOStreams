@@ -128,6 +128,7 @@ function PartyDetails({ state }: { state: PartyState }) {
   const [messages, setMessages] = useSetting(settings.party.messages);
   const [reactions, setReactions] = useSetting(settings.party.reactions);
   const [speedSync, setSpeedSync] = useSetting(settings.party.speedSync);
+  const [audioSync, setAudioSync] = useSetting(settings.party.audioSync);
   const watching = state.members.length;
   return (
     <>
@@ -183,6 +184,13 @@ function PartyDetails({ state }: { state: PartyState }) {
           help={t`Off, the video jumps instead.`}
           value={speedSync}
           onValueChange={setSpeedSync}
+        />
+        <Switch
+          side="right"
+          label={t`Match audio tracks`}
+          help={t`Off, you keep your own audio track, and yours doesn't change anyone else's.`}
+          value={audioSync}
+          onValueChange={setAudioSync}
         />
       </Section>
       <Section name="leave">

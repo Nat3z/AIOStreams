@@ -427,6 +427,10 @@ msgstr "{who} 已继续播放"
 msgid "{who} started {title}"
 msgstr "{who} 开始播放《{title}》"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3462,6 +3466,11 @@ msgstr "已标记为未观看"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "匹配视频帧率"
@@ -3561,6 +3570,10 @@ msgstr "将 {name} 上移"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "下移"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4100,6 +4113,10 @@ msgstr ""
 msgid "Off, the video jumps instead."
 msgstr "关闭后，视频会直接跳转。"
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4574,6 +4591,10 @@ msgstr ""
 
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
 msgstr ""
 
 #: src/app/settings/player.tsx
@@ -7230,6 +7251,10 @@ msgstr "此视频加载失败。"
 msgid "This version is no longer available."
 msgstr "此版本已不可用。"
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7974,6 +7999,10 @@ msgstr "当某个版本包含多条你所用语言的字幕时，会显示列表
 
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
+msgstr ""
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
 msgstr ""
 
 #: src/app/settings/player-example.tsx

@@ -13,7 +13,7 @@ export const jellyfinSchema = {
     default: true,
     label: 'Enable media server',
     description:
-      'Presents every configuration as a Jellyfin-compatible server at /jellyfin, for the AIOStreams web and desktop app and for Jellyfin apps. Apps sign in with the configuration UUID or alias and its password, or approve a Quick Connect code from the configuration page.',
+      "Presents every configuration as a Jellyfin-compatible server at /jellyfin, for the AIOStreams web and desktop app and for Jellyfin apps. Apps sign in with the configuration UUID or alias and its password, or approve a Quick Connect code from the configuration page or the web app's account settings.",
     env: 'JELLYFIN_ENABLED',
     requiresRestart: false,
     secret: false,

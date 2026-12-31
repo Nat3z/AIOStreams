@@ -1,9 +1,20 @@
 import React from 'react';
 import type { GroupCommand } from '@aiostreams/core';
-import type { PlayerController, PlayerState } from '@/lib/playback/controller';
-import { settings } from '@/lib/settings';
+import { sameLanguage } from '@/lib/languages';
+import type {
+  PlayerController,
+  PlayerState,
+  Track,
+} from '@/lib/playback/controller';
+import { settings, useSetting } from '@/lib/settings';
 import { useLatest } from '@/hooks/use-latest';
-import { party, positionAt, useParty, type Timeline } from './party';
+import {
+  party,
+  positionAt,
+  useParty,
+  type PartyAudio,
+  type Timeline,
+} from './party';
 
 /*
  * Keeps one player on the party's timeline. Commands run at the moment they
@@ -311,9 +322,21 @@ class Follower {
   }
 }
 
+/** The party's audio pick among this version's tracks: by its label, else its language. */
+function matchingAudio(tracks: Track[], audio: PartyAudio): Track | undefined {
+  const same = (track?: Track) =>
+    !!track && sameLanguage(track.lang, audio.lang);
+  const at = tracks[audio.index];
+  return (
+    tracks.find((track) => track.label === audio.label) ??
+    (same(at) ? at : tracks.find(same))
+  );
+}
+
 /**
  * Binds a player to the party while it plays the party's item: commands drive
- * it, and its own controls ask the group instead of acting.
+ * it, its own controls ask the group instead of acting, and audio picks are
+ * shared unless the member turned that off.
  */
 export function usePartyPlayer(
   player: PlayerController,
@@ -356,8 +379,37 @@ export function usePartyPlayer(
     previous.current = player.state;
   }, [follower, player.state]);
 
+  // Each pick is matched once per item, so a member may still pick another after it.
+  const [audioSync] = useSetting(settings.party.audioSync);
+  const audio = state?.audio ?? null;
+  const { loaded } = player.state;
+  const applied = React.useRef<{ audio: PartyAudio; item: string } | null>(
+    null
+  );
+  React.useEffect(() => {
+    if (!loaded) applied.current = null;
+    if (!playlistItemId || !loaded || !audio || !audioSync) return;
+    const last = applied.current;
+    if (last?.audio === audio && last.item === playlistItemId) return;
+    applied.current = { audio, item: playlistItemId };
+    const { audioTracks, state, setAudio } = latest.current;
+    const track = matchingAudio(audioTracks, audio);
+    if (track && track.id !== state.audio) setAudio(track.id);
+  }, [playlistItemId, loaded, audio, audioSync, latest]);
+
   if (!playlistItemId) return player;
-  const own = { ...player, setRate: undefined, queueNext: undefined };
+  const own = {
+    ...player,
+    setRate: undefined,
+    queueNext: undefined,
+    setAudio: (id: string) => {
+      player.setAudio(id);
+      const index = player.audioTracks.findIndex((track) => track.id === id);
+      const track = player.audioTracks[index];
+      if (track && audioSync)
+        party.audio({ label: track.label, lang: track.lang, index });
+    },
+  };
   if (state?.status !== 'live') return { ...own, shared: true };
   const groupPlaying = state?.timeline?.playing ?? !player.state.paused;
   return {

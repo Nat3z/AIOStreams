@@ -419,6 +419,10 @@ msgstr "{who} wznawia odtwarzanie"
 msgid "{who} started {title}"
 msgstr "{who} rozpoczyna {title}"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3410,6 +3414,11 @@ msgstr "Oznaczono jako nieobejrzane"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Dopasuj do liczby klatek wideo"
@@ -3507,6 +3516,10 @@ msgstr "Przesuń {name} w górę"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "Przesuń w dół"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4032,6 +4045,10 @@ msgstr "Gdy opcja jest wyłączona, zwiastun nadal odtwarza się z dźwiękiem p
 msgid "Off, the video jumps instead."
 msgstr "Wyłączone – zamiast tego wideo przeskakuje."
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4501,6 +4518,10 @@ msgstr "Wybierz punkt początkowy: odcinek lub cały sezon"
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
 msgstr "Wybierz punkt końcowy"
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
+msgstr ""
 
 #: src/app/settings/player.tsx
 #: src/features/player/options.tsx
@@ -7095,6 +7116,10 @@ msgstr "Ta wersja nie uruchomiła się."
 msgid "This version is no longer available."
 msgstr "Ta wersja nie jest już dostępna."
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7820,6 +7845,10 @@ msgstr "Gdy wersja ma więcej niż jedną ścieżkę napisów w Twoim języku, w
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
 msgstr "Gdy jakaś wersja uruchamia się wolno, obok niej startuje kolejna, a odtworzona zostanie ta, która jako pierwsza osiągnie gotowość. Wersja z linku wtyczki jest uznawana za gotową po znalezieniu pliku przez wtyczkę, co może dodać go do Twojej usługi debrid."
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
+msgstr ""
 
 #: src/app/settings/player-example.tsx
 msgid "When an episode ends?"

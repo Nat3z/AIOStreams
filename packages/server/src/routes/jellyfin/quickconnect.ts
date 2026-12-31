@@ -31,9 +31,16 @@ function toResult(entry: {
   };
 }
 
-router.all('/QuickConnect/Enabled', (_req, res) => {
-  res.json(appConfig.jellyfin.enabled === true);
-});
+// A signed-in user who may not approve codes is told it is off.
+router.all(
+  '/QuickConnect/Enabled',
+  jfOptional(async (req, res) => {
+    res.json(
+      appConfig.jellyfin.enabled === true &&
+        req.jf?.profile.quickConnect !== false
+    );
+  })
+);
 
 const initiate = jfOptional(async (req, res) => {
   const client = req.jfClient ?? {
@@ -62,11 +69,16 @@ router.get(
 
 /*
  * Approval from a signed-in Jellyfin client, always as itself: it cannot hand a
- * device another profile. The SPA has its own route.
+ * device another profile, nor approve at all once its settings say not. The
+ * SPA has its own route.
  */
 router.post(
   '/QuickConnect/Authorize',
   jf(async (req, res, ctx) => {
+    if (ctx.profile.quickConnect === false) {
+      res.status(403).json({ Message: 'Quick Connect is off for this user' });
+      return;
+    }
     const code = qs(req, 'code') ?? '';
     const entry = code
       ? await quickConnectAuthorize(code, {

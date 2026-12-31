@@ -59,6 +59,14 @@ export interface PartyEntry {
   runtimeMs: number;
 }
 
+/** An audio track a member picked, as others find it in their own version. */
+export interface PartyAudio {
+  label: string;
+  lang?: string;
+  /** Its place among the version's audio tracks. */
+  index: number;
+}
+
 /** Where the group is: from `positionMs` at `when` (relay clock), moving while playing. */
 export interface Timeline {
   playlistItemId: string;
@@ -79,6 +87,8 @@ export interface PartyState {
   queue: PartyEntry[];
   playingIndex: number;
   timeline: Timeline | null;
+  /** The audio track last picked in the party. */
+  audio: PartyAudio | null;
   /** Messages from others since the chat was last seen. */
   unread: number;
 }
@@ -167,7 +177,8 @@ export type PartyAction =
   | { kind: 'paused' }
   | { kind: 'resumed' }
   | { kind: 'jumped'; to: string }
-  | { kind: 'started'; title: string };
+  | { kind: 'started'; title: string }
+  | { kind: 'audio'; label: string };
 
 /** What others see a member's request do. Next is left out: players ask for it when an episode ends. */
 function actionOf(
@@ -215,6 +226,8 @@ class Session {
   private welcomed = false;
   private ended = false;
   private sent = 0;
+  /** Whether the relay passes audio picks on; an older one turns them down. */
+  private audioRelay = false;
   /** The offset the relay last heard from here, null when it has none. */
   private offsetSent: number | undefined | null = null;
   private settle?: { resolve(): void; reject(error: Error): void };
@@ -240,6 +253,7 @@ class Session {
       queue: [],
       playingIndex: -1,
       timeline: null,
+      audio: null,
       unread: 0,
     };
     this.connection = new RelayConnection(invite.relay, {
@@ -396,6 +410,7 @@ class Session {
         this.seat = m.seat;
         this.ticket = m.ticket;
         this.hostTicket = m.host;
+        this.audioRelay = m.audio !== undefined;
         this.state = { ...this.state, you: m.you };
         const members = this.members(m.members);
         this.state = { ...this.state, members };
@@ -406,6 +421,7 @@ class Session {
           host: members.find((x) => x.host)?.id ?? null,
           lock: m.lock,
           group: m.state,
+          audio: m.audio ? this.audioOf(m.audio) : null,
           chat: [...history, ...unsent].slice(-MAX_CHAT),
         });
         for (const message of unsent)
@@ -481,6 +497,18 @@ class Session {
           });
         return;
       }
+      case 'audio': {
+        const audio = this.audioOf(m.track);
+        if (!audio) return;
+        this.patch({ audio });
+        const from = this.state.members.find((x) => x.id === m.from);
+        return this.onEvent({
+          type: 'action',
+          from: m.from,
+          name: from?.name ?? t`Someone`,
+          action: { kind: 'audio', label: audio.label },
+        });
+      }
       case 'lock':
         return this.patch({ lock: m.lock });
       case 'host':
@@ -491,6 +519,20 @@ class Session {
       case 'closed':
         return this.end(ending(m.reason));
     }
+  }
+
+  private audioOf(sealed: string): PartyAudio | null {
+    const audio = unseal<PartyAudio>(this.keys.key, sealed);
+    return typeof audio?.label === 'string' ? audio : null;
+  }
+
+  /** Others match it; while only the host controls playback, only the host's counts. */
+  audio(audio: PartyAudio): void {
+    const { status, lock, host, you } = this.state;
+    if (!this.audioRelay || status !== 'live') return;
+    if (lock.control && host !== you) return;
+    this.send({ t: 'audio', track: this.sealed(audio) });
+    this.patch({ audio });
   }
 
   private action(
@@ -787,6 +829,10 @@ export const party = {
    */
   playOn(playlistItemId: string, positionMs: number, when: number): void {
     session?.setTimeline({ playlistItemId, positionMs, when, playing: true });
+  },
+
+  audio(audio: PartyAudio): void {
+    session?.audio(audio);
   },
 
   react(emoji: string): void {

@@ -415,6 +415,10 @@ msgstr "{who} ha reprès"
 msgid "{who} started {title}"
 msgstr "{who} ha començat {title}"
 
+#: src/features/party/party-layer.tsx
+msgid "{who} switched the audio to {label}"
+msgstr ""
+
 #: src/app/guest/page.tsx
 msgid "{whole} h left"
 msgstr ""
@@ -3394,6 +3398,11 @@ msgstr "Marca-ho com a no vist"
 msgid "Marked watched on {marked}"
 msgstr ""
 
+#: src/app/settings/playback.tsx
+#: src/features/party/in-party.tsx
+msgid "Match audio tracks"
+msgstr ""
+
 #: src/app/settings/player.tsx
 msgid "Match the video's frame rate"
 msgstr "Iguala la taxa de fotogrames del vídeo"
@@ -3491,6 +3500,10 @@ msgstr "Mou {name} cap a dalt"
 #: src/features/playlists/playlists.tsx
 msgid "Move down"
 msgstr "Mou cap a baix"
+
+#: src/app/settings/playback.tsx
+msgid "Move on from a version that keeps stalling"
+msgstr ""
 
 #: src/app/settings/_components/version-settings.tsx
 #: src/features/playlists/playlists.tsx
@@ -4015,6 +4028,10 @@ msgstr "Desactivat, un tràiler continuarà reproduint-se amb so així que l'obr
 msgid "Off, the video jumps instead."
 msgstr "Desactivat, el vídeo fa un salt directament."
 
+#: src/features/party/in-party.tsx
+msgid "Off, you keep your own audio track, and yours doesn't change anyone else's."
+msgstr ""
+
 #: src/components/shell/new-app-notice.tsx
 #: src/components/shell/usage-stats.tsx
 msgid "OK"
@@ -4482,6 +4499,10 @@ msgstr "Escull on comences: un episodi o la temporada sencera"
 #: src/features/downloads/choose-episodes.tsx
 msgid "Pick where to stop"
 msgstr "Escull on s'atura"
+
+#: src/app/settings/playback.tsx
+msgid "Picking an audio track switches it for everyone who matches too, in their own version."
+msgstr ""
 
 #: src/app/settings/player.tsx
 #: src/features/player/options.tsx
@@ -7069,6 +7090,10 @@ msgstr "Aquesta versió no s'ha iniciat."
 msgid "This version is no longer available."
 msgstr "Aquesta versió ja no està disponible."
 
+#: src/lib/playback/stall-switch.ts
+msgid "This version kept stalling, so another one plays."
+msgstr ""
+
 #: src/app/link/page.tsx
 #: src/app/player/page.tsx
 msgid "This video didn't load."
@@ -7790,6 +7815,10 @@ msgstr "Quan una versió té més d'un subtítol en el teu idioma, es mostrarà 
 #: src/app/settings/starting.tsx
 msgid "When a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service."
 msgstr "Quan una versió tarda a començar, la següent comença en paral·lel, i es reprodueix la primera en estar llesta. Una versió de l'enllaç d'un complement estarà llesta tan bon punt el complement troba el títol, de tal manera que pot afegir-lo al teu servei Debrid."
+
+#: src/app/settings/playback.tsx
+msgid "When a version stalls again and again, another one plays from the same spot. This device then passes over that version when it picks one itself."
+msgstr ""
 
 #: src/app/settings/player-example.tsx
 msgid "When an episode ends?"
